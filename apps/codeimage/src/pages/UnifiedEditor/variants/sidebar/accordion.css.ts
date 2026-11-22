@@ -156,22 +156,9 @@ export const panel = style({
   },
 });
 
-// The kit's buttons in the panel do not animate.
-globalStyle(`${root} ${panel} button`, {
-  animation: 'none',
-  transition: 'none',
-});
-
-globalStyle(`${root} ${panel} [data-cui='segmentedcontrol-indicator']`, {
-  animation: 'none',
-  transition: 'none',
-});
-
-// On a phone every target in the panel is 40px. The shared theme filter keeps
-// the kit's 40px, as in the other layouts.
 globalStyle(
   [
-    `${root} ${panel} button:not([data-theme-style] [data-cui='segmentedcontrol-item'])`,
+    `${root} ${panel} button:not([data-theme-style] *)`,
     `${root} ${panel} [role='tab']:not([data-theme-style] *)`,
     `${root} ${panel} [role='radio']`,
     `${root} ${panel} [role='option']`,

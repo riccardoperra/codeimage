@@ -58,4 +58,31 @@ export async function auditSignatures({page, editor, section, download, out}) {
       .inputValue(),
     '@verification',
   );
+
+  await panel
+    .locator('[data-control="signature.style"]')
+    .getByRole('tab', {name: 'Card', exact: true})
+    .click();
+  await panel
+    .locator('[data-control="signature.avatar"]')
+    .getByRole('tab', {name: 'Profile', exact: true})
+    .click();
+  const account = panel.getByPlaceholder('username', {exact: true});
+  const source = panel.getByRole('button', {name: /^Avatar source\b/});
+  const hasFocusRing = element =>
+    element === document.activeElement &&
+    getComputedStyle(element).outlineStyle !== 'none';
+  await account.press('Shift+Tab');
+  assert.ok(await source.evaluate(hasFocusRing));
+  await page.keyboard.press('Tab');
+  assert.ok(await account.evaluate(hasFocusRing));
+  await source.press('Enter');
+  const options = page.locator('[data-cui="select-listbox"]:visible');
+  await options.waitFor();
+  await page.keyboard.press('Escape');
+  await options.waitFor({state: 'hidden'});
+  await source.and(focused).waitFor();
+  await page.keyboard.press('Escape');
+  await panel.waitFor({state: 'hidden'});
+  await opener.and(focused).waitFor();
 }

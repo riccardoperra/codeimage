@@ -2,8 +2,16 @@ import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../i18n';
 import {Button, IconButton, Tooltip} from '@codeui/kit';
 import {icons} from '@ui/kit-icons';
-import {Dialog, DialogTitle} from '@ui/Dialog';
-import {For, onCleanup, Show, untrack, createTrackedEffect} from 'solid-js';
+import {Dialog} from '@codeui/kit/dialog';
+import {Title} from '@codeui/kit/dialog/parts';
+import {
+  For,
+  onCleanup,
+  Show,
+  untrack,
+  createSignal,
+  createTrackedEffect,
+} from 'solid-js';
 import {Dynamic} from '@solidjs/web';
 import {getWhatsNew, type RELEASES} from '@codeimage/store/whats-new';
 import {illustrations} from './illustrations';
@@ -17,6 +25,7 @@ import {
 } from './motion';
 import {releaseDate, releaseTitle} from './releaseDate';
 import {ShowcaseAccessories} from './ShowcaseAccessories';
+import * as dialogStyles from './Showcase.css';
 import * as styles from './whats-new.css';
 
 const at = (start: number) => ({'--whats-new-at': ms(start)});
@@ -38,7 +47,7 @@ export function Showcase(props: {
   const news = getWhatsNew();
   const headlines = () =>
     props.release.highlights.filter(highlight => !('accessory' in highlight));
-  let title!: HTMLDivElement;
+  const [title, setTitle] = createSignal<HTMLDivElement>();
   let exit: Animation | undefined;
   let minimizing = false;
   let closing = false;
@@ -59,7 +68,7 @@ export function Showcase(props: {
         if (trigger?.checkVisibility()) trigger.focus({preventScroll: true});
       });
     };
-    const panel = title.closest<HTMLElement>(
+    const panel = title()?.closest<HTMLElement>(
       '[role="dialog"], [role="alertdialog"]',
     );
     if (keyboard || !panel) return finish();
@@ -79,7 +88,7 @@ export function Showcase(props: {
     if (minimizing || closing) return;
     const keyboard = fromKeyboard(event);
     if (keyboard) return props.minimize(true);
-    const panel = title.closest<HTMLElement>(
+    const panel = title()?.closest<HTMLElement>(
       '[role="dialog"], [role="alertdialog"]',
     );
     if (!panel) return props.minimize(false);
@@ -136,10 +145,11 @@ export function Showcase(props: {
   return (
     <Dialog
       size="xl"
+      motion="none"
+      classes={{panel: dialogStyles.panel}}
       open
       onEscapeKeyDown={event => {
         event.preventDefault();
-        event.stopPropagation();
         closing = false;
         close(true);
       }}
@@ -147,10 +157,14 @@ export function Showcase(props: {
         if (!open) close(false);
       }}
     >
-      <div ref={title} class={styles.sheetTitle}>
-        <DialogTitle>{t('editor.whatsNew')}</DialogTitle>
+      <div ref={setTitle} class={styles.sheetTitle}>
+        <Title class={dialogStyles.title}>{t('editor.whatsNew')}</Title>
         <div class={styles.headerActions}>
-          <Tooltip content={t('whatsNew.minimize')}>
+          <Tooltip
+            content={t('whatsNew.minimize')}
+            mount={title()}
+            placement="bottom-end"
+          >
             <IconButton
               size="xs"
               variant="secondary"

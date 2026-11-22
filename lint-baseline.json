@@ -26,8 +26,8 @@
     "eslint(max-lines-per-function)": 2
   },
   ".agents/skills/verify-codeimage/scripts/audit.mjs": {
-    "codeimage(no-comments)": 8,
-    "eslint(max-lines)": 1007,
+    "codeimage(no-comments)": 2,
+    "eslint(max-lines)": 932,
     "eslint(max-lines-per-function)": 2,
     "eslint(no-param-reassign)": 4
   },
@@ -375,8 +375,8 @@
   },
   "apps/codeimage/src/components/WhatsNew/whats-new.css.ts": {
     "codeimage(no-comments)": 23,
-    "codeimage(no-global-style)": 15,
-    "eslint(max-lines)": 390
+    "codeimage(no-global-style)": 14,
+    "eslint(max-lines)": 384
   },
   "apps/codeimage/src/core/altText.perf.ts": {
     "eslint(no-console)": 1
@@ -747,8 +747,8 @@
     "eslint(no-restricted-imports)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/controls/signature.css.ts": {
-    "codeimage(no-comments)": 5,
-    "codeimage(no-global-style)": 2
+    "codeimage(no-comments)": 4,
+    "codeimage(no-global-style)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/frame-placeholder.css.ts": {
     "codeimage(no-comments)": 2,
@@ -974,7 +974,7 @@
   },
   "apps/codeimage/src/pages/UnifiedEditor/theme-styles/ThemePicker.tsx": {
     "codeimage(disable-directive-format)": 2,
-    "codeimage(no-comments)": 7
+    "codeimage(no-comments)": 6
   },
   "apps/codeimage/src/pages/UnifiedEditor/theme-styles/aa-list/aa-list.css.ts": {
     "codeimage(no-comments)": 1
@@ -1039,9 +1039,9 @@
     "codeimage(no-comments)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/sidebar/accordion.css.ts": {
-    "codeimage(no-comments)": 21,
-    "codeimage(no-global-style)": 10,
-    "eslint(max-lines)": 310
+    "codeimage(no-comments)": 18,
+    "codeimage(no-global-style)": 8,
+    "eslint(max-lines)": 302
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/sidebar/controls.tsx": {
     "codeimage(no-comments)": 1

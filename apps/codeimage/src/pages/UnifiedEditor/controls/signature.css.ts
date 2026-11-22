@@ -70,9 +70,6 @@ export const prefixed = style({
   minWidth: 0,
   borderRadius: themeVars.borderRadius.lg,
   background: c.input.backgroundColor,
-  // The field's own focus border, drawn on the whole row with its prefix.
-  boxShadow: 'inset 0 0 0 1px transparent',
-  selectors: {'&:focus-within': {boxShadow: `inset 0 0 0 1px ${c.primary}`}},
 });
 
 export const prefix = style({
@@ -86,7 +83,7 @@ export const prefix = style({
   userSelect: 'none',
 });
 
-globalStyle(`${prefix} button`, {
+export const prefixTrigger = style({
   width: 'auto',
   padding: '0 4px 0 8px',
   gap: '2px',
@@ -98,11 +95,10 @@ globalStyle(`${prefix} button`, {
 export const prefixedRoot = style({flex: 1, minWidth: 0});
 
 export const prefixedInput = style({
-  background: 'transparent !important',
-  boxShadow: 'none !important',
-  outline: 'none !important',
-  borderColor: 'transparent !important',
-  paddingLeft: '2px !important',
+  background: 'transparent',
+  boxShadow: 'none',
+  borderColor: 'transparent',
+  paddingLeft: '2px',
 });
 
 export const hint = style({

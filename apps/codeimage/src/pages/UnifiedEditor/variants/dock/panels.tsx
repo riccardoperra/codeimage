@@ -39,7 +39,7 @@ function ThemesPanel() {
   return (
     <div class={`${styles.panel} ${styles.themes}`} onWheel={onWheel}>
       <dock.ThemePicker
-        size={dock.compact() ? 'md' : 'sm'}
+        touchDensity={dock.compact()}
         autofocus
         releaseEscape
         onPick={(_, byKeyboard) => dock.closeAfterPick(byKeyboard)}

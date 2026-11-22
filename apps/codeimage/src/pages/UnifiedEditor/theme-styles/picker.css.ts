@@ -1,8 +1,8 @@
 import {themeVars, withThemeMode} from '@codeimage/ui';
-import {createVar, style} from '@vanilla-extract/css';
+import {tokens} from '@codeui/kit/tokens';
+import {style} from '@vanilla-extract/css';
 
 const strongEaseOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const toolHeight = createVar();
 
 export const muted = style({
   color: themeVars.dynamicColors.descriptionTextColor,
@@ -21,24 +21,30 @@ export const root = style({
 
 // Side by side in a wide tray, stacked in a narrow panel.
 export const tools = style({
-  vars: {[toolHeight]: '36px'},
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: themeVars.spacing['3'],
   flex: 'none',
-  selectors: {'&[data-size="md"]': {vars: {[toolHeight]: '40px'}}},
 });
 
 // Both fit one row in a phone panel, 340px; a 320px desktop panel stacks them.
 export const search = style({flex: '1 1 160px', minWidth: 0});
 
-export const searchInput = style({height: toolHeight});
-
 export const filter = style({
   flex: '1 1 168px',
   maxWidth: '320px',
-  height: toolHeight,
+});
+
+export const touchSegment = style({
+  selectors: {
+    '&::before': {
+      content: '""',
+      position: 'absolute',
+      insetBlock: `calc(-1 * ${tokens.space['1']})`,
+      insetInline: 0,
+    },
+  },
 });
 
 // The padding keeps focus rings and selection rings inside the scroller.

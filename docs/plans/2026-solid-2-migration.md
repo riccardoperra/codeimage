@@ -196,6 +196,7 @@ The first command lets pnpm resolve the inspected transitive tarball URLs for th
 - The HTML entry declares the reset layer before the kit CSS. The workspace UI and the kit read the same `data-cui-theme` attribute on the document. The frame uses `data-codeimage-frame-mode` for the terminal, watermark, and plain-text tab icon.
 - The app uses CodeUI toasts for feedback at the top and bottom of the viewport. Toast actions keep their numeric IDs in the controller that showed them. The exporter calls the controller outside Solid's reactive owner so Kobalte can update its store.
 - The app checks focus outside its overlay after the current microtask. A native Select can focus its portaled listbox before Solid has committed the trigger's `aria-controls`. Waiting for that link preserves the parent overlay and its focus return.
+- The What's new Showcase uses the kit Dialog and mounts the Minimize tooltip inside it. The tooltip stays accessible within the modal and takes the first Escape. The Showcase keeps its own reveal and minimize animations.
 - The SSR build compiles the app's vanilla-extract source and skips CodeUI's already compiled JavaScript styles. CodeUI supplies those styles as CSS.
 
 ### Remaining design system work

@@ -311,12 +311,6 @@ export const sheet = style({
     },
   },
 });
-globalStyle(
-  `[data-expanded]:is([role="dialog"], [role="alertdialog"]):has(> ${sheet})`,
-  {
-    animation: `${fadeIn} ${ms(showcaseFor.sheet)} ${ease}`,
-  },
-);
 export const hero = style({textAlign: 'center', padding: '28px 0 32px'});
 export const heroTitle = style({
   fontSize: '34px',

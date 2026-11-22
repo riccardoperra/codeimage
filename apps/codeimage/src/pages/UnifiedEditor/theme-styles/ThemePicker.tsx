@@ -28,8 +28,7 @@ const LISTS: Record<ThemeStyleId, Component<ThemeListProps>> = {
 
 /** What a layout sets on the theme picker it places. */
 export interface ThemePickerSlotProps {
-  /** Size of the kit fields: `md` on touch layouts. */
-  readonly size?: 'sm' | 'md';
+  readonly touchDensity?: boolean;
   /** Focuses the selected theme on mount, for pickers that open in a tray or a sheet. */
   readonly autofocus?: boolean;
   /** After a click or Enter applied a theme. */
@@ -68,8 +67,12 @@ export function ThemePicker(props: ThemePickerProps) {
   };
 
   return (
-    <div class={styles.root} data-theme-style={props.style}>
-      <div class={styles.tools} data-size={props.size ?? 'sm'}>
+    <div
+      class={styles.root}
+      data-theme-style={props.style}
+      data-cui-density={props.touchDensity ? 'touch' : undefined}
+    >
+      <div class={styles.tools}>
         <div
           class={styles.search}
           onKeyDown={(event: KeyboardEvent) => {
@@ -84,17 +87,17 @@ export function ThemePicker(props: ThemePickerProps) {
           }}
         >
           <TextField
-            size={props.size ?? 'sm'}
+            size="sm"
             placeholder={t('themeSwitcher.search')}
             aria-label={t('editor.searchThemes')}
-            classes={{input: styles.searchInput}}
             value={browser.query()}
             onChange={browser.setQuery}
           />
         </div>
         <div class={styles.filter}>
           <SegmentedField
-            size={props.size ?? 'sm'}
+            size="sm"
+            itemClass={props.touchDensity ? styles.touchSegment : undefined}
             adapt
             value={browser.mode()}
             onChange={browser.setMode}

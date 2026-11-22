@@ -267,7 +267,7 @@ export function SignatureProfileField(props: {id?: string}) {
           itemLabel={source => PLATFORM_NAMES[source]}
           valueComponent={() => PROFILE_PREFIX[platform()]}
           disallowEmptySelection
-          classes={{root: styles.prefix}}
+          classes={{root: styles.prefix, trigger: styles.prefixTrigger}}
         />
         <TextField
           id={props.id}

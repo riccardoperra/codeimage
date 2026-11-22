@@ -43,7 +43,7 @@ export function Dialog(props: DialogProps) {
             onPointerDownOutside={props.onPointerDownOutside}
           >
             <Show when={props.title}>
-              <div class={styles.titleRow} data-cui="dialog-panel-title">
+              <div class={styles.titleRow}>
                 <Title>{props.title}</Title>
                 <CloseButton size="xs" aria-label={props.closeLabel ?? 'close'}>
                   <CloseIcon class={styles.closeIcon} />
@@ -61,17 +61,9 @@ export function Dialog(props: DialogProps) {
 export {CloseButton as DialogCloseButton, Title as DialogTitle} from './parts';
 
 export function DialogPanelContent(props: ParentProps) {
-  return (
-    <div class={styles.panelContent} data-cui="dialog-panel-content">
-      {props.children}
-    </div>
-  );
+  return <div class={styles.panelContent}>{props.children}</div>;
 }
 
 export function DialogPanelFooter(props: ParentProps) {
-  return (
-    <div class={styles.panelFooter} data-cui="dialog-panel-footer">
-      {props.children}
-    </div>
-  );
+  return <div class={styles.panelFooter}>{props.children}</div>;
 }

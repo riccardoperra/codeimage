@@ -54,7 +54,6 @@ export function DropdownMenuContent(props: ContentProps) {
         menu = element;
         if (typeof props.ref === 'function') props.ref(element);
       }}
-      data-cui="dropdownmenu-content"
       role="menu"
       class={clsx(styles.content, props.class)}
       onOpenAutoFocus={event => {
@@ -143,7 +142,6 @@ export function DropdownMenuItem(props: ItemProps) {
       {...attrs}
       role="menuitem"
       tabindex={-1}
-      data-cui="dropdownmenu-item"
       data-disabled={props.disabled ? '' : undefined}
       data-highlighted={highlighted() ? '' : undefined}
       class={clsx(styles.item, props.class)}

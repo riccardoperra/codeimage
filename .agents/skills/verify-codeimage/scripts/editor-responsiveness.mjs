@@ -59,58 +59,7 @@ export async function auditEditor({feature, fresh, doctor, editor, page}) {
       );
     }
   });
-  await feature('theme-search-field', async () => {
-    for (const width of [1440, 390]) {
-      await fresh(
-        {
-          name: `theme-search-field-${width}`,
-          layout: 'inspector',
-          viewport: {width, height: 900},
-          hasTouch: width < 768,
-        },
-        async ({page, doctor}) => {
-          await doctor();
-          if (width < 768)
-            await page
-              .getByRole('button', {name: 'Expand inspector'})
-              .press('Space');
-          const picker = page.locator('[data-theme-style]:visible').first();
-          const search = picker.getByRole('textbox', {
-            name: 'Search themes',
-            exact: true,
-          });
-          await search.waitFor();
-          const filter = picker.getByRole('tablist');
-          const [fieldBox, filterBox] = await Promise.all([
-            search.boundingBox(),
-            filter.boundingBox(),
-          ]);
-          const height = width < 768 ? 40 : 36;
-          assert.equal(
-            fieldBox.height,
-            height,
-            'Theme search uses the full field height',
-          );
-          assert.ok(Math.abs(fieldBox.height - filterBox.height) <= 8);
-          await search.fill('Dracula');
-          const option = picker.getByRole('option', {
-            name: 'Dracula Dark theme',
-            exact: true,
-          });
-          await option.waitFor();
-          assert.equal(await picker.getByRole('option').count(), 1);
-          await search.press('ArrowDown');
-          assert.ok(
-            await option.evaluate(node => node === document.activeElement),
-          );
-          await search.focus();
-          await search.press('Escape');
-          assert.equal(await search.inputValue(), '');
-          assert.ok((await picker.getByRole('option').count()) > 1);
-        },
-      );
-    }
-  });
+  await auditThemeSearch({feature, fresh});
   await feature('system-colour-mode', async () => {
     await fresh(
       {
@@ -143,4 +92,107 @@ export async function auditEditor({feature, fresh, doctor, editor, page}) {
       },
     );
   });
+}
+
+async function auditThemeSearch({feature, fresh}) {
+  await feature('theme-search-field', async () => {
+    for (const [width, hasTouch] of [
+      [1440, false],
+      [390, true],
+      [390, false],
+    ]) {
+      await fresh(
+        {
+          name: `theme-search-field-${width}-${hasTouch ? 'touch' : 'mouse'}`,
+          layout: 'inspector',
+          viewport: {width, height: 900},
+          hasTouch,
+        },
+        async ({page, doctor}) => {
+          await doctor();
+          if (width < 768)
+            await page
+              .getByRole('button', {name: 'Expand inspector'})
+              .press('Space');
+          const picker = page.locator('[data-theme-style]:visible').first();
+          const search = picker.getByRole('textbox', {
+            name: 'Search themes',
+            exact: true,
+          });
+          await search.waitFor();
+          const filter = picker.locator('[data-cui="segmentedcontrol"]');
+          const [fieldBox, filterBox] = await Promise.all([
+            search.boundingBox(),
+            filter.boundingBox(),
+          ]);
+          const height = width < 768 ? 40 : 36;
+          assert.equal(
+            fieldBox.height,
+            height,
+            'Theme search uses the full field height',
+          );
+          assert.equal(
+            filterBox.height,
+            height,
+            'Theme filter aligns with search',
+          );
+          if (width < 768) {
+            const dark = filter.getByRole('tab', {name: 'Dark', exact: true});
+            const all = filter.getByRole('tab', {name: 'All', exact: true});
+            const darkBox = await dark.boundingBox();
+            const center = darkBox.x + darkBox.width / 2;
+            for (const y of [filterBox.y + 1, filterBox.y + height - 1]) {
+              await all.click();
+              if (hasTouch) await page.touchscreen.tap(center, y);
+              else await page.mouse.click(center, y);
+              assert.equal(await dark.getAttribute('aria-selected'), 'true');
+            }
+            await all.click();
+            assert.equal(
+              await search.evaluate(el => getComputedStyle(el).fontSize),
+              '16px',
+            );
+          }
+          await search.fill('Dracula');
+          const option = picker.getByRole('option', {
+            name: 'Dracula Dark theme',
+            exact: true,
+          });
+          await option.waitFor();
+          assert.equal(await picker.getByRole('option').count(), 1);
+          await search.press('ArrowDown');
+          assert.ok(
+            await option.evaluate(node => node === document.activeElement),
+          );
+          await search.focus();
+          await search.press('Escape');
+          assert.equal(await search.inputValue(), '');
+          assert.ok((await picker.getByRole('option').count()) > 1);
+          if (width > 768) await verifyThemeFilterMotion(page, filter);
+        },
+      );
+    }
+  });
+}
+
+async function verifyThemeFilterMotion(page, filter) {
+  const dark = filter.getByRole('tab', {name: 'Dark', exact: true});
+  const indicator = filter.locator('[data-cui="segmentedcontrol-indicator"]');
+  const indicatorMoves = () =>
+    indicator.evaluate(element =>
+      getComputedStyle(element)
+        .transitionDuration.split(',')
+        .some(duration => Number.parseFloat(duration) > 0),
+    );
+  await dark.click();
+  assert.ok(await indicatorMoves(), 'The indicator moves on pointer selection');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await indicatorMoves(), false, 'Keyboard selection is instant');
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await dark.click();
+  assert.equal(
+    await indicatorMoves(),
+    false,
+    'Reduced motion keeps the indicator still',
+  );
 }

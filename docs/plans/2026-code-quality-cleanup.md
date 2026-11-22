@@ -148,13 +148,9 @@ The 17 files with one to four calls. One PR per folder (`components/Animation`, 
 
 ### B3. Kit internals
 
-**Decision.** How the app restyles `@codeui/kit` controls. Three options, in order of preference:
+Use public kit props and tokens for shared behavior such as control size and density. Use `class` and `classes` to attach vanilla-extract styles to individual parts. Keep a reusable override next to the component that owns it.
 
-1. The kit control reads a CSS variable, and the island sets it. This needs a `createVar` contract and may need a change in `@codeui/kit` or its patch in `patches/@codeui__kit.patch`.
-2. A wrapper in `apps/codeimage/src/ui/` owns the override once, as `SegmentedField` already does for the segmented control. The `globalStyle` call lives in the wrapper's style file with an approved exception.
-3. Allow `globalStyle` when the selector contains `[data-cui=` or `[role=`, by a rule option.
-
-List the 15 to 20 calls of this group with the control each one targets before choosing.
+`codeimage/no-global-style` covers selector cascades outside the global theme. `codeimage/no-codeui-part-marker` keeps app-authored JSX from assigning the kit's part markers. When clearing a baseline entry, check the actual controls the original selector matched at desktop and phone widths.
 
 ### B4. What's new illustrations
 
