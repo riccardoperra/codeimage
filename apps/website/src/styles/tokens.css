@@ -32,4 +32,25 @@
 
   --ci-morph-duration: 700ms;
   --ci-morph-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --ci-animate-stage-min: 400px;
+  --ci-animate-stage-max: 540px;
+  --ci-animate-stage-reserve: 360px;
+  --ci-animate-stage-tablet: clamp(280px, 50vw, 480px);
+  --ci-animate-stage-phone: clamp(240px, 70vw, 420px);
+  --ci-animate-stage-still: clamp(300px, 34vw, 440px);
+  --ci-animate-code-min: 4px;
+  --ci-animate-code-max: 20px;
+  --ci-animate-fill-x: 92;
+  --ci-animate-fill-y: 84;
+  --ci-animate-caption-width: 52ch;
+  --ci-animate-badge-background: rgb(0 0 0 / 0.55);
+  --ci-animate-badge-text: #fff;
+  --ci-animate-progress-height: 3px;
+  --ci-animate-playhead-width: 2px;
+  --ci-animate-playhead-knob: 8px;
+  --ci-animate-curve-point: 7px;
+  --ci-animate-curve-dot: 10px;
+  --ci-animate-glyph-width: 18px;
+  --ci-animate-number-size: 22px;
 }

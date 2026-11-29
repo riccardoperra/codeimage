@@ -1,0 +1,129 @@
+.frame {
+  --ink-04: color-mix(in srgb, var(--code-foreground) 4%, transparent);
+  --ink-08: color-mix(in srgb, var(--code-foreground) 9%, transparent);
+  --ink-20: color-mix(in srgb, var(--code-foreground) 22%, transparent);
+  --ink-35: color-mix(in srgb, var(--code-foreground) 36%, transparent);
+  --ink-62: color-mix(in srgb, var(--code-foreground) 62%, transparent);
+  --ink-90: color-mix(in srgb, var(--code-foreground) 90%, transparent);
+  --code-origin-top: calc(var(--bar-height) + var(--code-top));
+  --tab-width: calc(var(--tab-chars) * 1ch + 4em);
+  position: relative;
+  width: calc(var(--frame-width) * 1em);
+  height: calc(var(--frame-height) * 1em);
+  border-radius: var(--ci-frame-radius);
+  overflow: hidden;
+  color: var(--code-foreground);
+  font-family: var(--cui-font-family-mono);
+  line-height: var(--line-height);
+  text-align: left;
+}
+
+.box {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(
+    var(--columns) * 1ch + var(--gutter-width) + 2 * var(--code-inset)
+  );
+  height: calc(
+    var(--code-origin-top) + var(--rows) * var(--line-height) * 1em +
+      var(--code-bottom)
+  );
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ci-window-radius);
+  box-shadow: var(--ci-window-shadow);
+  transform-origin: 0 0;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  background: var(--code-background);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--bar-height);
+  background: var(--ink-04);
+  box-shadow: inset 0 -1px 0 var(--ink-08);
+}
+
+.header {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.tab,
+.tabOn {
+  font-size: calc(12.5em / 14);
+  width: var(--tab-width);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(8em / 12.5);
+  padding: 0 calc(16em / 12.5);
+  color: var(--ink-62);
+  white-space: nowrap;
+}
+
+.active {
+  background: var(--code-background);
+  color: var(--ink-90);
+  box-shadow: inset -1px 0 0 var(--ink-08);
+}
+
+.tabOn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--code-background);
+  box-shadow:
+    inset -1px 0 0 var(--ink-08),
+    inset 1px 0 0 var(--ink-08);
+}
+
+.tabIcon {
+  flex: none;
+  width: calc(8em / 12.5);
+  height: calc(8em / 12.5);
+  border-radius: calc(2em / 12.5);
+  background: var(--code-accent);
+}
+
+.names {
+  display: grid;
+}
+
+.name {
+  grid-area: 1 / 1;
+}
+
+.token,
+.band,
+.lineNumber {
+  position: absolute;
+  top: calc(var(--code-origin-top) + var(--line, 0) * var(--line-height) * 1em);
+  height: calc(var(--line-height) * 1em);
+}
+
+.token {
+  top: var(--code-origin-top);
+  left: calc(var(--code-inset) + var(--gutter-width));
+  white-space: pre;
+}

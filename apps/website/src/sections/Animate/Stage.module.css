@@ -1,0 +1,122 @@
+.stage {
+  grid-area: stage;
+  position: relative;
+  height: var(--ci-animate-stage-height);
+  min-height: 0;
+  border-radius: var(--cui-radius-dialog);
+  background: var(--cui-surface-panel);
+  container-type: size;
+  overflow: hidden;
+}
+
+.rig {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  font-size: clamp(
+    var(--ci-animate-code-min),
+    min(
+      calc(var(--ci-animate-fill-x) * 1cqw / var(--frame-width)),
+      calc(var(--ci-animate-fill-y) * 1cqh / var(--frame-height))
+    ),
+    var(--ci-animate-code-max)
+  );
+}
+
+.flyer {
+  position: absolute;
+  top: calc(var(--frame-height) * -0.5em);
+  left: calc(var(--frame-width) * -0.5em);
+  z-index: 3;
+  transform-origin: 50% 50%;
+}
+
+.flyer > * {
+  box-shadow: var(--cui-shadow-md);
+}
+
+.tile {
+  position: absolute;
+  top: calc(var(--tile-top) * 1em);
+  left: calc(var(--tile-left) * 1em);
+  width: calc(var(--tile-scale) * var(--frame-width) * 1em);
+}
+
+.first {
+  z-index: 4;
+}
+
+.second {
+  z-index: 1;
+  opacity: 0;
+}
+
+.thumb {
+  position: relative;
+  height: calc(var(--tile-scale) * var(--frame-height) * 1em);
+  border-radius: var(--ci-frame-radius);
+  overflow: hidden;
+}
+
+.second .thumb {
+  box-shadow: var(--cui-shadow-md);
+}
+
+.thumbFrame {
+  scale: var(--tile-scale);
+  transform-origin: 0 0;
+}
+
+.badge {
+  position: absolute;
+  right: 0.5em;
+  bottom: 0.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  height: 1.7em;
+  padding: 0 0.6em;
+  border-radius: var(--cui-radius-full);
+  background: var(--ci-animate-badge-background);
+  color: var(--ci-animate-badge-text);
+  font-family: var(--cui-font-family-sans);
+  font-size: 0.85em;
+  font-weight: var(--cui-font-weight-semibold);
+  line-height: 1;
+}
+
+.first .badge {
+  opacity: 0;
+}
+
+.badgeIcon {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8em;
+  margin-top: 1em;
+  font-family: var(--cui-font-family-sans);
+  white-space: nowrap;
+}
+
+.first .label {
+  opacity: 0;
+}
+
+.label b {
+  font-size: 1.15em;
+  font-weight: var(--cui-font-weight-semibold);
+  color: var(--cui-text-default);
+}
+
+.label span {
+  font-size: 0.9em;
+  color: var(--cui-text-hint);
+}

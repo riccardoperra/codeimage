@@ -1,0 +1,20 @@
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cui-space-4) var(--cui-space-8);
+  padding-top: var(--cui-space-8);
+}
+
+.cli {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-1);
+  min-width: 0;
+}
+
+.command {
+  font-size: var(--cui-font-size-sm);
+  color: var(--cui-text-default);
+  overflow-wrap: anywhere;
+}
