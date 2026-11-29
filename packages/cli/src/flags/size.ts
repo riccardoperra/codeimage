@@ -4,16 +4,28 @@ import type {SignaturePosition} from '../../../../apps/codeimage/src/state/frame
 import {UsageError} from '../errors';
 import type {Flag, FlagValues} from './index';
 
+export const SIZE_TARGETS = {
+  'x-landscape': 'x-landscape',
+  square: 'square',
+  'linkedin-portrait': 'linkedin-portrait',
+  og: 'open-graph',
+} as const;
+
+const SIZE_NAMES = Object.keys(SIZE_TARGETS);
+const SIZE_LIST = `${SIZE_NAMES.slice(0, -1).join(', ')}, or ${SIZE_NAMES.at(-1)}`;
+
 function target(values: FlagValues) {
   if (values.size === undefined) return undefined;
+  const name = values.size;
   const target =
-    typeof values.size === 'string'
-      ? getExportTarget(values.size === 'og' ? 'open-graph' : values.size)
+    typeof name === 'string'
+      ? getExportTarget(
+          Object.hasOwn(SIZE_TARGETS, name)
+            ? SIZE_TARGETS[name as keyof typeof SIZE_TARGETS]
+            : name,
+        )
       : undefined;
-  if (!target)
-    throw new UsageError(
-      '--size: expected x-landscape, square, linkedin-portrait, or og',
-    );
+  if (!target) throw new UsageError(`--size: expected ${SIZE_LIST}`);
   return target;
 }
 
@@ -32,8 +44,7 @@ export const size: Flag = {
     size: {
       type: 'string',
       valueHint: 'target',
-      description:
-        'Export at an exact social size: x-landscape, square, linkedin-portrait, or og',
+      description: `Export at an exact social size: ${SIZE_LIST}`,
     },
     signature: {
       type: 'string',

@@ -3,6 +3,15 @@ import {parseArgs} from 'node:util';
 import {UsageError} from '../errors';
 import type {Ui} from '../ui';
 
+export const FONT_ARGS = {
+  all: {type: 'boolean'},
+  json: {type: 'boolean'},
+  offline: {type: 'boolean'},
+  quiet: {type: 'boolean'},
+  yes: {type: 'boolean', short: 'y'},
+  help: {type: 'boolean', short: 'h'},
+} as const;
+
 export function parseFontArgs(argv: string[]) {
   const [command, ...rest] = argv;
   let args;
@@ -10,14 +19,7 @@ export function parseFontArgs(argv: string[]) {
     args = parseArgs({
       args: rest,
       allowPositionals: true,
-      options: {
-        all: {type: 'boolean'},
-        json: {type: 'boolean'},
-        offline: {type: 'boolean'},
-        quiet: {type: 'boolean'},
-        yes: {type: 'boolean', short: 'y'},
-        help: {type: 'boolean', short: 'h'},
-      },
+      options: FONT_ARGS,
     });
   } catch (error) {
     throw new UsageError(
