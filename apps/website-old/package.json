@@ -1,9 +1,9 @@
 {
-  "name": "@codeimage/website",
+  "name": "@codeimage/website-old",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "vite dev --port 3001",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",

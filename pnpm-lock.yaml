@@ -744,7 +744,7 @@ importers:
         specifier: ^7.4.0
         version: 7.4.0
 
-  apps/website:
+  apps/website-old:
     dependencies:
       '@codeimage/highlight':
         specifier: workspace:*

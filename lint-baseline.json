@@ -1216,39 +1216,39 @@
   "apps/codeimage/vite.config.ts": {
     "codeimage(no-comments)": 2
   },
-  "apps/website/src/components/Landing/ComingSoon/ComingSoon.tsx": {
+  "apps/website-old/src/components/Landing/ComingSoon/ComingSoon.tsx": {
     "eslint(max-lines-per-function)": 1,
     "solid(style-prop)": 3
   },
-  "apps/website/src/components/Landing/EditorSteps/CodeEditor/CodeEditor.tsx": {
+  "apps/website-old/src/components/Landing/EditorSteps/CodeEditor/CodeEditor.tsx": {
     "typescript(no-non-null-assertion)": 2
   },
-  "apps/website/src/components/Landing/EditorSteps/EditorScene/DynamicBackgroundExpansion/DynamicBackgroundExpansion.tsx": {
+  "apps/website-old/src/components/Landing/EditorSteps/EditorScene/DynamicBackgroundExpansion/DynamicBackgroundExpansion.tsx": {
     "eslint(no-nested-ternary)": 1
   },
-  "apps/website/src/components/Landing/EditorSteps/EditorScene/EditorScene.tsx": {
+  "apps/website-old/src/components/Landing/EditorSteps/EditorScene/EditorScene.tsx": {
     "eslint(max-lines-per-function)": 1
   },
-  "apps/website/src/components/Landing/EditorSteps/EditorScene/snippet-theme.ts": {
+  "apps/website-old/src/components/Landing/EditorSteps/EditorScene/snippet-theme.ts": {
     "codeimage(no-comments)": 1
   },
-  "apps/website/src/components/Landing/EditorSteps/StepCard/StepCard.tsx": {
+  "apps/website-old/src/components/Landing/EditorSteps/StepCard/StepCard.tsx": {
     "solid(style-prop)": 1
   },
-  "apps/website/src/components/Landing/EditorSteps/scene.tsx": {
+  "apps/website-old/src/components/Landing/EditorSteps/scene.tsx": {
     "eslint(no-param-reassign)": 1
   },
-  "apps/website/src/components/Landing/Projects/Projects.tsx": {
+  "apps/website-old/src/components/Landing/Projects/Projects.tsx": {
     "solid(style-prop)": 1
   },
-  "apps/website/src/components/Umami/UmamiScript.tsx": {
+  "apps/website-old/src/components/Umami/UmamiScript.tsx": {
     "solid(components-return-once)": 1
   },
-  "apps/website/src/ui.ts": {
+  "apps/website-old/src/ui.ts": {
     "codeimage(disable-directive-format)": 2,
     "codeimage(no-comments)": 27
   },
-  "apps/website/vite.config.ts": {
+  "apps/website-old/vite.config.ts": {
     "codeimage(no-comments)": 1
   },
   "commitlint.config.js": {

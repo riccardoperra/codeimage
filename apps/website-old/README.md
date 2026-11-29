@@ -1,3 +1,5 @@
+This is the previous codeimage.dev landing page, kept for reference. The live site is in `apps/website`.
+
 Welcome to your new TanStack Start app!
 
 # Getting Started
