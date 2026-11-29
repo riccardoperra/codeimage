@@ -29,7 +29,7 @@ export const MacOsTerminal: ParentComponent<MacOsTerminalProps> = props => {
           ref={headerRef}
           data-watermark-header
           data-lite={props.lite === undefined ? undefined : String(props.lite)}
-          data-accent-visible={showTab()}
+          data-accent-visible={String(showTab())}
         >
           <div
             class={styles.headerIconRow}

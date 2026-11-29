@@ -122,6 +122,12 @@ export const header = style({
   },
 });
 
+export const watermarkTransition = style({
+  selectors: {
+    '[data-animation-frame] &[data-transition]': {animation: 'none'},
+  },
+});
+
 export const watermark = style({
   position: 'absolute',
   right: '6px',

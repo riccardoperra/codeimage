@@ -23,7 +23,7 @@ export const WindowsTerminal: ParentComponent<BaseTerminalProps> = props => {
           class={baseStyles.header}
           ref={headerRef}
           data-watermark-header
-          data-accent-visible={showTab()}
+          data-accent-visible={String(showTab())}
         >
           <Show when={!props.showTab && props.title}>
             <span class={baseStyles.title} data-animation-title>

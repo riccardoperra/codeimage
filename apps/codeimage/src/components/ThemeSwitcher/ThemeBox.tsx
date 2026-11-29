@@ -18,7 +18,7 @@ export const ThemeBox: ParentComponent<ThemeBoxProps> = props => {
   return (
     <div
       class={styles.themeBox}
-      data-selected={propsWithDefault.selected}
+      data-selected={propsWithDefault.selected?.toString()}
       style={assignInlineVars({
         [backgroundColorVar]: props.background,
       })}
