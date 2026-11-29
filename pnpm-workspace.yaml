@@ -5,6 +5,7 @@ packages:
   - '!**/test/**'
   - '!**/dist/**'
   - '!**/publish/**'
+  - '!**/generated/**'
 
 saveExact: true
 shellEmulator: true
