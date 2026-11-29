@@ -8,8 +8,8 @@ import {
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuTrigger,
-  IconButton,
-} from '@codeui/kit';
+} from '@ui/DropdownMenu';
+import {IconButton} from '@codeui/solid';
 import {createControlledDialog} from '@core/hooks/createControlledDialog';
 import {useNavigate} from '@solidjs/router';
 import {Show} from 'solid-js';
@@ -29,7 +29,7 @@ export function ToolbarSettingsButton() {
         as={IconButton}
         pill={true}
         size={'xs'}
-        theme={'secondary'}
+        variant={'secondary'}
         aria-label={'Menu'}
       >
         <MenuAlt2Icon size={'sm'} />

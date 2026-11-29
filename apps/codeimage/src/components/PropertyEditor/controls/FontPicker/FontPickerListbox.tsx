@@ -1,4 +1,5 @@
-import type {Listbox} from '@codeui/kit';
+import type {ListboxProps} from '@codeui/solid';
+import {fontOption} from './FontPicker.css';
 
 interface FontPickerListboxProps {
   onEsc: () => void;
@@ -24,14 +25,12 @@ export const createFontPickerListboxProps = (props: FontPickerListboxProps) => {
     get options() {
       return props.items;
     },
-    optionValue: item => item.value,
-    optionTextValue: item => item.label,
+    optionValue: 'value',
+    optionTextValue: 'label',
     itemLabel: item => (
       <span
-        style={{
-          'font-family': `${item.label}, monospace`,
-          'font-size': '80%',
-        }}
+        class={fontOption}
+        style={{'font-family': `${item.label}, monospace`}}
       >
         {item.label}
       </span>
@@ -39,7 +38,9 @@ export const createFontPickerListboxProps = (props: FontPickerListboxProps) => {
     get value() {
       return [props.value];
     },
-    // @ts-expect-error TODO: Fix iterable types
-    onChange: values => props.onChange(values.keys().next().value),
-  } satisfies Parameters<typeof Listbox<Item>>[0];
+    onChange: values => {
+      const option = values.values().next().value;
+      if (option !== undefined) props.onChange(option);
+    },
+  } satisfies ListboxProps<Item, never>;
 };

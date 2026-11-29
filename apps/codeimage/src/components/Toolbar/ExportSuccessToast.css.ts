@@ -1,4 +1,4 @@
-import {buttonStyles} from '@codeui/kit';
+import {tokens} from '@codeui/solid/tokens';
 import {style} from '@vanilla-extract/css';
 
 export const content = style({
@@ -10,5 +10,5 @@ export const content = style({
 });
 
 export const action = style({
-  marginInline: `calc(-1 * ${buttonStyles.buttonVars.padding})`,
+  marginInline: `calc(-1 * ${tokens.space['2']})`,
 });

@@ -1,5 +1,5 @@
-import type {JSX} from 'solid-js';
-import {mergeProps} from 'solid-js';
+import type {JSX} from '@solidjs/web';
+import {merge} from 'solid-js';
 
 interface CodeImageLogoV2Props {
   withGradient?: boolean;
@@ -8,7 +8,7 @@ interface CodeImageLogoV2Props {
 export const CodeImageLogoV2 = (
   props: JSX.IntrinsicElements['svg'] & CodeImageLogoV2Props,
 ) => {
-  const mergedProps = mergeProps({withGradient: true}, props);
+  const mergedProps = merge({withGradient: true}, props);
   const color = '#fff';
 
   return (
@@ -22,8 +22,7 @@ export const CodeImageLogoV2 = (
       <defs>
         <style>
           {`.cls-1 { fill: ${color} } .cls-2 { fill: url(#codeimage-gradient-blue); }`}
-          {`[data-theme-mode=light] .cls-1 { fill: #000 } [data-theme-mode=light] .cls-3 { fill: #fff }`}
-          {`[data-cui-theme=light] .cls-1 { fill: #000 } [data-cui-theme=light] .cls-3 { fill: #fff }`}
+          {`[data-codeimage-frame-mode=light] .cls-1 { fill: #000 } [data-codeimage-frame-mode=light] .cls-3 { fill: #fff }`}
         </style>
         <linearGradient
           id="codeimage-gradient-blue"

@@ -1,10 +1,19 @@
 import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../i18n';
-import {Button, Dialog, IconButton, icons, Tooltip} from '@codeui/kit';
-import {Dialog as KDialog} from '@kobalte/core/dialog';
-import {createEffect, For, onCleanup, onMount, Show, untrack} from 'solid-js';
-import {Dynamic} from 'solid-js/web';
-import {getWhatsNew, type RELEASES} from '../../state/whats-new';
+import {Button, IconButton, Tooltip} from '@codeui/solid';
+import {icons} from '@ui/kit-icons';
+import {Dialog} from '@codeui/solid/dialog';
+import {Title} from '@codeui/solid/dialog/parts';
+import {
+  For,
+  onCleanup,
+  Show,
+  untrack,
+  createSignal,
+  createTrackedEffect,
+} from 'solid-js';
+import {Dynamic} from '@solidjs/web';
+import {getWhatsNew, type RELEASES} from '@codeimage/store/whats-new';
 import {illustrations} from './illustrations';
 import {
   curve,
@@ -15,6 +24,8 @@ import {
   showcaseAt,
 } from './motion';
 import {releaseDate, releaseTitle} from './releaseDate';
+import {ShowcaseAccessories} from './ShowcaseAccessories';
+import * as dialogStyles from './Showcase.css';
 import * as styles from './whats-new.css';
 
 const at = (start: number) => ({'--whats-new-at': ms(start)});
@@ -24,7 +35,6 @@ const cardAt = (index: number, count: number) => {
   return {
     ...at(start),
     '--whats-new-play-at': ms(play),
-    // A full row, pairs, then three thirds tile both six and eight cards.
     '--whats-new-span': index === 0 ? 6 : index < count - 3 ? 3 : 2,
   };
 };
@@ -37,7 +47,7 @@ export function Showcase(props: {
   const news = getWhatsNew();
   const headlines = () =>
     props.release.highlights.filter(highlight => !('accessory' in highlight));
-  let title!: HTMLDivElement;
+  const [title, setTitle] = createSignal<HTMLDivElement>();
   let exit: Animation | undefined;
   let minimizing = false;
   let closing = false;
@@ -58,7 +68,7 @@ export function Showcase(props: {
         if (trigger?.checkVisibility()) trigger.focus({preventScroll: true});
       });
     };
-    const panel = title.closest<HTMLElement>(
+    const panel = title()?.closest<HTMLElement>(
       '[role="dialog"], [role="alertdialog"]',
     );
     if (keyboard || !panel) return finish();
@@ -74,26 +84,11 @@ export function Showcase(props: {
     );
     void exit.finished.then(finish).catch(() => {});
   };
-  onMount(() => {
-    const panel = title.closest('[role="dialog"], [role="alertdialog"]');
-    // Escape belongs to the sheet, including while a tooltip or exit is active.
-    const interrupt = (event: Event) => {
-      if (!(event instanceof KeyboardEvent) || event.key !== 'Escape') return;
-      event.preventDefault();
-      event.stopPropagation();
-      if (closing) {
-        closing = false;
-      }
-      close(true);
-    };
-    panel?.addEventListener('keydown', interrupt, true);
-    onCleanup(() => panel?.removeEventListener('keydown', interrupt, true));
-  });
   const minimize = (event: MouseEvent) => {
     if (minimizing || closing) return;
     const keyboard = fromKeyboard(event);
     if (keyboard) return props.minimize(true);
-    const panel = title.closest<HTMLElement>(
+    const panel = title()?.closest<HTMLElement>(
       '[role="dialog"], [role="alertdialog"]',
     );
     if (!panel) return props.minimize(false);
@@ -129,8 +124,6 @@ export function Showcase(props: {
   });
   onCleanup(() =>
     requestAnimationFrame(() => {
-      // An announcement has no opener for the modal to restore focus to.
-      // A reveal may already have focused its target in the meantime.
       if (document.activeElement === document.body)
         [...document.querySelectorAll<HTMLElement>('button:not([disabled])')]
           .find(
@@ -144,7 +137,7 @@ export function Showcase(props: {
     }),
   );
   const [t, {locale}] = useI18n<AppLocaleEntries>();
-  createEffect(() =>
+  createTrackedEffect(() =>
     props.release.highlights.forEach(highlight =>
       news.opened(highlight.id, 'showcase'),
     ),
@@ -152,18 +145,29 @@ export function Showcase(props: {
   return (
     <Dialog
       size="xl"
+      motion="none"
+      classes={{panel: dialogStyles.panel}}
       open
+      onEscapeKeyDown={event => {
+        event.preventDefault();
+        closing = false;
+        close(true);
+      }}
       onOpenChange={open => {
         if (!open) close(false);
       }}
     >
-      <div ref={title} class={styles.sheetTitle}>
-        <KDialog.Title>{t('editor.whatsNew')}</KDialog.Title>
+      <div ref={setTitle} class={styles.sheetTitle}>
+        <Title class={dialogStyles.title}>{t('editor.whatsNew')}</Title>
         <div class={styles.headerActions}>
-          <Tooltip content={t('whatsNew.minimize')}>
+          <Tooltip
+            content={t('whatsNew.minimize')}
+            mount={title()}
+            placement="bottom-end"
+          >
             <IconButton
               size="xs"
-              theme="secondary"
+              variant="secondary"
               aria-label={t('whatsNew.minimize')}
               onClick={minimize}
             >
@@ -184,10 +188,10 @@ export function Showcase(props: {
             </IconButton>
           </Tooltip>
           <IconButton
-            onClick={event => close(fromKeyboard(event))}
+            onClick={(event: MouseEvent) => close(fromKeyboard(event))}
             aria-label={t('common.close')}
             size="xs"
-            theme="secondary"
+            variant="secondary"
           >
             <icons.CloseIcon />
           </IconButton>
@@ -244,8 +248,8 @@ export function Showcase(props: {
                         <div class={styles.actions}>
                           <Button
                             size="sm"
-                            theme="secondary"
-                            onClick={event =>
+                            variant="secondary"
+                            onClick={(event: MouseEvent) =>
                               close(fromKeyboard(event), () =>
                                 news.showMe(located().id, 'showcase'),
                               )
@@ -262,57 +266,20 @@ export function Showcase(props: {
             )}
           </For>
         </div>
-        <section class={styles.accessories} aria-labelledby="whats-new-also">
-          <h3 id="whats-new-also" class={styles.alsoTitle}>
-            {t('whatsNew.alsoNew')}
-          </h3>
-          <For
-            each={props.release.highlights.filter(
-              highlight => 'accessory' in highlight,
-            )}
-          >
-            {highlight => (
-              <article class={styles.accessory} data-highlight={highlight.id}>
-                <div class={styles.accessoryThumb}>
-                  <Dynamic
-                    component={illustrations[highlight.id]}
-                    mode="thumb"
-                  />
-                </div>
-                <div class={styles.accessoryCopy}>
-                  <h4 class={styles.accessoryTitle}>
-                    {t(`whatsNew.highlights.${highlight.id}.title`)}
-                  </h4>
-                  <p class={styles.accessoryBody}>
-                    {t(`whatsNew.highlights.${highlight.id}.body`)}
-                  </p>
-                </div>
-                <Show
-                  when={
-                    highlight.where !== null && news.canShowMe(highlight.id)
-                  }
-                >
-                  <Button
-                    size="sm"
-                    theme="secondary"
-                    onClick={event =>
-                      close(fromKeyboard(event), () =>
-                        news.showMe(highlight.id, 'showcase'),
-                      )
-                    }
-                  >
-                    {t('whatsNew.showMe')}
-                  </Button>
-                </Show>
-              </article>
-            )}
-          </For>
-        </section>
+        <ShowcaseAccessories
+          release={props.release}
+          reveal={(id, event) =>
+            close(fromKeyboard(event), () => news.showMe(id, 'showcase'))
+          }
+        />
         <footer
           class={`${styles.sheetFooter} ${styles.fade}`}
           style={at(showcaseAt.footer)}
         >
-          <Button theme="primary" onClick={event => close(fromKeyboard(event))}>
+          <Button
+            variant="primary"
+            onClick={(event: MouseEvent) => close(fromKeyboard(event))}
+          >
             {t('whatsNew.start')}
           </Button>
           <a

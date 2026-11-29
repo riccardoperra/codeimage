@@ -136,7 +136,9 @@ The What's new surfaces keep their own table of durations in `components/WhatsNe
 
 ## Styling
 
-- Styles are vanilla-extract `.css.ts` files with tokens from `@codeimage/ui` (`themeVars`). Plain CSS files are not accepted, even for an experiment.
+- Keep styles in vanilla-extract `.css.ts` files. Use `@codeui/kit/tokens` for the editor UI and use the kit's size and density settings for control dimensions.
+- Customize a kit control with public props and tokens first. Use `class` or `classes` for a specific part. Scope changes to the affected control so button, role and wildcard selectors cannot restyle other controls in the panel.
+- CodeUI owns `data-cui` part markers. Read documented markers where needed and use app classes or attributes for local markup.
 - Read state from data attributes on the page root, such as `data-layout`, `data-panel-nav` and `data-panel-side`, not from generated class names.
 - Use `zoom` to fit the frame, not `transform`. A transformed ancestor misplaces CodeMirror's tooltips.
 

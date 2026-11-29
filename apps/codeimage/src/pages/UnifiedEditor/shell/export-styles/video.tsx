@@ -1,7 +1,8 @@
 import {useI18n} from '@codeimage/locale';
-import {Button, IconButton, icons} from '@codeui/kit';
+import {icons} from '@ui/kit-icons';
+import {Button, IconButton} from '@codeui/solid';
 import {onCleanup} from 'solid-js';
-import {Popover} from '@kobalte/core/popover';
+import {Popover} from '@ui/Popover';
 import type {AppLocaleEntries} from '../../../../i18n';
 import {DownloadIcon} from '../../../../components/Icons/Download';
 import type {ExportControlProps} from '../ExportControl';
@@ -32,7 +33,7 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
     >
       <Button
         class={styles.main}
-        theme="primary"
+        variant="primary"
         size={props.size}
         leftIcon={<DownloadIcon />}
         disabled={disabled()}
@@ -50,7 +51,7 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
         <Popover.Trigger
           as={IconButton}
           class={styles.more}
-          theme="primary"
+          variant="primary"
           size={props.size}
           aria-label={t('editor.moreExport')}
           disabled={disabled()}

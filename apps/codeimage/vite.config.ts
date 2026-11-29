@@ -2,25 +2,38 @@ import {vanillaExtractPlugin} from '@vanilla-extract/vite-plugin';
 import {fileURLToPath} from 'node:url';
 import type {Plugin, UserConfigExport} from 'vite';
 import {defineConfig} from 'vite';
-import solidPlugin from 'vite-plugin-solid';
+import solidPlugin from '@solidjs/vite-plugin';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import {withStaticVercelPreview} from '../../scripts/vercel-output-build';
 
+function appStyles(mode: string): Plugin[] {
+  if (mode !== 'render')
+    return vanillaExtractPlugin({unstable_mode: 'transform'});
+
+  return vanillaExtractPlugin({
+    unstable_mode: 'emitCss',
+    unstable_pluginFilter: ({name}) =>
+      name === 'solid' || name === 'vite-tsconfig-paths',
+  }).map(plugin => {
+    if (typeof plugin.transform !== 'function') return plugin;
+    return {
+      ...plugin,
+      transform: {
+        filter: {
+          id: {exclude: /\/node_modules\/@codeui\/(solid|styles)\/dist\//},
+        },
+        handler: plugin.transform,
+      },
+    };
+  });
+}
+
 const config: UserConfigExport = defineConfig(({mode}) => ({
   plugins: [
-    vanillaExtractPlugin(
-      mode === 'render'
-        ? {
-            unstable_mode: 'emitCss',
-            unstable_pluginFilter: ({name}) =>
-              name === 'solid' || name === 'vite-tsconfig-paths',
-          }
-        : {unstable_mode: 'transform'},
-    ),
+    appStyles(mode),
     solidPlugin({
       ssr: mode === 'render',
       solid: mode === 'render' ? {hydratable: false} : undefined,
-      extensions: ['.tsx', '.ts'],
     }),
     tsconfigPaths(),
     {
@@ -113,7 +126,9 @@ const config: UserConfigExport = defineConfig(({mode}) => ({
             },
           ],
         }
-      : undefined,
+      : {
+          dedupe: ['solid-js', '@solidjs/web', '@kobalte/core'],
+        },
   ssr: mode === 'render' ? {noExternal: true} : undefined,
   optimizeDeps: {
     include: ['@codemirror/state', '@codemirror/view', '@codemirror/language'],

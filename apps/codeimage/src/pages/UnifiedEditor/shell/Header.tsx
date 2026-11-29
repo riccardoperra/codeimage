@@ -2,10 +2,9 @@ import type {AppLocaleEntries} from '../../../i18n';
 import {useI18n} from '@codeimage/locale';
 import {getAuth0State} from '@codeimage/store/auth/auth0';
 import {getEditorSyncAdapter} from '@codeimage/store/editor/createEditorSync';
-import {Button, buttonStyles, IconButton, Link} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {useModality} from '@core/hooks/isMobile';
-import {A as LocalLink} from '@solidjs/router';
-import {createEffect, createSignal, onCleanup, Show, untrack} from 'solid-js';
+import {createSignal, Show, untrack, createTrackedEffect} from 'solid-js';
 import {CodeImageLogoV2} from '../../../components/Icons/CodeImageLogoV2';
 import {CollectionIcon} from '../../../components/Icons/Collection';
 import {ShareButton} from '../../../components/Toolbar/ShareButton';
@@ -52,18 +51,16 @@ export function Header(props: {stage: Stage}) {
         <CodeImageLogoV2 height={28} withGradient={true} />
       </div>
       <Show when={loggedIn() && modality === 'full'}>
-        <Link
-          as={LocalLink}
-          href={'/dashboard'}
-          class={buttonStyles.button({
-            theme: 'secondary',
-            variant: 'ghost',
-            size: 'sm',
-          })}
+        <Button
+          as="a"
+          href="/"
+          variant="secondary"
+          ghost
+          size="sm"
+          leftIcon={<CollectionIcon />}
         >
-          <CollectionIcon />
           {t('editor.dashboard')}
-        </Link>
+        </Button>
       </Show>
 
       <Show when={modality === 'full' && isRemote()}>
@@ -82,8 +79,8 @@ export function Header(props: {stage: Stage}) {
                 {...trigger}
                 class={styles.search}
                 size={'sm'}
-                theme={'secondary'}
-                variant={'ghost'}
+                variant={'secondary'}
+                ghost
                 leftIcon={<SearchIcon size={16} />}
               >
                 {t('editor.commands')}
@@ -96,8 +93,8 @@ export function Header(props: {stage: Stage}) {
           <IconButton
             class={styles.extraButton}
             size="sm"
-            theme="secondary"
-            variant="ghost"
+            variant="secondary"
+            ghost
             aria-label={t('editor.experiments')}
             title={t('editor.experiments')}
             aria-haspopup="dialog"
@@ -111,8 +108,8 @@ export function Header(props: {stage: Stage}) {
         <Show when={headerHosts('settings')}>
           <IconButton
             size={'sm'}
-            theme={'secondary'}
-            variant={'ghost'}
+            variant={'secondary'}
+            ghost
             aria-label={t('editor.settings')}
             title={t('editor.settings')}
             aria-haspopup="dialog"
@@ -146,7 +143,7 @@ function WhatsNewButton() {
   const [present, setPresent] = createSignal(false);
   let button: HTMLButtonElement | undefined;
 
-  createEffect(() => {
+  createTrackedEffect(() => {
     const visible = news.headerEntry();
     const pointer = untrack(news.interaction) === 'pointer';
     let animation: Animation | undefined;
@@ -178,10 +175,10 @@ function WhatsNewButton() {
         };
       });
     }
-    onCleanup(() => {
+    return () => {
       cancelled = true;
       animation?.cancel();
-    });
+    };
   });
 
   return (
@@ -190,8 +187,8 @@ function WhatsNewButton() {
         ref={button}
         class={styles.extraButton}
         size="sm"
-        theme="secondary"
-        variant="ghost"
+        variant="secondary"
+        ghost
         aria-controls="whats-new-nudge"
         inert={!news.headerEntry() || undefined}
         data-whats-new-trigger

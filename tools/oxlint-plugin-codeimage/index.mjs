@@ -4,6 +4,7 @@ import {noStaticInlineStyle} from './rules/no-static-inline-style.mjs';
 import {noDocumentQuery} from './rules/no-document-query.mjs';
 import {noGlobalKeyListener} from './rules/no-global-key-listener.mjs';
 import {noComments} from './rules/no-comments.mjs';
+import {noCodeuiPartMarker} from './rules/no-codeui-part-marker.mjs';
 
 export default {
   meta: {name: 'codeimage'},
@@ -14,5 +15,6 @@ export default {
     'no-document-query': noDocumentQuery,
     'no-global-key-listener': noGlobalKeyListener,
     'no-comments': noComments,
+    'no-codeui-part-marker': noCodeuiPartMarker,
   },
 };

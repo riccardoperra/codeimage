@@ -1,24 +1,27 @@
 import {EditorConfigStore} from '@codeimage/store/editor/config.store';
-import {provideState} from 'statebuilder';
+import {useStore} from 'statebuilder';
 import {useI18n} from '@codeimage/locale';
 import {detectSecrets} from '@codeimage/secrets';
 import {getRootEditorStore} from '@codeimage/store/editor';
 import {getWhatsNew} from '@codeimage/store/whats-new';
 import {getActiveEditorStore} from '@codeimage/store/editor/activeEditor';
-import {dispatchCopyToClipboard} from '@codeimage/store/effects/onCopyToClipboard';
-import {toast} from '@codeimage/ui';
+import {
+  copyingToClipboard,
+  dispatchCopyToClipboard,
+} from '@codeimage/store/effects/onCopyToClipboard';
+import {editorNotifications, notifications} from '@ui/notifications';
 import {altText} from '@core/altText';
 import {getUmami} from '@core/constants/umami';
 import {loadLanguage} from '@core/snapshot/tokenize';
 import {
-  batch,
+  flush,
   createComponent,
   createSignal,
   getOwner,
   runWithOwner,
 } from 'solid-js';
 import type {Accessor} from 'solid-js';
-import {render} from 'solid-js/web';
+import {mountOwnedView} from '@core/helpers/mount-owned-view';
 import {redactTabCode} from '../../../components/CustomEditor/plugins/secrets';
 import {PreviewFrame} from '../../../components/Frame/PreviewFrame';
 import type {EditorPageState} from '../page-state';
@@ -108,7 +111,7 @@ export function createExporter(
 ): Exporter {
   const editable = () => pageState().editable;
   const ready = () => pageState().ready;
-  const config = provideState(EditorConfigStore);
+  const config = useStore(EditorConfigStore);
   const [t] = useI18n<AppLocaleEntries>();
   const editor = getRootEditorStore();
   const owner = getOwner();
@@ -139,16 +142,12 @@ export function createExporter(
     const files = await renderTabFiles(tabs, async tab => {
       const language = await loadLanguage(tab.languageId, tab.tab.tabName);
       let frame: HTMLDivElement | undefined;
-      const dispose = render(
-        () =>
-          createComponent(PreviewFrame, {
-            tab,
-            language,
-            ref: el => (frame = el),
-          }),
-        document.createElement('div'),
-        undefined,
-        {owner},
+      const dispose = mountOwnedView(owner, document.createElement('div'), () =>
+        createComponent(PreviewFrame, {
+          tab,
+          language,
+          ref: el => (frame = el),
+        }),
       );
       try {
         return await exportImage({
@@ -164,18 +163,18 @@ export function createExporter(
   };
 
   const showError = () =>
-    runWithOwner(owner, () =>
-      toast.error(() => t('export.genericSaveError'), {
-        position: 'bottom-center',
-      }),
-    );
+    editorNotifications.show({
+      tone: 'danger',
+      description: () => t('export.genericSaveError'),
+      theme: 'page',
+    });
 
   const run = async (
     action: ExportAction,
     choice: ExportChoice,
   ): Promise<ExportOutcome> => {
     if (!ready()) return {status: 'not-ready'};
-    if (busy() || dispatchCopyToClipboard.loading()) return {status: 'busy'};
+    if (busy() || copyingToClipboard()) return {status: 'busy'};
     if (action === 'animation') {
       animation.show();
       return {status: 'started'};
@@ -187,7 +186,7 @@ export function createExporter(
     if (action === 'copy') {
       const element = ref();
       if (!element) return {status: 'not-ready'};
-      dispatchCopyToClipboard({
+      void dispatchCopyToClipboard({
         ref: element,
         renderer: config.get.renderer,
         pixelRatio: choice.pixelRatio,
@@ -221,11 +220,8 @@ export function createExporter(
             }),
           ));
       if (!result) return {status: 'canceled'};
-      if (mode !== ExportMode.newTab) {
-        runWithOwner(owner, () =>
-          showExportSuccessToast('altText.exported', text),
-        );
-      }
+      if (mode !== ExportMode.newTab)
+        showExportSuccessToast('altText.exported', text);
       return {status: 'done'};
     } catch {
       showError();
@@ -240,8 +236,7 @@ export function createExporter(
     choice?: ExportChoice,
   ): Promise<ExportOutcome> => {
     if (!ready()) return {status: 'not-ready'};
-    if (busy() || pending() || dispatchCopyToClipboard.loading())
-      return {status: 'busy'};
+    if (busy() || pending() || copyingToClipboard()) return {status: 'busy'};
     const count = secrets();
     if (count > 0) {
       setPending({action, choice});
@@ -267,9 +262,19 @@ export function createExporter(
     navigator.clipboard.writeText(text).then(
       () => {
         getWhatsNew().seen('alt');
-        toast.success(() => t('altText.copied'));
+        notifications.show({
+          tone: 'success',
+          description: () => t('altText.copied'),
+          theme: 'page',
+          duration: 2000,
+        });
       },
-      () => toast.error(() => t('altText.copyError')),
+      () =>
+        notifications.show({
+          tone: 'danger',
+          description: () => t('altText.copyError'),
+          theme: 'page',
+        }),
     );
   };
 
@@ -278,7 +283,7 @@ export function createExporter(
     exportAnimation: () => request('animation'),
     startAnimation: () => request('animationStart'),
     ready,
-    busy: () => !ready() || busy() || dispatchCopyToClipboard.loading(),
+    busy: () => !ready() || busy() || copyingToClipboard(),
     tabs: () => editor.state.editors.length,
     image: choice => request('image', choice),
     eachTab: choice => request('eachTab', choice),
@@ -303,14 +308,16 @@ export function createExporter(
     redactSecrets: () => {
       if (!editable()) return;
       getWhatsNew().seen('redact');
-      batch(() => {
-        editor.state.editors.forEach((tab, index) => {
+      flush(() => {
+        editor.state.editors.forEach(tab => {
           const redacted = redactTabCode(
             tab.code,
             editor.isActive(tab.id) ? editor.activeEditorView() : undefined,
           );
           if (redacted !== tab.code)
-            editor.actions.setEditors(index, 'code', redacted);
+            editor.actions.updateEditor(tab.id, draft => {
+              draft.code = redacted;
+            });
         });
       });
     },

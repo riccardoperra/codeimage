@@ -1,5 +1,21 @@
 import {themeVars} from '@codeimage/ui';
 import {globalFontFace, globalStyle} from '@vanilla-extract/css';
+import interItalic from 'inter-ui/variable/InterVariable-Italic.woff2?url';
+import interNormal from 'inter-ui/variable/InterVariable.woff2?url';
+
+for (const family of ['Inter', 'Inter var']) {
+  for (const [fontStyle, url] of [
+    ['normal', interNormal],
+    ['italic', interItalic],
+  ]) {
+    globalFontFace(family, {
+      fontDisplay: 'swap',
+      fontStyle,
+      fontWeight: '100 900',
+      src: `url("${url}") format("woff2")`,
+    });
+  }
+}
 
 globalStyle('body', {
   fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
@@ -14,7 +30,7 @@ globalStyle('body', {
 
 const cssVar = /(--)[^,:)]+/;
 
-globalStyle(`[data-codeimage-theme=dark]`, {
+globalStyle(':root[data-cui-theme=dark]', {
   [cssVar.exec(themeVars.dynamicColors.panel.background)![0]]: '#151516',
   [cssVar.exec(themeVars.dynamicColors.background)![0]]: '#0f0f10',
 });

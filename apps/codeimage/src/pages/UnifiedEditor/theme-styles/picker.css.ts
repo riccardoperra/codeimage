@@ -1,4 +1,5 @@
 import {themeVars, withThemeMode} from '@codeimage/ui';
+import {tokens} from '@codeui/solid/tokens';
 import {style} from '@vanilla-extract/css';
 
 const strongEaseOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -30,16 +31,20 @@ export const tools = style({
 // Both fit one row in a phone panel, 340px; a 320px desktop panel stacks them.
 export const search = style({flex: '1 1 160px', minWidth: 0});
 
-/*
- * SegmentedField's adapt makes the kit control height: 100%, which falls back
- * to its line height under a parent of auto height. The kit's field heights,
- * the search field's too, give that 100% something to resolve against.
- */
 export const filter = style({
   flex: '1 1 168px',
   maxWidth: '320px',
-  height: '36px',
-  selectors: {'&[data-size="md"]': {height: '40px'}},
+});
+
+export const touchSegment = style({
+  selectors: {
+    '&::before': {
+      content: '""',
+      position: 'absolute',
+      insetBlock: `calc(-1 * ${tokens.space['1']})`,
+      insetInline: 0,
+    },
+  },
 });
 
 // The padding keeps focus rings and selection rings inside the scroller.

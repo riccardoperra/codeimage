@@ -5,7 +5,7 @@ import * as styles from './panels.css';
 export function ThemesPanel(props: PanelProps) {
   return (
     <div class={styles.themeBody}>
-      <props.ThemePicker size={props.size()} />
+      <props.ThemePicker touchDensity={props.size() === 'md'} />
     </div>
   );
 }

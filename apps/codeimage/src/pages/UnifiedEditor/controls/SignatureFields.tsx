@@ -19,9 +19,9 @@ import {
   readProfile,
   writeProfile,
 } from '@codeimage/store/frame/signature';
-import {Select, TextField} from '@codeui/kit';
+import {TextField, Select} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
-import type {JSX} from 'solid-js';
+import type {JSX} from '@solidjs/web';
 import {createSignal, Show} from 'solid-js';
 import {PlatformIcon} from '../../../components/Frame/FrameSignature';
 import type {AppLocaleEntries} from '../../../i18n';
@@ -267,7 +267,7 @@ export function SignatureProfileField(props: {id?: string}) {
           itemLabel={source => PLATFORM_NAMES[source]}
           valueComponent={() => PROFILE_PREFIX[platform()]}
           disallowEmptySelection
-          slotClasses={{root: styles.prefix}}
+          classes={{root: styles.prefix, trigger: styles.prefixTrigger}}
         />
         <TextField
           id={props.id}
@@ -276,7 +276,7 @@ export function SignatureProfileField(props: {id?: string}) {
           placeholder={t('signature.profilePlaceholder')}
           value={stored()?.account ?? ''}
           onChange={write}
-          slotClasses={{root: styles.prefixedRoot, input: styles.prefixedInput}}
+          classes={{root: styles.prefixedRoot, input: styles.prefixedInput}}
         />
       </div>
       <span

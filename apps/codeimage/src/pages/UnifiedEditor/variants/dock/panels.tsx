@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import type {LocaleKeys} from '@codeimage/locale';
-import {Button, Listbox} from '@codeui/kit';
+import {Button, Listbox} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import {createSignal, For, Match, Show, Switch} from 'solid-js';
 import type {Component} from 'solid-js';
@@ -37,9 +37,9 @@ function ThemesPanel() {
     list.scrollLeft += event.deltaY;
   };
   return (
-    <div class={`${styles.panel} ${styles.themes}`} on:wheel={onWheel}>
+    <div class={`${styles.panel} ${styles.themes}`} onWheel={onWheel}>
       <dock.ThemePicker
-        size={dock.compact() ? 'md' : 'sm'}
+        touchDensity={dock.compact()}
         autofocus
         releaseEscape
         onPick={(_, byKeyboard) => dock.closeAfterPick(byKeyboard)}
@@ -238,7 +238,7 @@ function PhoneActions() {
           <Button
             {...trigger}
             size={'sm'}
-            theme={'secondary'}
+            variant={'secondary'}
             leftIcon={<SearchIcon />}
           >
             {t('editor.searchAllOptions')}
@@ -247,7 +247,7 @@ function PhoneActions() {
       </CommandMenuButton>
       <Button
         size={'sm'}
-        theme={'secondary'}
+        variant={'secondary'}
         leftIcon={<SparklesIcon />}
         disabled={!dock.stage.canFormat()}
         onClick={() => void dock.stage.format()}

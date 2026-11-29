@@ -1,10 +1,10 @@
 import type {AppLocaleEntries} from '../../../i18n';
 import {useI18n} from '@codeimage/locale';
-import {Button, TextField} from '@codeui/kit';
+import {Button, TextField} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import type {Component} from 'solid-js';
-import {createEffect, onCleanup, onMount, Show} from 'solid-js';
-import {Dynamic} from 'solid-js/web';
+import {onCleanup, onSettled, untrack, Show} from 'solid-js';
+import {Dynamic} from '@solidjs/web';
 import type {EditorControlsModel, ThemeEntry} from '../model';
 import type {Stage} from '../stage';
 import {AaList} from './aa-list';
@@ -28,8 +28,7 @@ const LISTS: Record<ThemeStyleId, Component<ThemeListProps>> = {
 
 /** What a layout sets on the theme picker it places. */
 export interface ThemePickerSlotProps {
-  /** Size of the kit fields: `md` on touch layouts. */
-  readonly size?: 'sm' | 'md';
+  readonly touchDensity?: boolean;
   /** Focuses the selected theme on mount, for pickers that open in a tray or a sheet. */
   readonly autofocus?: boolean;
   /** After a click or Enter applied a theme. */
@@ -58,8 +57,8 @@ export function ThemePicker(props: ThemePickerProps) {
     releaseEscape: props.releaseEscape,
   });
   onCleanup(() => props.model.endPreview());
-  onMount(() => {
-    if (props.autofocus) browser.focusSelected();
+  onSettled(() => {
+    if (untrack(() => props.autofocus)) browser.focusSelected();
   });
 
   const showAll = () => {
@@ -68,11 +67,15 @@ export function ThemePicker(props: ThemePickerProps) {
   };
 
   return (
-    <div class={styles.root} data-theme-style={props.style}>
+    <div
+      class={styles.root}
+      data-theme-style={props.style}
+      data-cui-density={props.touchDensity ? 'touch' : undefined}
+    >
       <div class={styles.tools}>
         <div
           class={styles.search}
-          on:keydown={(event: KeyboardEvent) => {
+          onKeyDown={(event: KeyboardEvent) => {
             if (event.key === 'ArrowDown') {
               event.preventDefault();
               browser.focusFirst();
@@ -84,21 +87,17 @@ export function ThemePicker(props: ThemePickerProps) {
           }}
         >
           <TextField
-            size={props.size ?? 'sm'}
+            size="sm"
             placeholder={t('themeSwitcher.search')}
-            // The kit labels its root, not the input.
-            ref={input =>
-              createEffect(() =>
-                input.setAttribute('aria-label', t('editor.searchThemes')),
-              )
-            }
+            aria-label={t('editor.searchThemes')}
             value={browser.query()}
             onChange={browser.setQuery}
           />
         </div>
-        <div class={styles.filter} data-size={props.size ?? 'sm'}>
+        <div class={styles.filter}>
           <SegmentedField
-            size={props.size ?? 'sm'}
+            size="sm"
+            itemClass={props.touchDensity ? styles.touchSegment : undefined}
             adapt
             value={browser.mode()}
             onChange={browser.setMode}
@@ -116,7 +115,7 @@ export function ThemePicker(props: ThemePickerProps) {
           fallback={
             <div class={styles.empty}>
               <p>{t('editor.noTheme', {query: browser.query()})}</p>
-              <Button size="sm" theme="secondary" onClick={showAll}>
+              <Button size="sm" variant="secondary" onClick={showAll}>
                 {t('editor.showThemes')}
               </Button>
             </div>

@@ -1,7 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {Box, Text} from '@codeimage/ui';
-import {Button} from '@codeui/kit';
-import {A as Link} from '@solidjs/router';
+import {Button} from '@codeui/solid';
 import type {AppLocaleEntries} from '../../i18n';
 import * as styles from './NotFoundPage.css';
 
@@ -15,12 +14,11 @@ export default function NotFoundPage() {
       <Box marginTop={12}>
         <Button
           size={'md'}
-          theme={'primary'}
-          as={Link}
+          variant={'primary'}
+          as="a"
           href={'/'}
           style={{'text-decoration': 'unset'}}
         >
-          {/*// TODO: remove text decoration add link*/}
           {t('notFound.goToHome')}
         </Button>
       </Box>
