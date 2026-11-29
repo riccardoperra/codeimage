@@ -1,6 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {editorNotifications} from '@ui/notifications';
 import type {AppLocaleEntries} from '../../i18n';
+import {scheduleGitHubStarPrompt} from './GitHubStarToast';
 import {CopyAltTextButton} from './CopyAltTextButton';
 import * as styles from './ExportSuccessToast.css';
 
@@ -27,4 +28,5 @@ export function showExportSuccessToast(
       );
     },
   });
+  scheduleGitHubStarPrompt();
 }

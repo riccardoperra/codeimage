@@ -6,10 +6,7 @@ import {auditPresetCases, auditPresetPersistence} from './presets.mjs';
 import {auditLineMarks} from './audit-line-marks.mjs';
 import {auditLineMarksNews} from './audit-line-marks-news.mjs';
 import {auditWhatsNew} from './audit-whats-new.mjs';
-import {
-  verifyExportDialog,
-  verifyExportNotification,
-} from './export-dialog.mjs';
+import {auditExportNotifications} from './audit-export-notifications.mjs';
 import {auditEditor} from './editor-responsiveness.mjs';
 import {auditKeyboard} from './shortcut-help.mjs';
 import {createMockContext} from './mock-context.mjs';
@@ -421,14 +418,7 @@ export async function audit({page, context, base, out, server}) {
   await feature('preset-persistence', () =>
     auditPresetPersistence({fresh, out}),
   );
-  await feature('export-dialog', () =>
-    fresh({name: 'export-dialog', layout: 'inspector'}, fixture =>
-      verifyExportDialog(fixture, out),
-    ),
-  );
-  await feature('export-notification', () =>
-    verifyExportNotification({page, editor, download}),
-  );
+  await auditExportNotifications({feature, fresh, page, editor, download, out});
   await feature('export-options', async () => {
     try {
       await editor().fill('const exportOptions = true;');
