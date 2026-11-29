@@ -1,0 +1,33 @@
+:root {
+  --ci-page-width: 1392px;
+
+  --ci-display-size: clamp(2.75rem, 4.1vw, 4rem);
+  --ci-display-size-phone: clamp(2.25rem, 10.4vw, 3.25rem);
+  --ci-display-line-height: 1.04;
+  --ci-display-tracking: -0.03em;
+  --ci-heading-size: clamp(2rem, 3.4vw, 3rem);
+  --ci-heading-xl-size: clamp(2.25rem, 4vw, 3.75rem);
+  --ci-heading-line-height: 1.06;
+  --ci-heading-tracking: -0.025em;
+  --ci-statement-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  --ci-statement-line-height: 1.18;
+  --ci-statement-tracking: -0.022em;
+
+  --ci-code-size: 14px;
+  --ci-code-line-height: 1.65;
+  --ci-frame-radius: 6px;
+  --ci-window-radius: 12px;
+  --ci-window-shadow:
+    0 28px 56px -20px rgb(0 0 0 / 0.55), 0 10px 22px -10px rgb(0 0 0 / 0.4);
+
+  --ci-mark-added-background: rgb(46 160 67 / 0.18);
+  --ci-mark-added-sign: #2ea043;
+  --ci-mark-removed-background: rgb(248 81 73 / 0.18);
+  --ci-mark-removed-sign: #f85149;
+  --ci-mark-highlight-background: rgb(128 128 128 / 0.16);
+  --ci-mark-highlight-edge: rgb(64 128 224 / 0.8);
+  --ci-mark-dimmed-opacity: 0.35;
+
+  --ci-morph-duration: 700ms;
+  --ci-morph-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}

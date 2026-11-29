@@ -744,6 +744,43 @@ importers:
         specifier: ^7.4.0
         version: 7.4.0
 
+  apps/website:
+    dependencies:
+      '@codeui/styles':
+        specifier: ^0.2.0
+        version: 0.2.0
+      '@tanstack/solid-router':
+        specifier: 1.170.43
+        version: 1.170.43(solid-js@1.9.12)
+      '@tanstack/solid-start':
+        specifier: 1.169.5
+        version: 1.169.5(esbuild@0.28.2)(rolldown@1.3.2)(rollup@4.60.0)(solid-js@1.9.12)(supports-color@10.2.2)(vite-plugin-solid@2.11.11(solid-js@1.9.12)(supports-color@10.2.2)(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1)))(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+      solid-js:
+        specifier: catalog:next
+        version: 1.9.12
+      vite-tsconfig-paths:
+        specifier: catalog:next
+        version: 6.1.1(supports-color@10.2.2)(typescript@6.0.3)(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+    devDependencies:
+      '@lhci/cli':
+        specifier: 0.15.1
+        version: 0.15.1(encoding@0.1.13)(supports-color@10.2.2)
+      '@tanstack/devtools-vite':
+        specifier: 0.8.6
+        version: 0.8.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+      '@types/node':
+        specifier: catalog:next
+        version: 25.9.9
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vite:
+        specifier: catalog:next
+        version: 8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1)
+      vite-plugin-solid:
+        specifier: catalog:next
+        version: 2.11.11(solid-js@1.9.12)(supports-color@10.2.2)(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.6.1)(sass@1.98.0)(terser@5.46.1)(tsx@4.23.15)(yaml@2.9.1))
+
   apps/website-old:
     dependencies:
       '@codeimage/highlight':

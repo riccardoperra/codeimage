@@ -1,0 +1,70 @@
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from '@tanstack/solid-router';
+import {onCleanup, onMount, Suspense} from 'solid-js';
+import {HydrationScript} from 'solid-js/web';
+import '~/styles/global.css';
+import '@codeui/styles/theme.css';
+import '~/styles/tokens.css';
+import {UmamiScript} from '~/components/Umami/UmamiScript';
+import {colorSchemeScript, themeColors} from '~/core/colorScheme';
+import {trackInputModality} from '~/core/inputModality';
+import {publicAsset} from '~/core/publicAsset';
+
+export const Route = createRootRouteWithContext()({
+  head: () => ({
+    meta: [
+      {charSet: 'utf-8'},
+      {name: 'viewport', content: 'width=device-width, initial-scale=1'},
+      {name: 'color-scheme', content: 'light dark'},
+    ],
+    links: [
+      {
+        rel: 'preload',
+        href: publicAsset('fonts/Mona-Sans.woff2'),
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous',
+      },
+      {rel: 'apple-touch-icon', href: publicAsset('apple-touch-icon.png')},
+      {rel: 'manifest', href: publicAsset('manifest.webmanifest')},
+      {rel: 'icon', type: 'image/svg+xml', href: publicAsset('favicon.svg')},
+      {rel: 'icon', href: publicAsset('favicon.ico')},
+    ],
+    scripts: [{children: colorSchemeScript}],
+  }),
+  shellComponent: RootComponent,
+});
+
+function RootComponent() {
+  onMount(() => onCleanup(trackInputModality()));
+
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content={themeColors.light}
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content={themeColors.dark}
+        />
+        <HydrationScript />
+        <UmamiScript />
+      </head>
+      <body>
+        <Suspense>
+          <Outlet />
+        </Suspense>
+        <Scripts />
+      </body>
+    </html>
+  );
+}

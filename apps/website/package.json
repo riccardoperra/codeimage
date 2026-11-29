@@ -1,0 +1,28 @@
+{
+  "name": "@codeimage/website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "start": "node .output/server/index.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lighthouse": "lhci autorun"
+  },
+  "dependencies": {
+    "@codeui/styles": "^0.2.0",
+    "@tanstack/solid-router": "1.170.43",
+    "@tanstack/solid-start": "1.169.5",
+    "solid-js": "catalog:next",
+    "vite-tsconfig-paths": "catalog:next"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.15.1",
+    "@tanstack/devtools-vite": "0.8.6",
+    "@types/node": "catalog:next",
+    "typescript": "^6.0.2",
+    "vite": "catalog:next",
+    "vite-plugin-solid": "catalog:next"
+  }
+}
