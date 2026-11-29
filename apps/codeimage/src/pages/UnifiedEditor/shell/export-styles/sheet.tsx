@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {EditorConfigStore} from '@codeimage/store/editor/config.store';
 import {icons} from '@ui/kit-icons';
-import {Button, Checkbox} from '@codeui/kit';
+import {Button, Checkbox} from '@codeui/solid';
 import {Dialog} from '@ui/Dialog/parts';
 import {createEffect, createSignal, For, Show} from 'solid-js';
 import {useStore} from 'statebuilder';

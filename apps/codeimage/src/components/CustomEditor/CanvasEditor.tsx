@@ -19,7 +19,7 @@ import {useI18n} from '@codeimage/locale';
 import {getRootEditorStore} from '@codeimage/store/editor';
 import {getActiveEditorStore} from '@codeimage/store/editor/activeEditor';
 import {EditorView} from '@codemirror/view';
-import type {ToastAction, ToastId} from '@codeui/kit/toast';
+import type {ToastAction, ToastId} from '@codeui/solid/toast';
 import {editorNotifications, notifications} from '@ui/notifications';
 import {createCompartmentExtension, createEditorFocus} from 'solid-codemirror';
 import {createEffect, createSignal, onSettled, snapshot} from 'solid-js';

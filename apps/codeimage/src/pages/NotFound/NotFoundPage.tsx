@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {Box, Text} from '@codeimage/ui';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import type {AppLocaleEntries} from '../../i18n';
 import * as styles from './NotFoundPage.css';
 

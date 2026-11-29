@@ -2,7 +2,7 @@ import {useI18n} from '@codeimage/locale';
 import {getFrameState} from '@codeimage/store/editor/frame';
 import {displayHandle} from '@codeimage/store/frame/signature';
 import {icons} from '@ui/kit-icons';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {Dialog, Content as DialogContent} from '@ui/Dialog/parts';
 import {
   createSignal,

@@ -2,7 +2,7 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   type SegmentedControlProps,
-} from '@codeui/kit';
+} from '@codeui/solid';
 import type {JSX} from '@solidjs/web';
 import {For, type Element as JSXElement} from 'solid-js';
 

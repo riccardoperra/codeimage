@@ -71,13 +71,5 @@ catalogs:
 
 overrides:
   typescript: 'catalog:next'
-minimumReleaseAge: 1440
-minimumReleaseAgeExclude:
-  - '@fastify/swagger-ui@6.1.4'
-  - '@kobalte/core@2.0.0-alpha.5'
-  - '@kobalte/utils@2.0.0-alpha.2'
-  - fast-json-stringify@7.3.6
-  - postcss@8.5.33
-  - solid-codemirror@3.0.0
-  - statebuilder@0.9.0-alpha.1
-  - sql-escaper@1.6.0
+
+minimumReleaseAge: 0

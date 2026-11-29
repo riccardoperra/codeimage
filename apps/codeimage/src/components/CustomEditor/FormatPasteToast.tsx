@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {getActiveEditorStore} from '@codeimage/store/editor/activeEditor';
 import {HStack} from '@codeimage/ui';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import type {AppLocaleEntries} from '../../i18n';
 import {SparklesIcon} from '../Icons/SparklesIcon';
 

@@ -6,7 +6,7 @@ import {getUiStore} from '@codeimage/store/ui';
 import type {ThemeProviderProps} from '@codeimage/ui';
 import {backgroundColorVar, CodeImageThemeProvider} from '@codeimage/ui';
 import '@codeimage/ui/themes/lightTheme';
-import {Toaster} from '@codeui/kit/toast';
+import {Toaster} from '@codeui/solid/toast';
 import {appEnvironment} from '@core/configuration';
 import {createRouter, intentPreload, useNavigate} from '@solidjs/router';
 import {render} from '@solidjs/web';

@@ -177,18 +177,7 @@ The navigation matrix also covers switching from a local document to a remote sn
 
 ## P7. Adopt the new CodeUI design system
 
-The editor uses the preview of `@codeui/kit` from CodeUI commit `a95b1466f88403701ef2e96f51b8fae95a73ac95`. The kit pulls the same revision of `@codeui/styles` and `@codeui/inkstone`. The app pins Solid and its renderer to 2.0.3, the Vite plugin to 3.0.1, and Kobalte to 2.0.0-alpha.5. [CodeUI pull request and preview artifacts](https://github.com/riccardoperra/codeui/pull/141)
-
-### Install and update the preview
-
-Use `pnpm install --frozen-lockfile` with Node 24. To change the preview pin, inspect the new kit tarball and its style and Inkstone URLs. Regenerate the lockfile with the following command, then verify a frozen install.
-
-```sh
-fnm exec --using=v24.14.0 pnpm --config.block-exotic-subdeps=false install
-fnm exec --using=v24.14.0 pnpm install --frozen-lockfile
-```
-
-The first command lets pnpm resolve the inspected transitive tarball URLs for this run. The workspace keeps its default policy. The two exact Kobalte release-age exceptions cover alpha.5 core and alpha.2 utils while they are fresh. Remove the exceptions when updating those pins. The npm release will let the editor resolve CodeUI from the registry. [pnpm dependency resolution settings](https://pnpm.io/docs/settings#blockexoticsubdeps)
+The editor uses `@codeui/solid@0.2.0`. Its dependencies include `@codeui/styles@0.2.0` and `@codeui/inkstone@0.2.0`. Install with Node 24 and `pnpm install --frozen-lockfile`. [CodeUI Solid 0.2.0 release](https://github.com/riccardoperra/codeui/releases/tag/%40codeui%2Fsolid%400.2.0)
 
 ### Editor and renderer integration
 

@@ -4,7 +4,7 @@ import {getEditorStore} from '@codeimage/store/editor';
 import {useI18n} from '@codeimage/locale';
 import {createMediaQuery} from '@solid-primitives/media';
 import {signatureEditor} from '@codeimage/store/frame/signatureEditor';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {Popover} from '@ui/Popover';
 import {assignInlineVars} from '@vanilla-extract/dynamic';
 import {

@@ -69,7 +69,7 @@
     "@codemirror/search": "catalog:next",
     "@codemirror/state": "catalog:next",
     "@codemirror/view": "catalog:next",
-    "@codeui/kit": "https://pkg.pr.new/riccardoperra/codeui/@codeui/kit@a95b1466f88403701ef2e96f51b8fae95a73ac95",
+    "@codeui/solid": "0.2.0",
     "@dnd-kit/abstract": "0.5.3",
     "@dnd-kit/dom": "0.5.3",
     "@floating-ui/core": "^1.5.0",

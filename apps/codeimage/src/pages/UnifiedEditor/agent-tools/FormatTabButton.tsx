@@ -2,7 +2,7 @@ import {useI18n} from '@codeimage/locale';
 import {getRootEditorStore} from '@codeimage/store/editor';
 import {getActiveEditorStore} from '@codeimage/store/editor/activeEditor';
 import {icons} from '@ui/kit-icons';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {createSignal, Show} from 'solid-js';
 import {createPrettierFormatter} from '../../../hooks/createPrettierFormatter';
 import type {AppLocaleEntries} from '../../../i18n';

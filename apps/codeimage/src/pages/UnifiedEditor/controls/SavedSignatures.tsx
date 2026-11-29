@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@ui/DropdownMenu';
-import {TextField} from '@codeui/kit';
+import {TextField} from '@codeui/solid';
 import type {JSX} from '@solidjs/web';
 import {createSignal, For, Match, Show, Switch} from 'solid-js';
 import type {AppLocaleEntries} from '../../../i18n';

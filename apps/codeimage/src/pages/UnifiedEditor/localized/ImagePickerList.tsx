@@ -3,7 +3,7 @@ import {useI18n} from '@codeimage/locale';
 import type {PersistedAsset} from '@codeimage/store/assets/assets';
 import {AssetsImage} from '@codeimage/store/assets/AssetsImage';
 import {Box, HStack} from '@codeimage/ui';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {SkeletonLine} from '@ui/Skeleton/Skeleton';
 import {assignInlineVars} from '@vanilla-extract/dynamic';
 import {createSignal, For, Show, Loading} from 'solid-js';

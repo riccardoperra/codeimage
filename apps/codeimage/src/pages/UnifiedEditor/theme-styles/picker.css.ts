@@ -1,5 +1,5 @@
 import {themeVars, withThemeMode} from '@codeimage/ui';
-import {tokens} from '@codeui/kit/tokens';
+import {tokens} from '@codeui/solid/tokens';
 import {style} from '@vanilla-extract/css';
 
 const strongEaseOut = 'cubic-bezier(0.23, 1, 0.32, 1)';

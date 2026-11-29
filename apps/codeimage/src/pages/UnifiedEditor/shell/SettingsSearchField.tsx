@@ -1,4 +1,4 @@
-import {TextField} from '@codeui/kit';
+import {TextField} from '@codeui/solid';
 import {onCleanup} from 'solid-js';
 import {SearchIcon} from './icons';
 import type {SettingsSearchFieldProps} from './settings-search-props';

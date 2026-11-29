@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {signatureEditor} from '@codeimage/store/frame/signatureEditor';
-import {Button, IconButton} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {assignInlineVars} from '@vanilla-extract/dynamic';
 import {
   createMemo,

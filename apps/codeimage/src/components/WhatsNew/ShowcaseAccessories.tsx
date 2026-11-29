@@ -1,5 +1,5 @@
 import {useI18n} from '@codeimage/locale';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {Dynamic} from '@solidjs/web';
 import {For, Show} from 'solid-js';
 import type {AppLocaleEntries} from '../../i18n';

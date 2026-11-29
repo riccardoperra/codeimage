@@ -2,7 +2,7 @@ import {useI18n} from '@codeimage/locale';
 import {getEditorStore} from '@codeimage/store/editor';
 import {getFrameState} from '@codeimage/store/editor/frame';
 import {useFrameCodeStyle} from '../../../components/Frame/PreviewFrame';
-import {Button, Select, TextField} from '@codeui/kit';
+import {Button, Select, TextField} from '@codeui/solid';
 import {DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
 import {Dialog} from '@ui/Dialog/parts';
 import {RadioGroup} from '@ui/RadioGroup/RadioGroup';

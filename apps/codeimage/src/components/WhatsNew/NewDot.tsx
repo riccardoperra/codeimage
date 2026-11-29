@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../i18n';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {Popover} from '@ui/Popover';
 import type {JSX} from '@solidjs/web';
 import {

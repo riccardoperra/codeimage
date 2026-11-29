@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {icons} from '@ui/kit-icons';
-import {Button, IconButton} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {onCleanup} from 'solid-js';
 import {Popover} from '@ui/Popover';
 import type {AppLocaleEntries} from '../../../../i18n';

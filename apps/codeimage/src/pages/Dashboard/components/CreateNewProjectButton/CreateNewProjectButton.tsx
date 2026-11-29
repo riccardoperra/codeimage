@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {LoadingCircle} from '@codeimage/ui';
 import {editorNotifications, notifications} from '@ui/notifications';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {createAsyncAction} from '@core/hooks/async-action';
 import {useNavigate} from '@solidjs/router';
 import {PlusIcon} from '../../../../components/Icons/PlusIcon';

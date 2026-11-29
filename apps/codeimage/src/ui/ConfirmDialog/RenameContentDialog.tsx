@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {FieldLabel, FlexField, HStack} from '@codeimage/ui';
-import {Button, TextField} from '@codeui/kit';
+import {Button, TextField} from '@codeui/solid';
 import {Dialog, DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
 import type {ControlledDialogProps} from '@core/hooks/createControlledDialog';
 import type {Element as JSXElement, VoidProps} from 'solid-js';

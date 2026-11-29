@@ -16,7 +16,7 @@ import {
   VStack,
 } from '@codeimage/ui';
 import {RadioGroup} from '@ui/RadioGroup/RadioGroup';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {Dialog, DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
 import {appEnvironment} from '@core/configuration';
 import {getUmami} from '@core/constants/umami';

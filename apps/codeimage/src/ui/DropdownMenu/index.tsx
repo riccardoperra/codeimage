@@ -1,4 +1,4 @@
-import {dropdownMenuStyles as styles} from '@codeui/kit/dropdown-menu';
+import {dropdownMenuStyles as styles} from '@codeui/solid/dropdown-menu';
 import {Dynamic, type JSX} from '@solidjs/web';
 import {Popover} from '@ui/Popover';
 import clsx from 'clsx';

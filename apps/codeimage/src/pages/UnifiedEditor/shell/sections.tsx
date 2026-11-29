@@ -6,7 +6,7 @@ import {getExportCanvasStore} from '@codeimage/store/canvas';
 import {getFrameState} from '@codeimage/store/editor/frame';
 import {getUiStore} from '@codeimage/store/ui';
 import {RangeField} from '@codeimage/ui';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {appEnvironment} from '@core/configuration';
 import {getUmami} from '@core/constants/umami';
 import {RadioGroup} from '@ui/RadioGroup/RadioGroup';

@@ -9,7 +9,7 @@ import {
   DropdownMenuPortal,
   DropdownMenuTrigger,
 } from '@ui/DropdownMenu';
-import {IconButton} from '@codeui/kit';
+import {IconButton} from '@codeui/solid';
 import {createControlledDialog} from '@core/hooks/createControlledDialog';
 import {useNavigate} from '@solidjs/router';
 import {Show} from 'solid-js';

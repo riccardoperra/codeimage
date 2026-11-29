@@ -1,4 +1,4 @@
-import {tokens} from '@codeui/kit/tokens';
+import {tokens} from '@codeui/solid/tokens';
 import {style} from '@vanilla-extract/css';
 
 export const region = style({

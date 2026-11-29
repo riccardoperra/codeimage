@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {SvgIcon} from '@codeimage/ui';
-import {Button, IconButton} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {useModality} from '@core/hooks/isMobile';
 import {useWebshare} from '@core/hooks/use-webshare';
 import type {Component} from 'solid-js';

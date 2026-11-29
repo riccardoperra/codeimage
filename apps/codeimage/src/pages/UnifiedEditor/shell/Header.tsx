@@ -2,7 +2,7 @@ import type {AppLocaleEntries} from '../../../i18n';
 import {useI18n} from '@codeimage/locale';
 import {getAuth0State} from '@codeimage/store/auth/auth0';
 import {getEditorSyncAdapter} from '@codeimage/store/editor/createEditorSync';
-import {Button, IconButton} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {useModality} from '@core/hooks/isMobile';
 import {createSignal, Show, untrack, createTrackedEffect} from 'solid-js';
 import {CodeImageLogoV2} from '../../../components/Icons/CodeImageLogoV2';

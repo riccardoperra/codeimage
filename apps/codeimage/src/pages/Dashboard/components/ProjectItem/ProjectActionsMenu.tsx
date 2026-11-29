@@ -5,7 +5,7 @@ import {
   DropdownMenuPortal,
   DropdownMenuTrigger,
 } from '@ui/DropdownMenu';
-import {IconButton} from '@codeui/kit';
+import {IconButton} from '@codeui/solid';
 
 export interface ProjectActionsMenuProps {
   renameLabel: string;

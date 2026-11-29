@@ -1,5 +1,5 @@
 import {useI18n} from '@codeimage/locale';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {createSignal, createTrackedEffect, Show} from 'solid-js';
 import type {AppLocaleEntries} from '../../../i18n';
 import * as styles from './local-ai.css';

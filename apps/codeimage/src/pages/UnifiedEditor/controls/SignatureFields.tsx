@@ -19,7 +19,7 @@ import {
   readProfile,
   writeProfile,
 } from '@codeimage/store/frame/signature';
-import {TextField, Select} from '@codeui/kit';
+import {TextField, Select} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import type {JSX} from '@solidjs/web';
 import {createSignal, Show} from 'solid-js';

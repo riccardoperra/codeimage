@@ -1,5 +1,5 @@
 import {useI18n} from '@codeimage/locale';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
 import {Dialog} from '@ui/Dialog/parts';
 import type {Accessor} from 'solid-js';

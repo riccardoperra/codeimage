@@ -1,4 +1,4 @@
-import type {ListboxProps} from '@codeui/kit';
+import type {ListboxProps} from '@codeui/solid';
 import {fontOption} from './FontPicker.css';
 
 interface FontPickerListboxProps {

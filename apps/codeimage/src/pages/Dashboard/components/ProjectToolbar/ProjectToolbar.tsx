@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {Box, FlexField} from '@codeimage/ui';
-import {TextField} from '@codeui/kit';
+import {TextField} from '@codeui/solid';
 import {Show} from 'solid-js';
 import type {AppLocaleEntries} from '../../../../i18n';
 import {getDashboardState} from '../../dashboard.state';

@@ -1,7 +1,7 @@
 import {getAuth0State} from '@codeimage/store/auth/auth0';
 import {getEditorSyncAdapter} from '@codeimage/store/editor/createEditorSync';
 import {Box, FlexField, HStack, LoadingCircle, Text} from '@codeimage/ui';
-import {TextField} from '@codeui/kit';
+import {TextField} from '@codeui/solid';
 import clickOutside from '@core/directives/clickOutside';
 import {SkeletonLine} from '@ui/Skeleton/Skeleton';
 import {createEffect, createSignal, Show, untrack} from 'solid-js';

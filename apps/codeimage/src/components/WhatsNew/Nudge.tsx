@@ -1,7 +1,7 @@
 import {createId} from '@core/helpers/create-id';
 import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../i18n';
-import {Button, IconButton} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {icons} from '@ui/kit-icons';
 import {
   createMemo,

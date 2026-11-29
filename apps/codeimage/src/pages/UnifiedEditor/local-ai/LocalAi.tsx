@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {icons} from '@ui/kit-icons';
-import {Button, IconButton, TextArea} from '@codeui/kit';
+import {Button, IconButton, TextArea} from '@codeui/solid';
 import type {Accessor} from 'solid-js';
 import {
   createEffect,

@@ -1,6 +1,6 @@
 import {getWhatsNew} from '../../../state/whats-new';
 import {getFrameState} from '@codeimage/store/editor/frame';
-import {Select} from '@codeui/kit';
+import {Select} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import {AspectRatioPicker} from '../localized/AspectRatioPicker';
 import type {

@@ -1,7 +1,7 @@
 import {getEditorStore} from '@codeimage/store/editor';
 import {useI18n} from '@codeimage/locale';
 import {signatureEditor} from '@codeimage/store/frame/signatureEditor';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {assignInlineVars} from '@vanilla-extract/dynamic';
 import {
   For,

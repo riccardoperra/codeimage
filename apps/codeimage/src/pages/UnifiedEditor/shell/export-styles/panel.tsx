@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import {icons} from '@ui/kit-icons';
-import {Button, IconButton} from '@codeui/kit';
+import {Button, IconButton} from '@codeui/solid';
 import {Popover} from '@ui/Popover';
 import {createSignal, For, Show} from 'solid-js';
 import {DownloadIcon} from '../../../../components/Icons/Download';

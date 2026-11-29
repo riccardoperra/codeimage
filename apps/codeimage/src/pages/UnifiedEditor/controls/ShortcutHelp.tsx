@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {getRootEditorStore} from '@codeimage/store/editor';
 import {icons} from '@ui/kit-icons';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import {Dialog, Content as DialogContent} from '@ui/Dialog/parts';
 import {placePopover} from '@ui/Popover/placement';
 import type {Accessor} from 'solid-js';

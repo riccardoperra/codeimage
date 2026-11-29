@@ -20,7 +20,7 @@ function appStyles(mode: string): Plugin[] {
       ...plugin,
       transform: {
         filter: {
-          id: {exclude: /\/node_modules\/@codeui\/(kit|styles)\/dist\//},
+          id: {exclude: /\/node_modules\/@codeui\/(solid|styles)\/dist\//},
         },
         handler: plugin.transform,
       },

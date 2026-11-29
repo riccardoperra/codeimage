@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {isAssetUrl} from '@codeimage/store/assets/assets';
 import {FlexField, VStack} from '@codeimage/ui';
-import {TextField} from '@codeui/kit';
+import {TextField} from '@codeui/solid';
 import type {SegmentedFieldItem} from '@ui/SegmentedField/SegmentedField';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import type {Accessor, VoidProps} from 'solid-js';

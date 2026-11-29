@@ -1,6 +1,6 @@
 import type {AppLocaleEntries} from '../../../i18n';
 import {useI18n} from '@codeimage/locale';
-import {Button, TextField} from '@codeui/kit';
+import {Button, TextField} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import type {Component} from 'solid-js';
 import {onCleanup, onSettled, untrack, Show} from 'solid-js';

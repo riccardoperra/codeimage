@@ -2,7 +2,7 @@ import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../../i18n';
 import {EditorConfigStore} from '@codeimage/store/editor/config.store';
 import {Box, FieldLabelHint, Link, LoadingCircle, Text} from '@codeimage/ui';
-import {Button, Checkbox, TextField, VirtualizedListbox} from '@codeui/kit';
+import {Button, Checkbox, TextField, VirtualizedListbox} from '@codeui/solid';
 import {
   createSignal,
   Match,

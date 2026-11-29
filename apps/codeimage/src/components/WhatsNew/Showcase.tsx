@@ -1,9 +1,9 @@
 import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../i18n';
-import {Button, IconButton, Tooltip} from '@codeui/kit';
+import {Button, IconButton, Tooltip} from '@codeui/solid';
 import {icons} from '@ui/kit-icons';
-import {Dialog} from '@codeui/kit/dialog';
-import {Title} from '@codeui/kit/dialog/parts';
+import {Dialog} from '@codeui/solid/dialog';
+import {Title} from '@codeui/solid/dialog/parts';
 import {
   For,
   onCleanup,

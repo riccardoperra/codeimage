@@ -14,7 +14,7 @@ import {
   DropdownMenuPortal,
   DropdownMenuTrigger,
 } from '@ui/DropdownMenu';
-import {Button, IconButton, Tooltip} from '@codeui/kit';
+import {Button, IconButton, Tooltip} from '@codeui/solid';
 import {getUmami} from '@core/constants/umami';
 import {formatDistanceToNow} from '@core/helpers/date';
 import {createControlledDialog} from '@core/hooks/createControlledDialog';

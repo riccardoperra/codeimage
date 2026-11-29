@@ -1,6 +1,6 @@
 import {useI18n} from '@codeimage/locale';
 import type {LocaleKeys} from '@codeimage/locale';
-import {Button, Listbox} from '@codeui/kit';
+import {Button, Listbox} from '@codeui/solid';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import {createSignal, For, Match, Show, Switch} from 'solid-js';
 import type {Component} from 'solid-js';

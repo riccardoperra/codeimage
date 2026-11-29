@@ -1,5 +1,5 @@
 import {backgroundColorVar} from '@codeimage/ui';
-import {themeTokens, themeVars} from '@codeui/kit/tokens';
+import {themeTokens, themeVars} from '@codeui/solid/tokens';
 import {style} from '@vanilla-extract/css';
 
 export const unsupportedBanner = style({

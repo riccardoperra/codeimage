@@ -1,6 +1,6 @@
 import {textFieldStyles, themeVars, withThemeMode} from '@codeimage/ui';
 import {darkGrayScale} from '@codeimage/ui/themes/darkTheme';
-import {responsiveStyle} from '@codeui/kit/tokens';
+import {responsiveStyle} from '@codeui/solid/tokens';
 import {createVar, style} from '@vanilla-extract/css';
 
 export const input = style([

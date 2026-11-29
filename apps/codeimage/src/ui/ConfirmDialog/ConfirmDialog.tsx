@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {HStack, Text} from '@codeimage/ui';
 import {Dialog, DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
-import {Button} from '@codeui/kit';
+import {Button} from '@codeui/solid';
 import type {ControlledDialogProps} from '@core/hooks/createControlledDialog';
 import type {Element as JSXElement, VoidProps} from 'solid-js';
 import {merge} from 'solid-js';
