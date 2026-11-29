@@ -66,7 +66,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .copy > * {
+  .copy > :not(.display, .lede) {
     animation: hero-rise var(--cui-motion-duration-rise)
       var(--cui-motion-ease-out) both;
   }
@@ -76,28 +76,18 @@
     animation-name: hero-fade;
   }
 
-  .copy > .display {
-    --rise: var(--cui-space-4);
+  .copy > .cta {
+    --rise: var(--cui-space-2);
     animation-delay: calc(var(--cui-motion-duration-fast) / 2);
   }
 
-  .copy > .lede {
-    --rise: var(--cui-space-3);
-    animation-delay: calc(var(--cui-motion-duration-fast) * 1.25);
-  }
-
-  .copy > .cta {
-    --rise: var(--cui-space-2);
-    animation-delay: calc(var(--cui-motion-duration-fast) * 1.75);
-  }
-
   .copy > .note {
-    animation-delay: calc(var(--cui-motion-duration-fast) * 2.5);
+    animation-delay: var(--cui-motion-duration-fast);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copy > * {
+  .copy > :not(.display, .lede) {
     animation: hero-fade var(--cui-motion-duration-panel) ease both;
   }
 }
