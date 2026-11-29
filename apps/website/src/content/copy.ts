@@ -133,7 +133,7 @@ export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {
   cli: {
     anchor: 'cli',
     heading: 'The same image, from your terminal.',
-    eyebrow: {tone: 'comingSoon'},
+    eyebrow: {tone: 'new'},
   },
   agents: {
     anchor: 'agents',

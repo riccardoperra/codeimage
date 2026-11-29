@@ -3,6 +3,7 @@ import {linkStyleProps} from '@codeui/styles/link';
 import {textStyleProps} from '@codeui/styles/text';
 import {For, Show} from 'solid-js';
 import {Badge} from '~/components/Badge/Badge';
+import {CopyButton} from '~/components/CopyButton/CopyButton';
 import {ExternalIcon} from '~/components/Icon/icons';
 import {Island} from '~/components/Island/Island';
 import {agentsCopy} from '~/content/agents';
@@ -11,6 +12,38 @@ import {RichTextView} from '~/components/RichTextView/RichTextView';
 import styles from './Facts.module.css';
 
 export function Facts() {
+  return (
+    <>
+      <FactList />
+      <TryIt />
+    </>
+  );
+}
+
+function TryIt() {
+  return (
+    <Island as="aside" class={styles.tryIt} aria-labelledby="agents-try-it">
+      <div class={styles.tryItHead}>
+        <h3 id="agents-try-it" class={styles.title}>
+          {agentsCopy.tryIt.title}
+        </h3>
+        <p {...textStyleProps({size: 'sm', tone: 'muted'})}>
+          {agentsCopy.tryIt.hint}
+        </p>
+      </div>
+      <div class={styles.prompt}>
+        <p class={styles.promptText}>{agentsCopy.tryIt.prompt}</p>
+        <CopyButton
+          text={agentsCopy.tryIt.prompt}
+          label={agentsCopy.tryIt.copy}
+          class={styles.promptCopy}
+        />
+      </div>
+    </Island>
+  );
+}
+
+function FactList() {
   return (
     <div class={styles.facts}>
       <For each={agentsCopy.facts}>

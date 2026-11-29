@@ -1,3 +1,4 @@
+import {cliPackage} from '~/core/constants';
 import type {RichText} from './richText';
 
 export type FaqEntry = {
@@ -30,7 +31,9 @@ export const faqEntries: readonly FaqEntry[] = [
     answer: [
       'The ',
       {code: 'codeimage'},
-      ' command renders the same images in Node, for CI and docs builds. It is coming soon.',
+      ' command renders the same images in Node, for CI and docs builds. Run it with ',
+      {code: `pnpm dlx ${cliPackage}`},
+      '.',
     ],
   },
 ];

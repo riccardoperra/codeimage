@@ -1,3 +1,4 @@
+import {cliPackage} from '~/core/constants';
 import type {BadgeTone} from './copy';
 import type {RichText} from './richText';
 
@@ -21,7 +22,7 @@ export const agentsCopy = {
   modesLabel: 'How the agent reaches CodeImage',
   modes: {
     browser: {label: 'In the browser', badge: 'experimental', via: 'WebMCP'},
-    terminal: {label: 'In the terminal', badge: 'comingSoon', via: 'zsh'},
+    terminal: {label: 'In the terminal', badge: 'new', via: 'zsh'},
   } satisfies Record<AgentMode, {label: string; badge: BadgeTone; via: string}>,
   steps: {browser: 'Tool calls', terminal: 'Command and output'},
   control: {play: 'Play', pause: 'Pause', replay: 'Replay'},
@@ -51,12 +52,18 @@ export const agentsCopy = {
     },
     {
       title: 'A skill for your agent.',
-      badge: 'planned',
+      badge: 'new',
       body: [
-        'A skill that teaches Claude Code, Codex and Cursor when and how to call ',
-        {code: 'codeimage'},
-        ' is on the way.',
+        'The CLI ships a skill that teaches Claude Code, Codex and Cursor when and how to call it. ',
+        {code: `pnpm dlx ${cliPackage} skills`},
+        ' prints it.',
       ],
     },
   ] satisfies readonly AgentFact[],
+  tryIt: {
+    title: 'Try it with your agent.',
+    hint: 'Paste this into Claude Code, Codex or Cursor, in a repository with uncommitted changes.',
+    prompt: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of my uncommitted changes, in the Dracula theme, sized for X, and save it as change.png.`,
+    copy: 'Copy the prompt',
+  },
 } as const;
