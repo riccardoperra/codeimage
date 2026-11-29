@@ -39,8 +39,11 @@ export function Hero(props: HeroProps) {
           <ArrowDownIcon class={styles.releaseIcon} />
         </a>
         <h1 id="hero-title" class={styles.display}>
-          <span>{heroCopy.headline[0]}</span>{' '}
-          <span>{heroCopy.headline[1]}</span>
+          <span>{heroCopy.headline.first}</span>{' '}
+          <span>
+            {heroCopy.headline.second}
+            <em class={styles.accent}>{heroCopy.headline.accent}</em>
+          </span>
         </h1>
         <p {...textStyleProps({size: 'lg', tone: 'muted', class: styles.lede})}>
           {heroCopy.sub}

@@ -45,6 +45,11 @@
   text-wrap: balance;
 }
 
+.accent {
+  font-style: normal;
+  color: var(--cui-action-brand-base);
+}
+
 .lede {
   margin-top: var(--cui-space-5);
   max-width: 38ch;

@@ -64,7 +64,11 @@ export const navCopy = {
 
 export const heroCopy = {
   release: 'New: code animations',
-  headline: ['Beautify your code screenshots.', 'And now, animate them.'],
+  headline: {
+    first: 'Beautify your code screenshots.',
+    second: 'And now, ',
+    accent: 'animate them.',
+  },
   sub: 'Paste a snippet. Pick a theme, mark the lines that matter, and export an image or a video at the size X, LinkedIn and your README expect.',
   primary: 'Open the editor',
   secondary: 'Star on GitHub',
