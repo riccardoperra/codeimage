@@ -5,6 +5,7 @@ import {CommandMenu} from '~/components/CommandMenu/CommandMenu';
 import {CommandMenuTrigger} from '~/components/CommandMenu/CommandMenuTrigger';
 import {createCommandMenu} from '~/components/CommandMenu/createCommandMenu';
 import {metaCopy, studioCopy} from '~/content/copy';
+import {faqJsonLd} from '~/content/faq';
 import {ogImageUrl, websiteUrl} from '~/core/constants';
 import {loadRepositoryStars} from '~/core/repositoryStats';
 import {createHeroEditor} from '~/sections/Hero/heroEditor';
@@ -51,6 +52,7 @@ export const Route = createFileRoute('/')({
       {name: 'twitter:description', content: metaCopy.description},
       {name: 'twitter:image', content: ogImageUrl},
       {'script:ld+json': softwareApplication},
+      {'script:ld+json': faqJsonLd},
     ],
     links: [{rel: 'canonical', href: websiteUrl}],
   }),
@@ -84,12 +86,16 @@ function Home() {
         <Animate />
         <Looks />
         <Annotate editor={editor} commandMenu={commandMenu} />
-        <Export />
+        <NoHydration>
+          <Export />
+        </NoHydration>
         <Cli />
         <Agents />
         <Faq />
         <CodeUi />
-        <OpenSource />
+        <NoHydration>
+          <OpenSource />
+        </NoHydration>
         <Closing editor={editor} />
       </main>
       <NoHydration>
