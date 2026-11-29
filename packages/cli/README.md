@@ -38,6 +38,25 @@ Exit codes are 0 for success, 1 for render or
 write failures, and 2 for invalid options, presets, or inputs. Running with no
 files from a terminal prints usage and exits with 2.
 
+## For agents
+
+The package ships an agent skill in the Agent Skills format. Start a coding
+agent with a prompt such as:
+
+> Run `pnpm dlx @codeimage-app/cli skills` to retrieve CLI information, then
+> generate an image of `src/index.ts`.
+
+```sh
+codeimage skills
+codeimage skills --path
+```
+
+`skills` prints `SKILL.md` and the options reference to stdout. `skills --path`
+prints the folder that holds them, to copy into `.claude/skills/` or
+`.agents/skills/`. `skills/codeimage/references/options.md` is generated from
+the CLI definitions with `pnpm --filter=@codeimage-app/cli skill:generate`, and
+a test fails when it is out of date or when `SKILL.md` names an unknown flag.
+
 ## Fonts and offline rendering
 
 Inter and JetBrains Mono are bundled. Other code fonts and emoji/CJK fallbacks
