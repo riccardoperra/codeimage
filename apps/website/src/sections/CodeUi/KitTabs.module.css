@@ -1,0 +1,33 @@
+.tabs {
+  width: 100%;
+}
+
+.list {
+  gap: var(--cui-space-1);
+}
+
+.header {
+  border: 0;
+  border-radius: var(--cui-radius-xs);
+  background: none;
+  cursor: pointer;
+}
+
+.header:focus-visible {
+  outline: var(--cui-focus-width) solid var(--cui-focus-color);
+  outline-offset: calc(-1 * var(--cui-focus-width));
+}
+
+.indicator {
+  top: auto;
+  left: 0;
+  opacity: 0;
+}
+
+.indicator[data-ready] {
+  opacity: 1;
+}
+
+.panel {
+  padding-top: var(--cui-space-3);
+}

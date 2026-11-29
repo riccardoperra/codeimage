@@ -1,0 +1,123 @@
+import {For, type JSX, Show} from 'solid-js';
+import {CheckIcon} from '~/components/Icon/icons';
+import {type AgentMode, agentsCopy} from '~/content/agents';
+import {CommandText} from '~/components/CommandText/CommandText';
+import {
+  argsPreview,
+  type Cursor,
+  type RowStatus,
+  rowStatus,
+  type Step,
+} from './model';
+import styles from './Transcript.module.css';
+
+function rowContent(step: Step): JSX.Element {
+  switch (step.kind) {
+    case 'tool':
+      return (
+        <>
+          <span class={styles.tool}>{step.call.tool}</span>
+          <span class={styles.args}>{argsPreview(step.call)}</span>
+        </>
+      );
+    case 'command':
+      return <CommandText command={step.command} class={styles.command} />;
+    case 'output':
+      return (
+        <>
+          <code class={styles.output} data-stream={step.stream}>
+            {step.text}
+          </code>
+          <span class={styles.stream}>{step.stream}</span>
+        </>
+      );
+    case 'exit':
+      return <span class={styles.exit}>{agentsCopy.exit(step.code)}</span>;
+  }
+}
+
+type RowProps = {
+  step: Step;
+  status: RowStatus;
+  current: boolean;
+  onJump: () => void;
+};
+
+function Row(props: RowProps) {
+  const marked = () =>
+    props.step.kind === 'tool' || props.step.kind === 'command';
+  const statusText = () =>
+    props.status === 'hidden' ? '' : agentsCopy.status[props.status];
+
+  return (
+    <li class={styles.item} data-status={props.status}>
+      <button
+        type="button"
+        class={styles.row}
+        data-kind={props.step.kind}
+        data-current={props.current ? '' : undefined}
+        aria-current={props.current ? 'step' : undefined}
+        onClick={() => props.onJump()}
+      >
+        <Show when={marked()}>
+          <span class={styles.mark} aria-hidden="true">
+            <CheckIcon class={styles.check} />
+          </span>
+        </Show>
+        {rowContent(props.step)}
+        <Show when={marked()}>
+          <span class="sr-only">, {statusText()}</span>
+        </Show>
+      </button>
+    </li>
+  );
+}
+
+export type TranscriptProps = {
+  mode: AgentMode;
+  steps: readonly Step[];
+  cursor: Cursor;
+  reached: number;
+  paused: boolean;
+  onJump: (index: number) => void;
+};
+
+export function Transcript(props: TranscriptProps) {
+  const last = () => props.steps.length;
+  const mode = () => agentsCopy.modes[props.mode];
+
+  return (
+    <div class={styles.transcript}>
+      <div class={styles.turn}>
+        <span class={styles.who}>{agentsCopy.you}</span>
+        <p class={styles.request}>{agentsCopy.request}</p>
+      </div>
+      <div class={styles.turn}>
+        <span class={styles.who}>
+          {agentsCopy.agent}
+          <span class={styles.via}>{mode().via}</span>
+        </span>
+        <ol
+          class={styles.rows}
+          aria-label={agentsCopy.steps[props.mode]}
+          data-paused={props.paused ? '' : undefined}
+        >
+          <For each={props.steps}>
+            {(step, index) => (
+              <Row
+                step={step}
+                status={rowStatus(step, index() + 1, {
+                  cursor: props.cursor,
+                  reached: props.reached,
+                  last: last(),
+                })}
+                current={props.cursor.index === index() + 1}
+                onJump={() => props.onJump(index() + 1)}
+              />
+            )}
+          </For>
+        </ol>
+      </div>
+    </div>
+  );
+}

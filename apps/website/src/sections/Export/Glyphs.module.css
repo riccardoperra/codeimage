@@ -1,0 +1,104 @@
+.glyphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-2);
+  padding: var(--cui-space-2);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-5);
+  padding: var(--cui-space-5) var(--cui-space-8) var(--cui-space-8);
+  border-radius: var(--cui-radius-xl);
+  background: var(--cui-surface-canvas);
+}
+
+.pixels {
+  background: var(--pixel-background);
+}
+
+.badge {
+  align-self: flex-start;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(
+      var(--cui-space-24),
+      11vw,
+      calc(var(--cui-space-32) + var(--cui-space-5))
+    );
+  align-items: center;
+  gap: var(--cui-space-6);
+}
+
+.raster {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.line {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.zoom {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--cui-radius-lg);
+  overflow: hidden;
+  background: var(--cui-surface-panel);
+}
+
+.pixels .zoom {
+  background: var(--pixel-background);
+}
+
+.zoom > svg,
+.zoom > .raster {
+  width: 100%;
+  height: 100%;
+}
+
+.glyph {
+  fill: color-mix(in srgb, var(--cui-text-default) 7%, transparent);
+  stroke: var(--cui-text-muted);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.glyph[data-selected] {
+  fill: color-mix(in srgb, var(--cui-action-brand-base) 12%, transparent);
+  stroke: var(--cui-action-brand-base);
+}
+
+.handle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--cui-action-brand-base) 55%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.anchor {
+  fill: var(--cui-surface-canvas);
+  stroke: var(--cui-action-brand-base);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.control {
+  fill: var(--cui-action-brand-base);
+}
+
+@media (max-width: 767px) {
+  .row {
+    padding: var(--cui-space-4) var(--cui-space-4) var(--cui-space-6);
+  }
+
+  .body {
+    gap: var(--cui-space-4);
+  }
+}

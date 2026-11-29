@@ -1,0 +1,46 @@
+.select {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  gap: var(--cui-space-2);
+  width: 100%;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  width: calc(var(--cui-space-3) + var(--cui-space-0-5));
+  height: calc(var(--cui-space-3) + var(--cui-space-0-5));
+  color: var(--cui-text-hint);
+}
+
+.popover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--cui-space-1-5));
+  z-index: 5;
+  --cui-popper-content-transform-origin: 50% calc(-1 * var(--cui-space-1-5));
+}
+
+.option {
+  cursor: pointer;
+}
+
+.option > svg {
+  color: var(--cui-action-brand-base);
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+}

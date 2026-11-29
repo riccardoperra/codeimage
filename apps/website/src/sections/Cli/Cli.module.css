@@ -1,0 +1,105 @@
+.inline {
+  font-size: 0.92em;
+  color: var(--cui-text-default);
+}
+
+.cli {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--cui-space-4);
+}
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--cui-space-3);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  height: var(--cui-space-10);
+  padding: 0 var(--cui-space-3);
+}
+
+.head > i {
+  width: var(--cui-space-2-5);
+  height: var(--cui-space-2-5);
+  border-radius: var(--cui-radius-full);
+  background: var(--cui-surface-input);
+}
+
+.head > span {
+  margin-left: var(--cui-space-2);
+}
+
+.commands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-1);
+  padding: var(--cui-space-2) 0;
+}
+
+.command {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-1);
+  padding: var(--cui-space-2) var(--cui-space-2) var(--cui-space-2)
+    var(--cui-space-3);
+  border-radius: var(--cui-radius-lg);
+  transition: background-color var(--cui-motion-duration-fast)
+    var(--cui-motion-ease-out);
+}
+
+.command[data-active] {
+  background: var(--cui-surface-input);
+}
+
+.label {
+  padding-left: calc(var(--cui-space-3) + var(--cui-space-2));
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cui-space-3);
+  font-family: var(--cui-font-family-mono);
+  font-size: var(--cui-font-size-sm);
+  line-height: var(--cui-font-line-height-normal);
+}
+
+.prompt {
+  flex: none;
+  padding-top: var(--cui-space-1);
+  color: var(--cui-text-tertiary);
+  user-select: none;
+}
+
+.code {
+  flex: 1;
+  padding-top: var(--cui-space-1);
+  font-size: inherit;
+}
+
+.foot {
+  padding: var(--cui-space-3);
+}
+
+@media (max-width: 1199px) {
+  .cli {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .line {
+    gap: var(--cui-space-2);
+    font-size: var(--cui-font-size-caption);
+  }
+
+  .label {
+    padding-left: calc(var(--cui-space-2) + var(--cui-space-2));
+  }
+}

@@ -68,4 +68,6 @@
   --ci-signature-card-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.4);
   --ci-signature-avatar: #fff;
   --ci-signature-avatar-ink: #141414;
+
+  --ci-agents-flash: rgb(255 255 255 / 0.45);
 }
