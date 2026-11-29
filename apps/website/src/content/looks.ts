@@ -64,15 +64,17 @@ export const looksSurfaces: readonly Surface[] = ['solid', 'wash'];
 export const looksBorders: readonly Border[] = ['none', 'hairline'];
 
 export const windowSnippet: Snippet = {
-  name: 'greet.ts',
+  name: 'todos.ts',
   language: 'TypeScript',
   // oxfmt-ignore
   lines: [
-    [{text: 'export', kind: 'keyword'}, {text: ' function', kind: 'keyword'}, {text: ' greet', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'name', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' string', kind: 'type'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
-    [{text: '  const', kind: 'keyword'}, {text: ' hour', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' new', kind: 'keyword'}, {text: ' Date', kind: 'type'}, {text: '(', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: '.', kind: 'punctuation'}, {text: 'getHours', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
-    [{text: '  const', kind: 'keyword'}, {text: ' part', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' hour', kind: 'plain'}, {text: ' <', kind: 'punctuation'}, {text: ' 12', kind: 'number'}, {text: ' ?', kind: 'punctuation'}, {text: " 'morning'", kind: 'string'}, {text: ' :', kind: 'punctuation'}, {text: " 'evening'", kind: 'string'}, {text: ';', kind: 'punctuation'}],
-    [{text: '  return', kind: 'keyword'}, {text: ' `Good', kind: 'string'}, {text: ' ${part},', kind: 'string'}, {text: ' ${name}!`', kind: 'string'}, {text: ';', kind: 'punctuation'}],
-    [{text: '}', kind: 'punctuation'}],
+    [{text: 'import', kind: 'keyword'}, {text: ' {', kind: 'punctuation'}, {text: 'useQuery', kind: 'plain'}, {text: '}', kind: 'punctuation'}, {text: ' from', kind: 'keyword'}, {text: " '@tanstack/solid-query'", kind: 'string'}, {text: ';', kind: 'punctuation'}],
+    [],
+    [{text: 'export', kind: 'keyword'}, {text: ' const', kind: 'keyword'}, {text: ' useTodos', kind: 'function'}, {text: ' =', kind: 'punctuation'}, {text: ' (', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ' =>', kind: 'punctuation'}],
+    [{text: '  useQuery', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: '(', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ' =>', kind: 'punctuation'}, {text: ' (', kind: 'punctuation'}, {text: '{', kind: 'punctuation'}],
+    [{text: '    queryKey', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' [', kind: 'punctuation'}, {text: "'todos'", kind: 'string'}, {text: ']', kind: 'punctuation'}, {text: ',', kind: 'punctuation'}],
+    [{text: '    queryFn', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' fetchTodos', kind: 'plain'}, {text: ',', kind: 'punctuation'}],
+    [{text: '  }', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
   ],
 };
 
