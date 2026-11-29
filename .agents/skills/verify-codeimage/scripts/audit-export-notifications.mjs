@@ -66,4 +66,39 @@ export async function auditExportNotifications({
       },
     ),
   );
+  const triggers = {
+    copy: async ({page}) => {
+      await page.getByRole('button', {name: 'Copy image', exact: true}).click();
+      await page.waitForFunction(async () =>
+        (await navigator.clipboard.read()).some(item =>
+          item.types.includes('image/png'),
+        ),
+      );
+    },
+    animate: ({page}) => page.locator('[data-animate-toggle]').click(),
+    theme: async ({page, section}) => {
+      await section('themes');
+      await page
+        .getByRole('textbox', {name: 'Search themes', exact: true})
+        .fill('Dracula');
+      await page
+        .getByRole('option', {name: 'Dracula Dark theme', exact: true})
+        .click();
+    },
+  };
+  for (const [trigger, run] of Object.entries(triggers)) {
+    const name = `github-star-prompt-${trigger}`;
+    await feature(name, () =>
+      fresh({name, layout: 'inspector'}, async fixture => {
+        const {page, doctor} = fixture;
+        await page.clock.install();
+        await doctor('/', 'editor', 'inspector');
+        await page.clock.fastForward(30_000);
+        const action = page.getByRole('button', {name: 'Star on GitHub'});
+        assert.equal(await action.count(), 0);
+        await run(fixture);
+        await action.waitFor();
+      }),
+    );
+  }
 }

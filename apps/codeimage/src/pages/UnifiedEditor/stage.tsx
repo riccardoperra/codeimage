@@ -1,3 +1,5 @@
+import {scheduleGitHubStarPrompt} from '../../components/Toolbar/GitHubStarToast';
+import {getEditorStore} from '@codeimage/store/editor';
 import {AnimatePanel} from '../../components/Animation/AnimatePanel';
 import {AnimateToggle} from '../../components/Animation/AnimateToggle';
 import {AnimationPreview} from '../../components/Animation/AnimationPreview';
@@ -172,6 +174,14 @@ export function createStage(pageState: Accessor<EditorPageState>): Stage {
     untrackCommand(() => frame.setScale(scale), false);
   const activeEditor = getActiveEditorStore();
   const exporter = createExporter(exportRef, pageState);
+  const {animation} = getEditorStore();
+  createEffect(
+    animation.open,
+    open => {
+      if (open && pageState().editable) scheduleGitHubStarPrompt();
+    },
+    {defer: true},
+  );
   // As today, a phone gets the smaller buttons.
   const size = useModality() === 'full' ? 'sm' : 'xs';
 

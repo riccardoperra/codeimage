@@ -6,6 +6,7 @@ import {getTerminalState} from '@codeimage/store/editor/terminal';
 import {getThemeStore} from '@codeimage/store/theme/theme.store';
 import {TERMINAL_SHADOWS} from '@core/configuration/shadow';
 import {AVAILABLE_TERMINAL_THEMES} from '@core/configuration/terminal-themes';
+import {scheduleGitHubStarPrompt} from '../../components/Toolbar/GitHubStarToast';
 import {getUmami} from '@core/constants/umami';
 
 export type DispatchUpdateThemeParams = {
@@ -28,7 +29,9 @@ export function dispatchUpdateTheme(params: DispatchUpdateThemeParams): void {
       draft.background = resolved.properties.terminal.main;
       draft.textColor = resolved.properties.terminal.text;
     });
+    const changed = editor.state.options.themeId !== resolved.id;
     editor.actions.setThemeId(resolved.id);
+    if (changed) scheduleGitHubStarPrompt();
     getUmami().track('theme-change', {theme: resolved.id});
   };
 

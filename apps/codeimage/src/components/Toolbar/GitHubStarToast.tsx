@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {Button} from '@codeui/solid';
 import {getUmami} from '@core/constants/umami';
-import {editorNotifications} from '@ui/notifications';
+import {notifications} from '@ui/notifications';
 import type {AppLocaleEntries} from '../../i18n';
 import * as styles from './ExportSuccessToast.css';
 
@@ -10,7 +10,7 @@ const minimumBrowsingTime = 30_000;
 const pageStartedAt = performance.now();
 let promptScheduled = false;
 
-export function recordSuccessfulExportForGitHubPrompt() {
+export function scheduleGitHubStarPrompt() {
   if (promptScheduled) return;
   try {
     if (localStorage.getItem(storageKey)) return;
@@ -20,12 +20,18 @@ export function recordSuccessfulExportForGitHubPrompt() {
 
   const editorPath = location.pathname;
   promptScheduled = true;
+  const showWhenVisible = () => {
+    if (document.hidden && location.pathname === editorPath) {
+      document.addEventListener('visibilitychange', showWhenVisible, {
+        once: true,
+      });
+      return;
+    }
+    promptScheduled = false;
+    if (location.pathname === editorPath) showGitHubStarPrompt();
+  };
   setTimeout(
-    () => {
-      promptScheduled = false;
-      if (location.pathname !== editorPath) return;
-      showGitHubStarPrompt();
-    },
+    showWhenVisible,
     Math.max(0, minimumBrowsingTime - (performance.now() - pageStartedAt)),
   );
 }
@@ -38,7 +44,7 @@ function showGitHubStarPrompt() {
     return;
   }
 
-  editorNotifications.show({
+  notifications.show({
     duration: 12000,
     description: toast => {
       const [t] = useI18n<AppLocaleEntries>();
