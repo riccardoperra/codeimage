@@ -8,6 +8,7 @@ import {createRenderer} from '@codeimage/render';
 import type {SnapshotDocument} from '@codeimage/render';
 import {planAnimation} from './flags/animate';
 import {runFontCommand} from './commands/fonts';
+import {runSkillCommand} from './commands/skills';
 import {planImages} from './images';
 import {parsePreset} from './snapshot';
 import type {CodeInput} from './snapshot';
@@ -38,6 +39,17 @@ async function readStdin() {
   return code;
 }
 
+type Subcommand = Exclude<
+  ReturnType<typeof parseArgs>,
+  {kind: 'render'} | {kind: 'help'}
+>;
+
+function runSubcommand(args: Subcommand) {
+  return args.kind === 'skills'
+    ? runSkillCommand(args)
+    : runFontCommand(args, ui);
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2), !!process.stdout.isTTY);
   if (args.kind === 'help') {
@@ -48,10 +60,13 @@ async function main() {
     ui.text(
       'Video: codeimage a.ts b.ts --animate -o demo.mp4 [--ffmpeg <path>] (requires ffmpeg with libx264)',
     );
+    ui.text(
+      'Agents: codeimage skills prints the agent skill; codeimage skills --path prints its folder',
+    );
     return;
   }
   if (args.kind !== 'render') {
-    await runFontCommand(args, ui);
+    await runSubcommand(args);
     return;
   }
   const renderer = createRenderer({

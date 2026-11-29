@@ -18,7 +18,7 @@ import type {Flag, FlagValues} from './index';
 
 type Format = AnimationDocument['format'];
 
-const FORMATS = new Map<string, Format>([
+export const ANIMATION_FORMATS = new Map<string, Format>([
   ['webp', 'webp'],
   ['gif', 'gif'],
   ['apng', 'apng'],
@@ -43,7 +43,7 @@ function format(values: FlagValues): Format {
       : extname(typeof values.output === 'string' ? values.output : '').slice(1)
   ).toLowerCase();
   if (name === '' && values.format === undefined) return 'webp';
-  const format = FORMATS.get(name);
+  const format = ANIMATION_FORMATS.get(name);
   if (!format) {
     throw new UsageError(
       `--animate: cannot write .${name}. ${name === 'mp4' ? 'MP4 arrives in a later version. ' : ''}Use .webp, .gif, .apng, or .png`,

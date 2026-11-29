@@ -10,6 +10,7 @@ import {parseAnimation} from './flags/animate';
 import {UsageError} from './errors';
 export {UsageError} from './errors';
 import {parseFontArgs} from './commands/fonts';
+import {parseSkillArgs} from './commands/skills';
 
 const DEFAULT_SCALE = 1;
 
@@ -61,7 +62,7 @@ const CORE_ARGS = {
   help: {type: 'boolean', alias: 'h', description: 'Show this help'},
 } as const;
 
-const ARGS: Record<string, FlagArg> = Object.assign(
+export const ARGS: Record<string, FlagArg> = Object.assign(
   {},
   CORE_ARGS,
   ...FLAGS.map(flag => flag.args),
@@ -87,7 +88,7 @@ const OPTIONS = Object.fromEntries(
   ]),
 ) as typeof CORE_ARGS;
 
-const FORMATS = snapshotDocumentSchema.shape.format.unwrap().options;
+export const FORMATS = snapshotDocumentSchema.shape.format.unwrap().options;
 
 function formatOf(name: string) {
   return FORMATS.find(format => format === (name === 'jpg' ? 'jpeg' : name));
@@ -105,6 +106,7 @@ export function resolveTheme(id: string, flag = '--theme') {
 
 export function parseArgs(argv: string[], stdoutIsTTY = true) {
   if (argv[0] === 'fonts') return parseFontArgs(argv.slice(1));
+  if (argv[0] === 'skills') return parseSkillArgs(argv.slice(1));
   const parsed = readArguments(argv);
   const {values, positionals: files} = parsed;
   if (values.help) return {kind: 'help'} as const;

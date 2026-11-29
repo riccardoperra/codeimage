@@ -52,4 +52,4 @@ export type {
   FontCache,
 } from './fontCacheTypes';
 export type {RendererOptions} from './renderTypes';
-export {resolveFontId} from './fontManifest';
+export {loadFontCatalog, resolveFontId} from './fontManifest';
