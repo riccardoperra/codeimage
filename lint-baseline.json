@@ -27,7 +27,7 @@
   },
   ".agents/skills/verify-codeimage/scripts/audit.mjs": {
     "codeimage(no-comments)": 2,
-    "eslint(max-lines)": 931,
+    "eslint(max-lines)": 921,
     "eslint(max-lines-per-function)": 2,
     "eslint(no-param-reassign)": 4
   },
