@@ -7,7 +7,7 @@ import {Frame} from '~/components/Frame/Frame';
 import {ExternalIcon, PlayIcon} from '~/components/Icon/icons';
 import {SegmentedControl} from '~/components/SegmentedControl/SegmentedControl';
 import {backgroundFill} from '~/content/backgrounds';
-import type {LineMarks} from '~/content/code';
+import type {BandMarks} from '~/content/code';
 import {studioCopy} from '~/content/copy';
 import {socialSizes} from '~/content/sizes';
 import {heroSnippet, heroSnippetWithCatch} from '~/content/snippets';
@@ -27,7 +27,7 @@ import {ThemePicker} from './ThemePicker';
 export type StudioProps = {editor: HeroEditor; commands?: JSX.Element};
 
 const heroSteps = [heroSnippet, heroSnippetWithCatch] as const;
-const stepMarks: readonly (LineMarks | undefined)[] = [undefined, {8: 'added'}];
+const stepMarks: readonly (BandMarks | undefined)[] = [undefined, {8: 'added'}];
 
 const playLabel: Readonly<Record<PlayPhase, keyof typeof studioCopy.play>> = {
   idle: 'idle',

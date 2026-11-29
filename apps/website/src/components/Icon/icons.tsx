@@ -108,3 +108,21 @@ export const CodeIcon = (props: IconProps) => (
     <path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" />
   </Icon>
 );
+
+export function ImageFileIcon(props: IconProps) {
+  return (
+    <svg
+      class={props.class ? `${styles.icon} ${props.class}` : styles.icon}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2.5" width="12" height="11" rx="2.5" />
+      <circle cx="6" cy="6.5" r="1.3" fill="currentColor" stroke="none" />
+      <path d="M2.8 12l3.6-3.4 2.4 2.2 2-1.8 2.6 2.4" />
+    </svg>
+  );
+}

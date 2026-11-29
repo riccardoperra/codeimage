@@ -4,6 +4,7 @@ export const repositoryUrl = 'https://github.com/riccardoperra/codeimage';
 export const issuesUrl = `${repositoryUrl}/issues`;
 export const releasesUrl = `${repositoryUrl}/releases`;
 export const contributingUrl = `${repositoryUrl}/blob/main/CONTRIBUTING.md`;
+export const cliPackage = 'codeimage-cli';
 export const cliDocsUrl = `${repositoryUrl}/tree/main/packages/cli`;
 export const codeUiUrl = 'https://github.com/riccardoperra/codeui';
 export const openCollectiveUrl = 'https://opencollective.com/codeimage';

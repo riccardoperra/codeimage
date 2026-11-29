@@ -60,6 +60,7 @@
     calc(var(--frame-cap) * var(--ci-code-size)),
     calc((100cqw - 2 * var(--frame-inset)) / var(--content-width))
   );
+  position: relative;
   padding: var(--frame-inset);
   border-radius: var(--ci-frame-radius);
   overflow: hidden;
@@ -68,6 +69,16 @@
 .content {
   font-size: var(--window-size);
   transform-origin: 0 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: var(--frame-width, auto);
+  height: var(--frame-height, auto);
+  margin: auto;
+  font-size: var(--window-size);
+  pointer-events: none;
 }
 
 @container (max-width: 759px) {

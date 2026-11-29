@@ -1,3 +1,87 @@
+@property --code-background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-foreground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-keyword {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-string {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-number {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-function {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-type {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-tag {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-attribute {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-property {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-comment {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-punctuation {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --code-plain {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 .window {
   --ink-04: color-mix(in srgb, var(--code-foreground) 4%, transparent);
   --ink-08: color-mix(in srgb, var(--code-foreground) 9%, transparent);
@@ -45,24 +129,11 @@
   opacity: 1;
 }
 
-.window::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px var(--ink-08);
-  pointer-events: none;
-}
-
 .window[data-border='hairline'] {
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--code-foreground) 14%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--code-foreground) 8%, transparent),
     var(--ci-window-shadow);
-}
-
-.window[data-border='hairline']::after {
-  display: none;
 }
 
 .bar {

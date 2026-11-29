@@ -1,4 +1,12 @@
-import {createComputed, createEffect, type JSX, on, onCleanup} from 'solid-js';
+import {
+  children,
+  createComputed,
+  createEffect,
+  type JSX,
+  on,
+  onCleanup,
+  Show,
+} from 'solid-js';
 import {cssDuration, cssValue} from '~/core/cssTokens';
 import {isKeyboardInput, prefersReducedMotion} from '~/core/inputModality';
 import type {SocialSize} from '~/content/sizes';
@@ -15,6 +23,7 @@ export type FrameProps = {
   padding?: number;
   maxScale?: number;
   class?: string;
+  overlay?: JSX.Element;
   children: JSX.Element;
 };
 
@@ -97,6 +106,7 @@ export function Frame(props: FrameProps) {
   let layer: HTMLDivElement | undefined;
   let content: HTMLDivElement | undefined;
   const fit = () => props.fit ?? 'contain';
+  const overlay = children(() => props.overlay);
 
   createFitMotion(
     () => (fit() === 'contain' ? layer : undefined),
@@ -127,6 +137,9 @@ export function Frame(props: FrameProps) {
         <div ref={content} class={styles.content}>
           {props.children}
         </div>
+        <Show when={overlay()}>
+          <div class={styles.overlay}>{overlay()}</div>
+        </Show>
       </div>
     </div>
   );

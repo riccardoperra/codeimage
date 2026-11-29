@@ -25,6 +25,10 @@ export type LineMark = 'added' | 'removed' | 'highlight' | 'focus';
 
 export type LineMarks = Readonly<Partial<Record<number, LineMark>>>;
 
+export type BandMark = Exclude<LineMark, 'focus'>;
+
+export type BandMarks = Readonly<Partial<Record<number, BandMark>>>;
+
 export type WindowStyle = 'card' | 'editor' | 'terminal';
 
 export type Surface = 'solid' | 'wash';

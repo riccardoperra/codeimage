@@ -1,0 +1,78 @@
+.token[data-kind='keyword'] {
+  color: var(--code-keyword);
+}
+.token[data-kind='string'] {
+  color: var(--code-string);
+}
+.token[data-kind='number'] {
+  color: var(--code-number);
+}
+.token[data-kind='function'] {
+  color: var(--code-function);
+}
+.token[data-kind='type'] {
+  color: var(--code-type);
+}
+.token[data-kind='tag'] {
+  color: var(--code-tag);
+}
+.token[data-kind='attribute'] {
+  color: var(--code-attribute);
+}
+.token[data-kind='property'] {
+  color: var(--code-property);
+}
+.token[data-kind='comment'] {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.token[data-kind='punctuation'] {
+  color: var(--code-punctuation);
+}
+.token[data-kind='plain'] {
+  color: var(--code-plain);
+}
+
+.band {
+  left: 0;
+  right: 0;
+}
+
+.band::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--code-inset);
+  text-align: center;
+}
+
+.band[data-mark='added'] {
+  background: var(--ci-mark-added-background);
+}
+.band[data-mark='added']::before {
+  content: '+';
+  color: var(--ci-mark-added-sign);
+}
+.band[data-mark='removed'] {
+  background: var(--ci-mark-removed-background);
+}
+.band[data-mark='removed']::before {
+  content: '\2212';
+  color: var(--ci-mark-removed-sign);
+}
+.band[data-mark='highlight'] {
+  background: var(--ci-mark-highlight-background);
+}
+.band[data-mark='highlight']::before {
+  content: '';
+  box-shadow: inset 2px 0 var(--ci-mark-highlight-edge);
+}
+
+.lineNumber {
+  left: var(--code-inset);
+  width: 2ch;
+  text-align: right;
+  color: var(--ink-35);
+  font-variant-numeric: tabular-nums;
+}

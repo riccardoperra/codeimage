@@ -1,10 +1,9 @@
 import {createMemo, type JSX} from 'solid-js';
 import type {
+  BandMarks,
   Border,
-  LineMarks,
   Snippet,
   Surface,
-  TokenKind,
   WindowStyle,
 } from '~/content/code';
 import {windowCopy} from '~/content/copy';
@@ -19,6 +18,7 @@ import {
 } from './metrics';
 import {CodeLines} from './CodeLines';
 import {buildScene} from './scene';
+import {themeVars} from './theme';
 
 export type CodeWindowProps = {
   snippet: Snippet;
@@ -27,35 +27,11 @@ export type CodeWindowProps = {
   windowStyle: WindowStyle;
   surface: Surface;
   border: Border;
-  marks?: LineMarks;
+  marks?: BandMarks;
+  focus?: readonly number[];
   lineNumbers?: boolean;
   label?: string;
-  class?: string;
 };
-
-const tokenKinds: readonly TokenKind[] = [
-  'keyword',
-  'string',
-  'number',
-  'function',
-  'type',
-  'tag',
-  'attribute',
-  'property',
-  'comment',
-  'punctuation',
-  'plain',
-];
-
-function themeVars(theme: EditorTheme): JSX.CSSProperties {
-  const vars: JSX.CSSProperties = {
-    '--code-background': theme.background,
-    '--code-foreground': theme.foreground,
-    '--code-accent': theme.accent,
-  };
-  for (const kind of tokenKinds) vars[`--code-${kind}`] = theme.syntax[kind];
-  return vars;
-}
 
 export function CodeWindow(props: CodeWindowProps) {
   const scene = createMemo(() => buildScene(props.steps ?? [props.snippet]));
@@ -82,7 +58,7 @@ export function CodeWindow(props: CodeWindowProps) {
 
   return (
     <div
-      class={props.class ? `${styles.window} ${props.class}` : styles.window}
+      class={styles.window}
       data-window-style={props.windowStyle}
       data-surface={props.surface}
       data-border={props.border}
@@ -115,6 +91,7 @@ export function CodeWindow(props: CodeWindowProps) {
         step={step()}
         lineCount={lineCount()}
         marks={props.marks}
+        focus={props.focus}
         lineNumbers={props.lineNumbers}
       />
       <div class={styles.status}>

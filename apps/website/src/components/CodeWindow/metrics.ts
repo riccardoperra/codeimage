@@ -44,13 +44,19 @@ export function snippetColumns(snippet: Snippet): number {
   );
 }
 
+export type MetricsOptions = {
+  readonly lineNumbers?: boolean;
+  readonly statusBar?: boolean;
+};
+
 export function windowMetrics(
   snippet: Snippet,
   windowStyle: WindowStyle,
-  lineNumbers = false,
+  options: MetricsOptions = {},
 ): WindowMetrics {
   const chrome = windowChrome[windowStyle];
-  const gutter = lineNumbers ? gutterWidth : 0;
+  const gutter = options.lineNumbers ? gutterWidth : 0;
+  const status = options.statusBar === false ? 0 : chrome.status;
   return {
     width: snippetColumns(snippet) * monoAdvance + gutter + 2 * codeInset,
     height:
@@ -59,6 +65,6 @@ export function windowMetrics(
       chrome.codeTop +
       snippet.lines.length * lineHeight +
       chrome.codeBottom +
-      chrome.status,
+      status,
   };
 }
