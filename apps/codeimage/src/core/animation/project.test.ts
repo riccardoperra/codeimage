@@ -15,15 +15,29 @@ const tab = {
 test('whole tabs preserve code and marks with source row identities', () => {
   expect(projectStep(tab)).toEqual({...tab, rows: [1, 2, 3, 4]});
 });
-test('diff projection removes opposite sides and remaps highlights and focus', () => {
+test('diff projection removes opposite sides and keeps the remaining marks', () => {
   expect(projectStep(tab, {kind: 'diff', side: 'before'})).toEqual({
     code: 'first\nremoved\nlast',
     rows: [1, 2, 4],
-    marks: {lines: [{line: 3, kind: 'highlight'}], focusedLines: [3]},
+    marks: {
+      lines: [
+        {line: 2, kind: 'removed'},
+        {line: 3, kind: 'highlight'},
+      ],
+      focusedLines: [3],
+    },
   });
-  expect(projectStep(tab, {kind: 'diff', side: 'after'}).code).toBe(
-    'first\nadded\nlast',
-  );
+  expect(projectStep(tab, {kind: 'diff', side: 'after'})).toEqual({
+    code: 'first\nadded\nlast',
+    rows: [1, 3, 4],
+    marks: {
+      lines: [
+        {line: 2, kind: 'added'},
+        {line: 3, kind: 'highlight'},
+      ],
+      focusedLines: [3],
+    },
+  });
 });
 test('script projection uses step ranges and script focus, keeping highlight marks only', () => {
   const scripted = {

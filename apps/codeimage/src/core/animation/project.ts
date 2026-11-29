@@ -31,7 +31,7 @@ export function projectStep<T extends Pick<EditorState, 'code' | 'marks'>>(
   const marks: TabMarks = {
     lines: tab.marks.lines.flatMap(mark => {
       const line = mapped.get(mark.line);
-      return line && (view.kind === 'tab' || mark.kind === 'highlight')
+      return line && (view.kind !== 'script' || mark.kind === 'highlight')
         ? [{...mark, line}]
         : [];
     }),
