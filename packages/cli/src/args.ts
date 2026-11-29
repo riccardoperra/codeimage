@@ -108,7 +108,14 @@ export function parseArgs(argv: string[], stdoutIsTTY = true) {
   if (argv[0] === 'fonts') return parseFontArgs(argv.slice(1));
   if (argv[0] === 'skills') return parseSkillArgs(argv.slice(1));
   const parsed = readArguments(argv);
-  const {values, positionals: files} = parsed;
+  const {positionals: files} = parsed;
+  const timeline = 'timeline' in parsed.values;
+  const values = timeline ? {...parsed.values, animate: true} : parsed.values;
+  if (timeline && files.length) {
+    throw new UsageError(
+      '--timeline: give the code in the timeline steps, not as files',
+    );
+  }
   if (values.help) return {kind: 'help'} as const;
 
   if (values.output === '') throw new UsageError('-o: expected a path or -');

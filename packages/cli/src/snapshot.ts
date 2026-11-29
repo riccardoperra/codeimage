@@ -44,6 +44,7 @@ export function parsePreset(text: string): Preset {
 export type CodeInput = {
   name: string;
   code: string;
+  language?: string;
   marks?: SnapshotDocument['editor']['editors'][number]['marks'];
 };
 
@@ -130,7 +131,7 @@ export async function buildSnapshot({
           text: preset.terminal.textColor,
         };
   const editors = inputs.map(
-    ({name, code: inputCode, marks: inputMarks}, index) => {
+    ({name, code: inputCode, marks: inputMarks, language}, index) => {
       let code = inputCode;
       let marks = inputMarks;
       const range = args.lines;
@@ -162,7 +163,10 @@ export async function buildSnapshot({
         code,
         tabName: basename(name),
         languageId:
-          args.language ?? inferLanguageFromPath(name) ?? 'plain-text',
+          language ??
+          args.language ??
+          inferLanguageFromPath(name) ??
+          'plain-text',
         lineNumberStart: args.lines?.start ?? 1,
         ...(marks && {marks}),
       };
