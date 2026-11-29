@@ -31,13 +31,22 @@ function TryIt() {
           {agentsCopy.tryIt.hint}
         </p>
       </div>
-      <div class={styles.prompt}>
-        <p class={styles.promptText}>{agentsCopy.tryIt.prompt}</p>
-        <CopyButton
-          text={agentsCopy.tryIt.prompt}
-          label={agentsCopy.tryIt.copy}
-          class={styles.promptCopy}
-        />
+      <div class={styles.prompts}>
+        <For each={agentsCopy.tryIt.prompts}>
+          {prompt => (
+            <div class={styles.prompt}>
+              <div class={styles.promptBody}>
+                <span class={styles.promptLabel}>{prompt.label}</span>
+                <p class={styles.promptText}>{prompt.text}</p>
+              </div>
+              <CopyButton
+                text={prompt.text}
+                label={prompt.copy}
+                class={styles.promptCopy}
+              />
+            </div>
+          )}
+        </For>
       </div>
     </Island>
   );

@@ -62,8 +62,18 @@ export const agentsCopy = {
   ] satisfies readonly AgentFact[],
   tryIt: {
     title: 'Try it with your agent.',
-    hint: 'Paste this into Claude Code, Codex or Cursor. Swap ./app.ts for any file in your project.',
-    prompt: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of ./app.ts in the VSCode Dark 2026 theme, sized for X.`,
-    copy: 'Copy the prompt',
+    hint: 'Paste one into Claude Code, Codex or Cursor. Swap ./app.ts for any file in your project. MP4 needs ffmpeg; ask for a GIF without it.',
+    prompts: [
+      {
+        label: 'An image',
+        text: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of ./app.ts in the VSCode Dark 2026 theme, sized for X.`,
+        copy: 'Copy the image prompt',
+      },
+      {
+        label: 'An animation',
+        text: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an MP4 that refactors ./app.ts in 4 steps.`,
+        copy: 'Copy the animation prompt',
+      },
+    ],
   },
 } as const;
