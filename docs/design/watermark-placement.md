@@ -84,7 +84,7 @@ Run the policy, native geometry and renderer tests from `packages/render`, then 
 cd packages/render
 fnm exec --using=v24.14.0 ./node_modules/.bin/vitest run src/watermark.test.ts src/watermarkGeometry.test.ts src/render.test.ts --pool threads --maxWorkers 1
 cd ../..
-fnm exec --using=v24.14.0 pnpm --filter=@codeimage/cli test
+fnm exec --using=v24.14.0 pnpm --filter=@codeimage-app/cli test
 ```
 
 Run the focused browser journey with:

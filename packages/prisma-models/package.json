@@ -1,6 +1,7 @@
 {
   "name": "@codeimage/prisma-models",
   "version": "0.1.0",
+  "private": true,
   "description": "",
   "type": "module",
   "types": "./dist/index.d.ts",

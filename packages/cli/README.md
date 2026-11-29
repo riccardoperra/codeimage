@@ -198,8 +198,8 @@ overrides the saved settings.
 ```sh
 pnpm install
 pnpm libs:build
-pnpm --filter=@codeimage/cli test
-pnpm --filter=@codeimage/cli build
+pnpm --filter=@codeimage-app/cli test
+pnpm --filter=@codeimage-app/cli build
 node packages/cli/dist/bin.js README.md -o /tmp/readme.png
 ```
 
@@ -231,7 +231,7 @@ node .agents/skills/verify-codeimage/scripts/cli/feature-flags/index.mjs /tmp/sw
 
 ## Packed distribution
 
-Run `pnpm --filter=@codeimage/cli pack` after `pnpm libs:build`. The build
+Run `pnpm --filter=@codeimage-app/cli pack` after `pnpm libs:build`. The build
 bundles the renderer JavaScript and copies its SSR assets and fonts into the
 CLI distribution. `scripts/package.mjs` creates the publish manifest from the
 CLI metadata and the renderer's runtime dependencies. npm installs Takumi and
