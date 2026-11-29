@@ -46,6 +46,7 @@ function showGitHubStarPrompt() {
 
   notifications.show({
     duration: 12000,
+    theme: 'page',
     description: toast => {
       const [t] = useI18n<AppLocaleEntries>();
       return (
@@ -53,9 +54,8 @@ function showGitHubStarPrompt() {
           <span>{t('editor.githubStarPrompt')}</span>
           <Button
             size="xs"
-            variant="tertiary"
-            ghost
-            class={styles.action}
+            variant="primary"
+            leftIcon={<span aria-hidden="true">★</span>}
             onClick={() => {
               window.open(
                 'https://github.com/riccardoperra/codeimage',
