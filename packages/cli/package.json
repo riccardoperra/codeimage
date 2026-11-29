@@ -1,6 +1,6 @@
 {
   "name": "@codeimage-app/cli",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Render CodeImage screenshots from files or stdin",
   "type": "module",
   "license": "MIT",
