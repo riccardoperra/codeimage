@@ -73,6 +73,7 @@ export const heroCopy = {
 
 export const studioCopy = {
   label: 'Live editor',
+  commands: 'Commands',
   preview: 'Preview of the snippet image',
   controls: 'Snippet settings',
   openInEditor: 'Open in the editor',

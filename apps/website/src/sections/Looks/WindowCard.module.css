@@ -1,0 +1,19 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cui-space-4) var(--cui-space-6);
+  margin-top: var(--cui-space-5);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cui-space-2);
+}
+
+@media (max-width: 767px) {
+  .controls {
+    gap: var(--cui-space-4);
+  }
+}

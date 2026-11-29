@@ -1,0 +1,273 @@
+.mock {
+  --mock-ink: color-mix(in srgb, var(--cui-text-default) 11%, transparent);
+  --mock-move: var(--cui-motion-duration-slow) var(--ci-morph-ease);
+  --mock-fade: var(--cui-motion-duration-normal) var(--cui-motion-ease-out);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-1-5);
+  flex: 1;
+  min-height: calc(var(--cui-space-64) + var(--cui-space-8));
+  margin-top: var(--cui-space-6);
+  padding: var(--cui-space-2);
+  border-radius: var(--cui-radius-xl);
+  background: var(--cui-surface-canvas);
+  overflow: hidden;
+}
+
+.mock i {
+  display: block;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-1-5);
+  flex: none;
+  height: var(--cui-space-4);
+  padding: 0 var(--cui-space-1);
+}
+
+.head > i {
+  height: var(--cui-space-2);
+  border-radius: var(--cui-radius-xs);
+  background: var(--mock-ink);
+}
+
+.head > .logo {
+  width: var(--cui-space-3);
+  height: var(--cui-space-3);
+  background: var(--cui-action-brand-base);
+}
+
+.head > .word {
+  width: var(--cui-space-12);
+}
+
+.head > .export {
+  width: var(--cui-space-10);
+  height: var(--cui-space-3);
+  margin-left: auto;
+  background: var(--cui-action-brand-base);
+}
+
+.head > .sign {
+  width: var(--cui-space-16);
+  height: var(--cui-space-3);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  border-radius: var(--cui-radius-lg);
+  background: var(--cui-surface-panel);
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.frame {
+  display: grid;
+  place-items: center;
+  width: 40%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cui-space-0-5);
+  background: var(--mock-frame);
+  transform: translateX(-17%);
+  transition: transform var(--mock-move);
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  gap: 7%;
+  width: 70%;
+  height: 56%;
+  padding: 8% 9%;
+  border-radius: calc(var(--cui-space-1) + var(--cui-space-px));
+  background: var(--mock-background);
+  box-shadow: var(--ci-swatch-shadow);
+}
+
+.window > span {
+  display: flex;
+  gap: 6%;
+  height: 7%;
+}
+
+.window i {
+  height: 100%;
+  border-radius: var(--cui-space-0-5);
+}
+
+.tools {
+  position: absolute;
+  left: 36%;
+  bottom: var(--cui-space-2);
+  display: flex;
+  gap: var(--cui-space-1);
+  padding: var(--cui-space-1);
+  border-radius: var(--cui-radius-sm);
+  background: var(--cui-surface-toolbar);
+  translate: -50% 0;
+  transition:
+    opacity var(--mock-fade),
+    transform var(--mock-move);
+}
+
+.tools > i {
+  width: var(--cui-space-6);
+  height: var(--cui-space-2-5);
+  border-radius: var(--cui-radius-xs);
+  background: var(--mock-ink);
+}
+
+.tools > .wide {
+  width: var(--cui-space-10);
+}
+
+.side {
+  position: absolute;
+  top: var(--cui-space-1-5);
+  right: var(--cui-space-1-5);
+  bottom: var(--cui-space-1-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-1-5);
+  width: 28%;
+  padding: var(--cui-space-2);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface-toolbar);
+  box-shadow: var(--cui-shadow-sm);
+  transition:
+    transform var(--mock-move),
+    opacity var(--mock-fade);
+}
+
+.side > i {
+  height: var(--cui-space-2-5);
+  border-radius: var(--cui-radius-xs);
+  background: var(--mock-ink);
+}
+
+.side > .section {
+  width: 55%;
+  background: var(--cui-text-hint);
+  opacity: 0.5;
+}
+
+.side > .search {
+  height: var(--cui-space-4);
+}
+
+.side > .row {
+  width: 70%;
+  height: var(--cui-space-2);
+  margin-top: var(--cui-space-1);
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--cui-space-1-5);
+}
+
+.themes > i {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cui-radius-xs);
+}
+
+.themes > i[data-current] {
+  box-shadow:
+    0 0 0 var(--cui-border-width-strong) var(--cui-surface-toolbar),
+    0 0 0 calc(var(--cui-border-width-strong) * 2) var(--cui-action-brand-base);
+}
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--cui-space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-1);
+  padding: var(--cui-space-1-5);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface-toolbar);
+  box-shadow: var(--cui-shadow-sm);
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(calc(100% + var(--cui-space-3)));
+  transition:
+    transform var(--mock-move),
+    opacity var(--mock-fade);
+}
+
+.chip,
+.chipSmall,
+.chipTheme {
+  height: var(--cui-space-3);
+  border-radius: var(--cui-radius-xs);
+  background: var(--mock-ink);
+}
+
+.chip {
+  width: var(--cui-space-8);
+}
+
+.chipSmall {
+  width: var(--cui-space-5);
+}
+
+.chipTheme {
+  position: relative;
+  width: var(--cui-space-12);
+}
+
+.chipTheme::before {
+  content: '';
+  position: absolute;
+  inset: var(--cui-space-0-5) auto var(--cui-space-0-5) var(--cui-space-0-5);
+  width: var(--cui-space-2);
+  border-radius: var(--cui-space-0-5);
+  background: var(--mock-frame);
+}
+
+.mock[data-layout='dock'] .frame {
+  transform: none;
+}
+
+.mock[data-layout='dock'] .side {
+  transform: translateX(calc(100% + var(--cui-space-3)));
+  opacity: 0;
+}
+
+.mock[data-layout='dock'] .tools {
+  opacity: 0;
+  transform: translateY(calc(100% + var(--cui-space-3)));
+}
+
+.mock[data-layout='dock'] .dock {
+  opacity: 1;
+  transform: none;
+}
+
+.mock[data-instant] .frame,
+.mock[data-instant] .side,
+.mock[data-instant] .tools,
+.mock[data-instant] .dock {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .side,
+  .tools,
+  .dock {
+    transform: none !important;
+  }
+}

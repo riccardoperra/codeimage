@@ -1,0 +1,47 @@
+.stack {
+  --ci-morph-duration: var(--cui-motion-duration-normal);
+  position: relative;
+  isolation: isolate;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--line-box);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--cui-motion-duration-fast)
+    var(--cui-motion-ease-out);
+}
+
+.line:focus-visible {
+  outline-offset: calc(var(--cui-focus-width) * -1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .line:not([data-marked]):hover {
+    background: color-mix(in srgb, var(--line-ink) 4%, transparent);
+  }
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cui-space-3) var(--cui-space-4);
+  margin-top: var(--cui-space-5);
+}
+
+.hint {
+  margin-left: auto;
+}

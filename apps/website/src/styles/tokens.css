@@ -53,4 +53,19 @@
   --ci-animate-curve-dot: 10px;
   --ci-animate-glyph-width: 18px;
   --ci-animate-number-size: 22px;
+
+  --ci-signature-frame: linear-gradient(
+    135deg,
+    #ffd3a5 0%,
+    #fd8a7b 50%,
+    #e0457b 100%
+  );
+  --ci-signature-ink: #fff;
+  --ci-signature-halo: 0 1px 8px rgb(0 0 0 / 0.25);
+  --ci-signature-pill: rgb(0 0 0 / 0.32);
+  --ci-signature-card: rgb(255 255 255 / 0.94);
+  --ci-signature-card-ink: #141414;
+  --ci-signature-card-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.4);
+  --ci-signature-avatar: #fff;
+  --ci-signature-avatar-ink: #141414;
 }

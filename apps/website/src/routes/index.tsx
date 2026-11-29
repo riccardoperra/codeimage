@@ -1,7 +1,10 @@
 import {createFileRoute} from '@tanstack/solid-router';
 import {lazy} from 'solid-js';
 import {NoHydration} from 'solid-js/web';
-import {metaCopy} from '~/content/copy';
+import {CommandMenu} from '~/components/CommandMenu/CommandMenu';
+import {CommandMenuTrigger} from '~/components/CommandMenu/CommandMenuTrigger';
+import {createCommandMenu} from '~/components/CommandMenu/createCommandMenu';
+import {metaCopy, studioCopy} from '~/content/copy';
 import {ogImageUrl, websiteUrl} from '~/core/constants';
 import {loadRepositoryStars} from '~/core/repositoryStats';
 import {createHeroEditor} from '~/sections/Hero/heroEditor';
@@ -58,18 +61,29 @@ export const Route = createFileRoute('/')({
 function Home() {
   const data = Route.useLoaderData();
   const editor = createHeroEditor();
+  const commandMenu = createCommandMenu();
 
   return (
     <>
       <Nav />
       <main id="main">
-        <Hero editor={editor} stars={data().stars} />
+        <Hero
+          editor={editor}
+          stars={data().stars}
+          commands={
+            <CommandMenuTrigger
+              controller={commandMenu}
+              label={studioCopy.commands}
+              search
+            />
+          }
+        />
         <NoHydration>
           <Problem />
         </NoHydration>
         <Animate />
         <Looks />
-        <Annotate />
+        <Annotate editor={editor} commandMenu={commandMenu} />
         <Export />
         <Cli />
         <Agents />
@@ -81,6 +95,11 @@ function Home() {
       <NoHydration>
         <Footer />
       </NoHydration>
+      <CommandMenu
+        controller={commandMenu}
+        editor={editor}
+        reveal={() => scrollTo({top: 0})}
+      />
     </>
   );
 }
