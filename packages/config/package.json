@@ -1,6 +1,7 @@
 {
   "name": "@codeimage/config",
   "version": "10.0.0",
+  "private": true,
   "module": "./dist/config.mjs",
   "source": "./src/public-api.ts",
   "types": "./dist/public-api.d.ts",

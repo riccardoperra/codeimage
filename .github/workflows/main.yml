@@ -136,7 +136,7 @@ jobs:
       - name: Verify font sources and cached CLI
         run: |
           node .agents/skills/verify-codeimage/scripts/cli/font-urls.mjs
-          pnpm --filter=@codeimage/cli test
+          pnpm --filter=@codeimage-app/cli test
           node packages/cli/dist/bin.js fonts install --all
 
       - name: Compare Takumi with Chrome

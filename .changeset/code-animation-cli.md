@@ -1,5 +1,5 @@
 ---
-'@codeimage/cli': minor
+'@codeimage-app/cli': minor
 '@codeimage/render': minor
 ---
 

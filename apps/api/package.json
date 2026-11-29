@@ -1,6 +1,7 @@
 {
   "name": "@codeimage/api",
   "version": "0.6.0",
+  "private": true,
   "description": "CodeImage api rest server",
   "main": "app.ts",
   "type": "module",
