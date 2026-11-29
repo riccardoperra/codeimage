@@ -23,6 +23,21 @@ import {colorSchemeScript, themeColors} from '~/core/colorScheme';
 import {trackInputModality} from '~/core/inputModality';
 import {publicAsset} from '~/core/publicAsset';
 
+const aboveTheFoldFonts = [
+  'Mona-Sans-Regular.woff2',
+  'Mona-Sans-Medium.woff2',
+  'Mona-Sans-SemiBold.woff2',
+];
+
+const fontPreload = (file: string) =>
+  ({
+    rel: 'preload',
+    href: publicAsset(`fonts/${file}`),
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  }) as const;
+
 export const Route = createRootRouteWithContext()({
   head: () => ({
     meta: [
@@ -31,13 +46,7 @@ export const Route = createRootRouteWithContext()({
       {name: 'color-scheme', content: 'light dark'},
     ],
     links: [
-      {
-        rel: 'preload',
-        href: publicAsset('fonts/Mona-Sans.woff2'),
-        as: 'font',
-        type: 'font/woff2',
-        crossOrigin: 'anonymous',
-      },
+      ...aboveTheFoldFonts.map(fontPreload),
       {rel: 'apple-touch-icon', href: publicAsset('apple-touch-icon.png')},
       {rel: 'manifest', href: publicAsset('manifest.webmanifest')},
       {rel: 'icon', type: 'image/svg+xml', href: publicAsset('favicon.svg')},
