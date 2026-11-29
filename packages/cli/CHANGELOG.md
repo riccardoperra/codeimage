@@ -1,5 +1,11 @@
 # @codeimage-app/cli
 
+## 0.3.0
+
+### Minor Changes
+
+- [#819](https://github.com/riccardoperra/codeimage/pull/819) [`ba42240`](https://github.com/riccardoperra/codeimage/commit/ba42240c0d1c021c295cbdc28cefc29bc1a74c0a) Thanks [@riccardoperra](https://github.com/riccardoperra)! - Ship an agent skill with the CLI. `codeimage skills` prints the skill and a reference of every flag, theme, language, size and code font, so `pnpm dlx @codeimage-app/cli skills` teaches a coding agent the CLI. `codeimage skills --path` prints the installed skill folder to copy into `.claude/skills/` or `.agents/skills/`.
+
 ## 0.2.0
 
 ### Minor Changes
