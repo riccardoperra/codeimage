@@ -1,0 +1,83 @@
+.skip {
+  position: fixed;
+  left: var(--cui-space-4);
+  top: var(--cui-space-3);
+  z-index: 100;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--cui-surface-canvas) 84%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  height: var(--cui-space-16);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  color: var(--cui-text-default);
+  border-radius: var(--cui-radius-sm);
+}
+
+.links {
+  display: flex;
+  gap: var(--cui-space-1);
+  margin-right: var(--cui-space-2);
+}
+
+.github {
+  display: none;
+}
+
+.sun {
+  display: none;
+}
+
+:global(:root[data-cui-theme='dark']) .sun {
+  display: block;
+}
+
+:global(:root[data-cui-theme='dark']) .moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-cui-theme='light'])) .sun {
+    display: block;
+  }
+
+  :global(:root:not([data-cui-theme='light'])) .moon {
+    display: none;
+  }
+}
+
+@media (max-width: 999px) {
+  .links {
+    display: none;
+  }
+
+  .github {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    gap: var(--cui-space-1-5);
+  }
+}

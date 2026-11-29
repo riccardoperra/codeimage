@@ -1,9 +1,86 @@
 import {createFileRoute} from '@tanstack/solid-router';
+import {lazy} from 'solid-js';
+import {NoHydration} from 'solid-js/web';
+import {metaCopy} from '~/content/copy';
+import {ogImageUrl, websiteUrl} from '~/core/constants';
+import {loadRepositoryStars} from '~/core/repositoryStats';
+import {createHeroEditor} from '~/sections/Hero/heroEditor';
+import {Hero} from '~/sections/Hero/Hero';
+import {Nav} from '~/sections/Nav/Nav';
+
+const Problem = lazy(() => import('~/sections/Problem/Problem'));
+const Animate = lazy(() => import('~/sections/Animate/Animate'));
+const Looks = lazy(() => import('~/sections/Looks/Looks'));
+const Annotate = lazy(() => import('~/sections/Annotate/Annotate'));
+const Export = lazy(() => import('~/sections/Export/Export'));
+const Cli = lazy(() => import('~/sections/Cli/Cli'));
+const Agents = lazy(() => import('~/sections/Agents/Agents'));
+const Faq = lazy(() => import('~/sections/Faq/Faq'));
+const CodeUi = lazy(() => import('~/sections/CodeUi/CodeUi'));
+const OpenSource = lazy(() => import('~/sections/OpenSource/OpenSource'));
+const Closing = lazy(() => import('~/sections/Closing/Closing'));
+const Footer = lazy(() => import('~/sections/Footer/Footer'));
+
+const softwareApplication = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: metaCopy.siteName,
+  url: websiteUrl,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+  license: 'https://opensource.org/licenses/MIT',
+};
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      {title: metaCopy.title},
+      {name: 'description', content: metaCopy.description},
+      {property: 'og:type', content: 'website'},
+      {property: 'og:site_name', content: metaCopy.siteName},
+      {property: 'og:url', content: websiteUrl},
+      {property: 'og:title', content: metaCopy.title},
+      {property: 'og:description', content: metaCopy.description},
+      {property: 'og:image', content: ogImageUrl},
+      {name: 'twitter:card', content: 'summary_large_image'},
+      {name: 'twitter:title', content: metaCopy.title},
+      {name: 'twitter:description', content: metaCopy.description},
+      {name: 'twitter:image', content: ogImageUrl},
+      {'script:ld+json': softwareApplication},
+    ],
+    links: [{rel: 'canonical', href: websiteUrl}],
+  }),
+  loader: async () => ({stars: await loadRepositoryStars()}),
   component: Home,
 });
 
 function Home() {
-  return <main id="main" />;
+  const data = Route.useLoaderData();
+  const editor = createHeroEditor();
+
+  return (
+    <>
+      <Nav />
+      <main id="main">
+        <Hero editor={editor} stars={data().stars} />
+        <NoHydration>
+          <Problem />
+        </NoHydration>
+        <Animate />
+        <Looks />
+        <Annotate />
+        <Export />
+        <Cli />
+        <Agents />
+        <Faq />
+        <CodeUi />
+        <OpenSource />
+        <Closing editor={editor} />
+      </main>
+      <NoHydration>
+        <Footer />
+      </NoHydration>
+    </>
+  );
 }

@@ -8,6 +8,9 @@ import viteTsConfigPaths from 'vite-tsconfig-paths';
 import {withStaticVercelPreview} from '../../scripts/vercel-output-build.ts';
 
 export default defineConfig({
+  build: {
+    cssCodeSplit: false,
+  },
   plugins: [
     devtools(),
     viteTsConfigPaths({

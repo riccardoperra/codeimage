@@ -1,0 +1,26 @@
+.problem {
+  padding-top: var(--cui-space-24);
+}
+
+.problem p {
+  max-width: 21em;
+  font-size: var(--ci-statement-size);
+  line-height: var(--ci-statement-line-height);
+  letter-spacing: var(--ci-statement-tracking);
+  font-weight: var(--cui-font-weight-semibold);
+  text-wrap: pretty;
+}
+
+.problem p + p {
+  margin-top: var(--cui-space-6);
+}
+
+.problem .before {
+  color: var(--cui-text-hint);
+}
+
+@media (max-width: 767px) {
+  .problem {
+    padding-top: var(--cui-space-16);
+  }
+}

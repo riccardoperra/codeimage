@@ -1,0 +1,69 @@
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--cui-space-5) + var(--cui-space-0-5));
+  height: calc(var(--cui-space-5) + var(--cui-space-0-5));
+  border-radius: var(--cui-radius-badge);
+  background: var(--swatch-frame);
+}
+
+.icon > i {
+  width: 13px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--swatch-background);
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 72%;
+  height: 62%;
+  padding: 0 9px;
+  border-radius: 5px;
+  background: var(--swatch-background);
+  box-shadow: var(--ci-swatch-shadow);
+}
+
+.window > span {
+  display: flex;
+  gap: 4px;
+}
+
+.window i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.window > span:nth-child(1) > i:nth-child(1) {
+  width: 22%;
+  background: var(--swatch-keyword);
+}
+.window > span:nth-child(1) > i:nth-child(2) {
+  width: 40%;
+  background: var(--swatch-function);
+}
+.window > span:nth-child(2) > i:nth-child(1) {
+  width: 14%;
+  background: var(--swatch-type);
+}
+.window > span:nth-child(2) > i:nth-child(2) {
+  width: 48%;
+  background: var(--swatch-string);
+}
+.window > span:nth-child(3) > i:nth-child(1) {
+  width: 30%;
+  background: var(--swatch-property);
+}
+.window > span:nth-child(3) > i:nth-child(2) {
+  width: 12%;
+  background: var(--swatch-number);
+}
+.window > span:nth-child(4) > i:nth-child(1) {
+  width: 56%;
+  background: var(--swatch-comment);
+}
