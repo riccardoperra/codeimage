@@ -14,11 +14,13 @@
   --ci-statement-tracking: -0.022em;
 
   --ci-code-size: 14px;
-  --ci-code-line-height: 1.65;
   --ci-frame-radius: 6px;
-  --ci-window-radius: 12px;
+  --ci-window-radius: calc(12em / 14);
   --ci-window-shadow:
-    0 28px 56px -20px rgb(0 0 0 / 0.55), 0 10px 22px -10px rgb(0 0 0 / 0.4);
+    0 2em 4em -1.43em rgb(0 0 0 / 0.55),
+    0 0.71em 1.57em -0.71em rgb(0 0 0 / 0.4);
+
+  --ci-swatch-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.5);
 
   --ci-mark-added-background: rgb(46 160 67 / 0.18);
   --ci-mark-added-sign: #2ea043;

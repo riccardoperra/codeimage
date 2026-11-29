@@ -1,0 +1,83 @@
+.frame {
+  --frame-pad: 4.2;
+}
+
+.frame[data-fit='contain'] {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.frame[data-fit='width'] {
+  position: relative;
+  container-type: inline-size;
+}
+
+.layer {
+  display: grid;
+  place-items: center;
+  background: var(--frame-background);
+}
+
+[data-fit='contain'] > .layer {
+  --window-size: min(
+    calc(var(--frame-cap) * var(--ci-code-size)),
+    calc(100cqw / (var(--content-width) + 2 * var(--frame-pad))),
+    calc(100cqh / (var(--content-height) + 2 * var(--frame-pad)))
+  );
+  --frame-width: calc(
+    (var(--content-width) + 2 * var(--frame-pad)) * var(--window-size)
+  );
+  --frame-height: calc(
+    (var(--content-height) + 2 * var(--frame-pad)) * var(--window-size)
+  );
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    calc((100% - var(--frame-height)) / 2) calc((100% - var(--frame-width)) / 2)
+      round var(--ci-frame-radius)
+  );
+}
+
+[data-fit='contain'] > .layer[data-ratio] {
+  --frame-width: min(100cqw, calc(100cqh * var(--frame-ratio)));
+  --frame-height: calc(var(--frame-width) / var(--frame-ratio));
+  --window-size: min(
+    calc(var(--frame-cap) * var(--ci-code-size)),
+    calc(var(--frame-width) * 0.82 / var(--content-width)),
+    calc(var(--frame-height) * 0.82 / var(--content-height))
+  );
+}
+
+[data-fit='contain'] > .layer[data-animating] {
+  transition: clip-path var(--cui-motion-duration-rise)
+    var(--cui-motion-ease-out);
+}
+
+[data-fit='width'] > .layer {
+  --frame-inset: min(var(--frame-padding), max(var(--cui-space-3), 6cqw));
+  --window-size: min(
+    calc(var(--frame-cap) * var(--ci-code-size)),
+    calc((100cqw - 2 * var(--frame-inset)) / var(--content-width))
+  );
+  padding: var(--frame-inset);
+  border-radius: var(--ci-frame-radius);
+  overflow: hidden;
+}
+
+.content {
+  font-size: var(--window-size);
+  transform-origin: 0 0;
+}
+
+@container (max-width: 759px) {
+  .layer {
+    --frame-pad: 3;
+  }
+}
+
+@container (max-width: 519px) {
+  .layer {
+    --frame-pad: 1.75;
+  }
+}

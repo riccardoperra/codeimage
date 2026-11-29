@@ -1,0 +1,12 @@
+.island {
+  border-radius: var(--cui-radius-dialog);
+  background: var(--cui-surface-panel);
+  padding: var(--cui-space-8);
+}
+
+@media (max-width: 767px) {
+  .island {
+    padding: var(--cui-space-5);
+    border-radius: var(--cui-radius-command);
+  }
+}
