@@ -1,49 +1,349 @@
 # CodeImage CLI
 
-Render source files or stdin with the same themes and presets as the web app.
-Requires Node.js 24 or later. The package includes `@codeimage/render`.
+> Turn source code into images, GIFs, and videos from your terminal, your CI, or
+> your coding agent.
+
+[![npm version](https://img.shields.io/npm/v/@codeimage-app/cli)](https://www.npmjs.com/package/@codeimage-app/cli)
+[![Node.js](https://img.shields.io/node/v/@codeimage-app/cli)](https://nodejs.org)
+[![License](https://img.shields.io/npm/l/@codeimage-app/cli)](https://github.com/riccardoperra/codeimage/blob/main/LICENSE)
+
+`codeimage` renders files, stdin, or a `git diff` as a code window, with the
+same themes, fonts, and presets as the [CodeImage](https://codeimage.dev) web
+app. It runs in Node.js with no browser.
+
+- **Images**: PNG, JPEG, WebP, and SVG, at any pixel ratio or at an exact
+  social size.
+- **Animations**: GIF, WebP, APNG, and MP4 that morph one version of the code
+  into the next.
+- **Timelines**: a whole animation, code and timing, in one JSON document.
+- **Diffs and marks**: render a `git diff`, highlight and focus lines.
+- **Safe by default**: secrets are masked before anything is drawn.
+- **Made for agents**: ships an agent skill, writes only paths to stdout, and
+  names the exact flag or field when a command is wrong.
+
+## Contents
+
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Images](#images)
+- [Animations](#animations)
+- [Timelines](#timelines)
+- [MP4 and ffmpeg](#mp4-and-ffmpeg)
+- [Use it with AI agents](#use-it-with-ai-agents)
+- [Fonts and offline rendering](#fonts-and-offline-rendering)
+- [Scripting](#scripting)
+- [Options reference](#options-reference)
+
+## Install
+
+Requires Node.js 24 or later.
 
 ```sh
-codeimage src/example.ts -o example.png
-cat example.py | codeimage --lang python -o - > example.png
-codeimage a.ts b.py c.rs --theme dracula -o tabs.svg
-codeimage src/example.ts --lines 10-30 --scale 2 -o lines.png
-codeimage src/example.ts --preset preset.json -o preset.png
+npm install --global @codeimage-app/cli
 ```
 
+Or run it without installing:
+
+```sh
+npx @codeimage-app/cli src/index.ts -o index.png
+pnpm dlx @codeimage-app/cli src/index.ts -o index.png
+```
+
+## Quick start
+
+```sh
+# A file as a PNG
+codeimage src/example.ts -o example.png
+
+# A snippet from stdin
+cat example.py | codeimage --lang python -o example.png
+
+# Several files as tabs, with a theme, as SVG
+codeimage a.ts b.py c.rs --theme dracula -o tabs.svg
+
+# Lines 10 to 30 at twice the pixel density
+codeimage src/example.ts --lines 10-30 --scale 2 -o lines.png
+
+# The current change, one tab per file
+git diff | codeimage --diff -o changes.png
+
+# Two versions of a file morphing into each other
+codeimage before.ts after.ts --animate -o change.gif
+```
+
+## Images
+
 Each input file becomes a tab. With no files, the command reads stdin. Use `-`
-among the files to add stdin as a tab. The language comes from each file name
-through `inferLanguageFromPath` in `@codeimage/config`, falling back to plain
-text. `--lang` sets it for every tab.
+among the files to add stdin as a tab. The language comes from each file name,
+falling back to plain text. `--lang` sets it for every tab.
 
 `--lines 10-30` keeps lines 10 to 30 of each file and numbers the gutter from 10.
 An end past the last line is clipped. A start past the last line is an error.
+
+The format comes from `--format`, else from the `-o` extension, else PNG.
+`--scale` is the pixel ratio, above 0 and at most 3, default 1. The image width
+follows the content.
+
+### Presets
 
 In the web app, open a saved preset's menu and choose **Copy as CLI config**.
 Save the JSON to a file and pass it to `--preset`. It holds the preset's
 `frame`, `terminal`, and `editor` sections. Flags override the preset, and
 `--theme` also replaces the preset's background and terminal colors.
 
-The format comes from `--format`, else from the `-o` extension, else PNG.
-`--scale` is the pixel ratio, above 0 and at most 3, default 1. The image width
-follows the content.
+```sh
+codeimage src/example.ts --preset preset.json -o preset.png
+```
 
-`-o -` writes only image data to stdout. Without `-o`, redirected stdout receives
-the image; a terminal writes `codeimage.<format>`. When writing files, stdout
-contains only the primary image or video paths, one per line in write order,
-including with `--quiet`. Sidecar paths, size and time summaries, help, human
-font lists, progress, and errors go to stderr. `fonts list --json` writes JSON
-to stdout. `--quiet`, CI and non-TTY output use plain text.
-Exit codes are 0 for success, 1 for render or
-write failures, and 2 for invalid options, presets, or inputs. Running with no
-files from a terminal prints usage and exits with 2.
+### Diffs, highlights, and focus
 
-## For agents
+`--diff` imports unified diffs from stdin or files. Each changed text file
+becomes a tab with added and removed marks. Binary-only and malformed input
+is a usage error.
 
-The package ships an agent skill in the Agent Skills format. Start a coding
-agent with a prompt such as:
+```sh
+git diff | codeimage --diff -o changes.png
+codeimage changes.diff --diff --split-tabs -o changes.png
+codeimage foo.ts --focus 3-5 --focus 9 --highlight 4 -o focused.png
+```
 
-> Run `pnpm dlx @codeimage-app/cli skills` to retrieve CLI information, then
+`--highlight` and `--focus` accept comma-separated line numbers and inclusive
+ranges such as `3-5,9`. Repeat either flag to add ranges. Focus keeps those lines
+bright and dims the others, independently of highlight, added, or removed
+marks. A line can be both focused and highlighted. If no focused line is in
+the output, dimming stays off. A bare `--focus` is a usage error.
+
+With `--lines`, both flags refer to the numbered lines in the output. Shiki
+annotation comments become marks through the language's comment syntax.
+`[!code focus]` focuses one line and `[!code focus:N]` focuses N lines. These
+ranges add to `--focus` without adding highlights. The CLI removes annotation
+comments before applying `--lines`. A standalone annotation targets the next
+code line. Existing focus ranges are clipped and remapped to the selection.
+
+### Social sizes and signatures
+
+`--size` sets an exact output size. Like the web export, a target has no
+pixel ratio, so `--scale` with `--size` is a usage error.
+
+| Target              | Pixels      |
+| ------------------- | ----------- |
+| `x-landscape`       | 1600 × 900  |
+| `square`            | 1080 × 1080 |
+| `linkedin-portrait` | 1080 × 1350 |
+| `og`                | 1200 × 630  |
+
+The window centers inside the target and scales down to fit.
+`--signature @handle` adds a frame signature. `--signature-position` accepts
+`bottom-left` or `bottom-right`, with `bottom-right` as the default. It needs
+`--signature` or a preset that has a signature.
+
+```sh
+codeimage foo.ts --size x-landscape --signature @me -o social.png
+```
+
+### One image per tab and alt text
+
+`--split-tabs` writes one image per tab as `out-01.png`, `out-02.png`, and so
+on for `-o out.png`. It also supports JPEG, WebP, and SVG. Each image contains
+only its input tab. `--alt` writes `out.png.alt.txt` with alt text for the
+visible tab, as the web app does. With both flags, each numbered image gets its
+own sidecar. Both flags require a file output instead of stdout.
+
+```sh
+codeimage a.ts b.py c.rs --split-tabs --alt -o out.png
+codeimage foo.ts --lines 5-12 --alt -o range.png
+```
+
+### Secrets
+
+Secret redaction runs by default. Each secret is masked in the image and alt
+text, and stderr lists it with the input name, line, column, and rule id,
+followed by `redacted 1 secret` or `redacted N secrets`. `--no-redact` keeps
+the original code.
+
+## Animations
+
+`--animate` writes one animation. Each input file is a step, in the order
+given. A step holds its tab, then morphs into the next one. Tokens that both
+steps keep slide to their new place, removed tokens fade out, and new tokens
+fade in.
+
+```sh
+codeimage step1.ts step2.ts step3.ts --animate -o demo.webp
+codeimage step1.ts step2.ts --animate --hold 1200 --transition 600 -o demo.gif
+codeimage step1.ts step2.ts --animate -o demo.mp4
+```
+
+The format comes from `--format`, else from the `-o` extension, else WebP.
+Without `-o` the file is `codeimage.webp`, or stdout when it is redirected, as
+for a still image. Progress and notes go to stderr.
+
+| Extension       | Format                                             |
+| --------------- | -------------------------------------------------- |
+| `.webp`         | Animated WebP, lossless                            |
+| `.gif`          | GIF                                                |
+| `.apng`, `.png` | Animated PNG                                       |
+| `.mp4`          | H.264 video, see [MP4 and ffmpeg](#mp4-and-ffmpeg) |
+
+Any other extension is a usage error.
+
+| Flag           | Value                                                    | Default  |
+| -------------- | -------------------------------------------------------- | -------- |
+| `--hold`       | Milliseconds a step stays still                          | 800      |
+| `--transition` | Milliseconds of each morph                               | 700      |
+| `--easing`     | `smooth`, `snappy`, `strong`, `linear`, `cubic-bezier()` | `smooth` |
+| `--fps`        | 24, 30, 50, or 60                                        | 30       |
+
+The animation is as large as the largest step, and a smaller step sits centered
+in it. The first and last frame of a morph are the still images of its two
+steps. The other flags apply to every step, so `--theme`, `--preset`,
+`--lines`, `--size`, `--signature`, `--diff`, and redaction work as for a still
+image. `--split-tabs` and `--alt` do not combine with `--animate`.
+
+A GIF plays at 50 fps when the settings ask for 50 or 60, and at 25 fps
+otherwise, as in the web export. When `--fps` or the saved settings ask for
+another rate, the command names the rate it used on stderr. Each GIF frame has
+its own 256 colors, so a gradient shows bands and a small detail can change
+color between frames. WebP, animated PNG, and MP4 keep every pixel.
+
+### Projects and presets
+
+A project the web app saved plays as the editor's export does when it is the
+only input:
+
+```sh
+codeimage project.json --animate -o demo.gif
+```
+
+It keeps its tabs, frame, and terminal, and its `animation`: the steps in their
+order, each step's hold and the transition that leads into it, the easing, the
+fps, and the header mode (active tab, every tab, or a title). `--preset`,
+`--theme`, `--lines`, and `--lang` do not combine with a project input.
+
+A preset can hold an `animation` section in the same shape. Its steps give
+their hold and transition to the input files in order, and its header applies
+to every frame. Values out of range are clamped and invalid ones fall back to
+the defaults, as in the editor. A flag sets its value for every step and
+overrides the saved settings.
+
+## Timelines
+
+`--timeline` describes a whole animation in one JSON document: the code of
+each step and its timing. It implies `--animate` and takes no input files. The
+value is a path to a JSON file, inline JSON that starts with `{`, or `-` to read
+it from stdin.
+
+```sh
+codeimage --timeline steps.json -o demo.mp4
+codeimage --timeline '{"steps":[{"code":"let a = 1"},{"code":"let a = 2"}]}' -o demo.gif
+codeimage --timeline - -o demo.webp <<'JSON'
+{
+  "hold": 1000,
+  "easing": "snappy",
+  "steps": [
+    {"name": "sum.ts", "code": "function sum(a, b) {\n  return a + b;\n}"},
+    {"code": "const sum = (a, b) => a + b;", "transition": 500},
+    {"code": "const sum = (a: number, b: number) => a + b;", "hold": 2000}
+  ]
+}
+JSON
+```
+
+| Field        | Value                                                                         | Default  |
+| ------------ | ----------------------------------------------------------------------------- | -------- |
+| `steps`      | Two or more steps, in order                                                   | required |
+| `hold`       | Milliseconds each step stays still, 0 to 10000                                | 800      |
+| `transition` | Milliseconds of each morph, 100 to 5000                                       | 700      |
+| `easing`     | `smooth`, `snappy`, `strong`, `linear`, `cubic-bezier()`                      | `smooth` |
+| `fps`        | 24, 30, 50, or 60                                                             | 30       |
+| `header`     | `{"mode": "tab"}`, `{"mode": "tabs"}`, or `{"mode": "title", "title": "..."}` | `tab`    |
+
+| Step field                     | Value                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `code` or `file`               | The code of the step, inline or from a file. Give exactly one                                    |
+| `name`                         | The tab name. Defaults to the file name, else to the previous step's name                        |
+| `language`                     | A language id. Defaults to one inferred from `name`, then to `--lang`                            |
+| `hold`, `transition`, `easing` | Override the timeline values for this step. `transition` and `easing` describe the morph into it |
+
+A `file` is read relative to the timeline file, or to the working directory
+for inline JSON and stdin. An unknown field, a value out of range, or a single
+step is a usage error that names the field, such as `steps.1.hold`. `--hold`,
+`--transition`, `--easing`, and `--fps` override every step, and the look
+flags and `--preset` apply as usual.
+
+## MP4 and ffmpeg
+
+MP4 requires a user-installed ffmpeg build with the libx264 encoder. PNG,
+WebP, GIF, and APNG need nothing else.
+
+```sh
+# macOS, with Homebrew: https://brew.sh
+brew install ffmpeg
+# Windows
+winget install --id Gyan.FFmpeg -e --source winget
+# Linux, using your distro's package manager
+sudo apt install ffmpeg
+sudo dnf install ffmpeg
+sudo pacman -S ffmpeg
+```
+
+```sh
+codeimage a.ts b.ts --animate -o demo.mp4
+codeimage a.ts b.ts --animate --format mp4 -o - > demo.mp4
+codeimage a.ts b.ts --animate -o demo.mp4 --ffmpeg /opt/bin/ffmpeg
+```
+
+The CLI tries `--ffmpeg <path>`, `CODEIMAGE_FFMPEG`, then `ffmpeg` on PATH.
+A `--ffmpeg` path that is not an executable file exits with code 2 instead of
+falling back to PATH. A `CODEIMAGE_FFMPEG` path that is not an executable file
+prints a warning and falls back to PATH. On Windows it also checks
+`%LOCALAPPDATA%\Microsoft\WinGet\Links\ffmpeg.exe` after PATH. The selected
+executable must list libx264 in `ffmpeg -hide_banner -encoders`.
+
+When ffmpeg is missing in an interactive terminal, macOS and Windows users
+can confirm a package-manager installation. This requires brew or winget on
+PATH. The CLI resolves ffmpeg again after installation and continues
+rendering. If ffmpeg is still missing, restart your terminal or pass
+`--ffmpeg <path>`. Linux, CI, non-TTY, and quiet runs print installation
+instructions and exit with code 2. They never prompt or run a package manager.
+
+MP4 uses H.264 High profile, a keyframe every two seconds, BT.709 limited
+range, and YUV 4:2:0. Odd dimensions grow by one pixel with the edge repeated.
+The file supports progressive playback (`faststart`). Redirected stdout holds
+only the MP4 bytes. Encoding writes a temporary file before publishing the
+output, and Ctrl+C removes it and stops the encoder.
+
+## Use it with AI agents
+
+The CLI is built to be driven by a coding agent such as Claude Code or Codex.
+It needs no browser, writes only file paths to stdout, exits with 2 and names
+the bad flag or field when a command is wrong, and takes a whole animation as
+one JSON timeline. Things to ask an agent for:
+
+- **A picture for a pull request.** "Render the change in this branch as an
+  image and attach it to the PR description."
+- **README and docs images.** "Render lines 10 to 40 of `src/server.ts` at 2x
+  with the dracula theme for the README."
+- **A refactor as a video.** "Show how `parseConfig` went from callbacks to
+  async/await as an MP4, one step per change."
+- **A tutorial built up step by step.** "Write a 6-step animation that builds
+  a Fastify route from an empty file, and hold longer on the last step."
+- **Social posts.** "Make an Open Graph card of this snippet with my signature,
+  and a GIF of the same change for a post."
+- **Release notes.** "For each new API in this release, make a before and
+  after animation."
+
+For animations the agent writes the steps itself and pipes them through
+`--timeline -`, so the code needs no shell escaping. See
+[Timelines](#timelines).
+
+### The agent skill
+
+The package ships an agent skill in the
+[Agent Skills](https://agentskills.io) format. Start a coding agent with a
+prompt such as:
+
+> Run `npx @codeimage-app/cli skills` to retrieve CLI information, then
 > generate an image of `src/index.ts`.
 
 ```sh
@@ -51,11 +351,10 @@ codeimage skills
 codeimage skills --path
 ```
 
-`skills` prints `SKILL.md` and the options reference to stdout. `skills --path`
-prints the folder that holds them, to copy into `.claude/skills/` or
-`.agents/skills/`. `skills/codeimage/references/options.md` is generated from
-the CLI definitions with `pnpm --filter=@codeimage-app/cli skill:generate`, and
-a test fails when it is out of date or when `SKILL.md` names an unknown flag.
+`skills` prints the skill and a reference of every flag, theme, language,
+size, and code font to stdout. `skills --path` prints the folder that holds
+them, to copy into `.claude/skills/` or `.agents/skills/` so the agent always
+has it.
 
 ## Fonts and offline rendering
 
@@ -93,239 +392,36 @@ all network access, including background and avatar requests. Avatars use
 initials; a remote background fails. A missing font prints its install command.
 `--font-file` accepts one TTF, OTF, WOFF or WOFF2 file. It overrides preset font
 selection, cannot be combined with `--font`, and never enters the cache.
-Collections are unsupported. Local font output depends on that file.
+Collections are unsupported.
 
-## Feature flags
+## Scripting
 
-`--diff` imports unified diffs from stdin or files. Each changed text file
-becomes a tab with added and removed marks. Binary-only and malformed input
-is a usage error.
+`-o -` writes only image data to stdout. Without `-o`, redirected stdout
+receives the image; a terminal writes `codeimage.<format>`. When writing files,
+stdout contains only the written image or video paths, one per line in write
+order, including with `--quiet`. Sidecar paths, size and time summaries, help,
+human font lists, progress, and errors go to stderr. `fonts list --json` writes
+JSON to stdout. `--quiet`, CI, and non-TTY output use plain text.
 
-```sh
-git diff | codeimage --diff -o changes.png
-codeimage changes.diff --diff --split-tabs -o changes.png
-codeimage foo.ts --focus 3-5 --focus 9 --highlight 4 -o focused.png
-```
+| Exit code | Meaning                             |
+| --------- | ----------------------------------- |
+| 0         | Success                             |
+| 1         | Rendering or writing failed         |
+| 2         | Invalid options, presets, or inputs |
 
-`--highlight` and `--focus` accept comma-separated line numbers and inclusive
-ranges such as `3-5,9`. Repeat either flag to add ranges. Focus keeps those lines
-bright and dims the others, independently of highlight, added, or removed
-marks. A line can be both focused and highlighted. If no focused line is in
-the output, dimming stays off. A bare `--focus` is a usage error.
+Running with no files from a terminal prints usage and exits with 2.
 
-With `--lines`, both flags refer to the numbered lines in the output. Shiki
-annotation comments become marks through the language's comment syntax.
-`[!code focus]` focuses one line and `[!code focus:N]` focuses N lines. These
-ranges add to `--focus` without adding highlights. The CLI removes annotation
-comments before applying `--lines`. A standalone annotation targets the next
-code line. Existing focus ranges are clipped and remapped to the selection.
+## Options reference
 
-Secret redaction runs by default. Diagnostics go to stderr with the input
-name, line, column, and rule id, followed by `redacted 1 secret` or `redacted N secrets`. Images and
-alt text use the masked code. `--no-redact` preserves the original code.
+`codeimage --help` lists every option. The
+[options reference](https://github.com/riccardoperra/codeimage/blob/main/packages/cli/skills/codeimage/references/options.md)
+also lists every theme, language, size, and code font, and ships with the
+package in `skills/codeimage/references/options.md`.
 
-`--size` sets an exact output size. Like the web export, a target has no
-pixel ratio, so `--scale` with `--size` is a usage error.
+## Contributing
 
-| Target              | Pixels      |
-| ------------------- | ----------- |
-| `x-landscape`       | 1600 × 900  |
-| `square`            | 1080 × 1080 |
-| `linkedin-portrait` | 1080 × 1350 |
-| `og`                | 1200 × 630  |
+See [CONTRIBUTING.md](https://github.com/riccardoperra/codeimage/blob/main/packages/cli/CONTRIBUTING.md).
 
-The window centers inside the target and scales down to fit.
-`--signature @handle` adds a frame signature. `--signature-position` accepts
-`bottom-left` or `bottom-right`, with `bottom-right` as the default. It needs
-`--signature` or a preset that has a signature.
+## License
 
-`--split-tabs` writes one image per tab as `out-01.png`, `out-02.png`, and so
-on for `-o out.png`. It also supports JPEG, WebP, and SVG. Each image contains
-only its input tab. `--alt` writes `out.png.alt.txt` using the web app's
-`altText` function for the visible tab. With both flags, each numbered image
-gets its own sidecar. Both flags require a file output instead of stdout.
-
-```sh
-codeimage foo.ts --size x-landscape --signature @me -o social.png
-codeimage a.ts b.py c.rs --split-tabs --alt -o out.png
-codeimage foo.ts --lines 5-12 --alt -o range.png
-```
-
-## Animation
-
-`--animate` writes one animated image. Each input file is a step, in the order
-given. A step holds its tab, then morphs into the next one. Tokens that both
-steps keep slide to their new place, removed tokens fade out, and new tokens
-fade in.
-
-```sh
-codeimage step1.ts step2.ts step3.ts --animate -o demo.webp
-codeimage step1.ts step2.ts --animate --hold 1200 --transition 600 -o demo.gif
-```
-
-The format comes from `--format`, else from the `-o` extension, else WebP.
-Without `-o` the file is `codeimage.webp`, or stdout when it is redirected, as
-for a still image. Progress and notes go to stderr.
-
-| Extension       | Format                  |
-| --------------- | ----------------------- |
-| `.webp`         | Animated WebP, lossless |
-| `.gif`          | GIF                     |
-| `.apng`, `.png` | Animated PNG            |
-
-Any other extension is a usage error. MP4 arrives in a later version.
-
-| Flag           | Value                                                    | Default  |
-| -------------- | -------------------------------------------------------- | -------- |
-| `--hold`       | Milliseconds a step stays still                          | 800      |
-| `--transition` | Milliseconds of each morph                               | 700      |
-| `--easing`     | `smooth`, `snappy`, `strong`, `linear`, `cubic-bezier()` | `smooth` |
-| `--fps`        | 24, 30, 50, or 60                                        | 30       |
-
-The image is as large as the largest step, and a smaller step sits centered in
-it. The first and last frame of a morph are the still images of its two steps.
-The other flags apply to every step, so `--theme`, `--preset`, `--lines`,
-`--size`, `--signature`, `--diff`, and redaction work as for a still image.
-`--split-tabs` and `--alt` do not combine with `--animate`.
-
-A GIF plays at 50 fps when the settings ask for 50 or 60, and at 25 fps
-otherwise, as in the web export. When `--fps` or the saved settings ask for
-another rate, the command names the rate it used on stderr. Each GIF frame has its own 256 colors, so a gradient
-shows bands and a small detail can change color between frames. WebP and
-animated PNG keep every pixel.
-
-A project the web app saved plays as the editor's export does when it is the
-only input:
-
-```sh
-codeimage project.json --animate -o demo.gif
-```
-
-It keeps its tabs, frame, and terminal, and its `animation`: the steps in their
-order, each step's hold and the transition that leads into it, the easing, the
-fps, and the header mode (active tab, every tab, or a title). `--preset`,
-`--theme`, `--lines`, and `--lang` do not combine with a project input.
-
-A preset can hold an `animation` section in the same shape. Its steps give
-their hold and transition to the input files in order, and its header applies
-to every frame. Values out of range are clamped and invalid ones fall back to
-the defaults, as in the editor. A flag sets its value for every step and
-overrides the saved settings.
-
-## Development
-
-```sh
-pnpm install
-pnpm libs:build
-pnpm --filter=@codeimage-app/cli test
-pnpm --filter=@codeimage-app/cli build
-node packages/cli/dist/bin.js README.md -o /tmp/readme.png
-```
-
-`src/args.ts` parses options. `src/snapshot.ts` builds the snapshot and reads
-presets using the schema exported by `@codeimage/render`. `src/bin.ts` renders
-through `createRenderer`, with `renderAnimation` for `--animate`, and owns
-files, streams, and exit codes. `src/ui.ts` writes everything else to stderr. Feature flags live in `src/flags/`, one file each.
-
-With the mock web app running on port 4434, check CLI parity with:
-
-```sh
-pnpm exec tsx packages/cli/scripts/web-parity.ts
-```
-
-The script copies saved presets through the web menu and compares the CLI
-output with Chrome screenshots of the export node at native scales 1 and 2.
-It uses `launchChrome(scale)` with `viewport: null` and checks the actual DPR.
-Scale 1 exercises the CLI default without a `--scale` flag. Images and results
-go to `/tmp/swarm-p4-restack`. Use `--url` and `--out` to change the defaults.
-The script stops at the first cell above 0.5% at pixelmatch threshold 0.1.
-Inspect that cell's diff before continuing.
-
-The Node-only feature checks run the built CLI and inspect its output files.
-Run them inside tmux when verifying a change.
-
-```sh
-node .agents/skills/verify-codeimage/scripts/cli/feature-flags/index.mjs /tmp/swarm-cli-flags
-```
-
-## Packed distribution
-
-Run `pnpm --filter=@codeimage-app/cli pack` after `pnpm libs:build`. The build
-bundles the renderer JavaScript and copies its SSR assets and fonts into the
-CLI distribution. `scripts/package.mjs` creates the publish manifest from the
-CLI metadata and the renderer's runtime dependencies. npm installs Takumi and
-its platform-specific native binding. No browser is needed.
-
-`publish/` is generated and excluded from the workspace. `DEFAULT_SCALE` in
-`src/args.ts` controls both argument parsing and the help text.
-
-## MP4 animations and ffmpeg
-
-MP4 requires a user-installed ffmpeg build with the libx264 encoder. Install it
-before running the CLI in CI:
-
-```sh
-# macOS, with Homebrew: https://brew.sh
-brew install ffmpeg
-# Windows
-winget install --id Gyan.FFmpeg -e --source winget
-# Linux, using your distro's package manager
-sudo apt install ffmpeg
-sudo dnf install ffmpeg
-sudo pacman -S ffmpeg
-```
-
-```sh
-codeimage a.ts b.ts --animate -o demo.mp4
-codeimage a.ts b.ts --animate --format mp4 -o - > demo.mp4
-codeimage a.ts b.ts --animate -o demo.mp4 --ffmpeg /opt/bin/ffmpeg
-```
-
-The CLI tries `--ffmpeg <path>`, `CODEIMAGE_FFMPEG`, then `ffmpeg` on PATH.
-A `--ffmpeg` path that is not an executable file exits with code 2 instead of
-falling back to PATH. A `CODEIMAGE_FFMPEG` path that is not an executable file
-prints a warning and falls back to PATH. On Windows it also checks
-`%LOCALAPPDATA%\Microsoft\WinGet\Links\ffmpeg.exe` after PATH. The selected
-executable must list libx264 in `ffmpeg -hide_banner -encoders`.
-
-When ffmpeg is missing in an interactive terminal, macOS and Windows users
-can confirm a package-manager installation. This requires brew or winget on
-PATH. The package manager inherits the terminal's input and output. The CLI
-resolves ffmpeg again after installation and continues rendering. If ffmpeg
-is still missing, restart your terminal or pass `--ffmpeg <path>`.
-
-Linux, CI, non-TTY, and quiet runs print installation instructions and exit
-with code 2. They never prompt or run a package manager. A missing brew or
-winget also produces instructions without prompting. Declining or cancelling
-the confirmation exits with code 2. There is no separate installation command.
-PNG, WebP, GIF, and APNG exports do not check for ffmpeg.
-
-MP4 uses H.264 High profile, a keyframe every two seconds, BT.709 limited
-range, and YUV 4:2:0. Odd dimensions grow by one pixel with the edge repeated.
-The file supports progressive playback (`faststart`). Redirected stdout holds
-only the MP4 bytes; diagnostics go to stderr. Encoding uses a temporary file
-before publishing the output, including when stdout is redirected. Ctrl+C
-removes temporary video output and stops the encoder.
-
-Reproduce the CLI live lanes from a tmux pane after building:
-
-```sh
-node .agents/skills/verify-codeimage/scripts/cli/mp4/index.mjs /tmp/a6-live /absolute/base/dist/bin.js
-node packages/cli/scripts/benchmark-mp4.mjs /tmp/a6-perf /absolute/base/dist/bin.js
-```
-
-The base build must retain its sibling `dist` assets and runtime dependencies.
-The live helper checks WebP regression, MP4 metadata, missing-dependency
-errors, resolver order, missing libx264, concurrent encoding, odd dimensions,
-Ctrl+C, and formats that do not need ffmpeg. Set `A6_FFMPEG` / `A6_FFPROBE` to
-change the executables used for inspection. The CLI uses ffmpeg on PATH.
-
-For lane 10, run `VERIFY_AUDIT=1 VERIFY_CASES=web-mp4 VERIFY_BROWSER_CHANNEL=chrome ARTIFACT_DIR=/tmp/a6-web-parity node .agents/skills/verify-codeimage/scripts/verify.mjs`. The helper starts its own MSW development
-server. The helper exports through the web controls, reads the actual saved
-JSON, and compares its CLI MP4. It uses Current frame with steps of different
-natural sizes. Set `A6_CASE=hidden` or `A6_CASE=signature` for those variants,
-`A6_FPS=24` or `A6_FPS=50` to change the default 30 fps, and `A6_WEB_HEAD` to
-record the web server's source revision. The perf helper waits for load below
-8 before every timed cold process, records ten interleaved WebP pairs, then
-ten MP4 exports, and checks output dimensions and frame counts. ffmpeg must
-already be installed on PATH.
+MIT

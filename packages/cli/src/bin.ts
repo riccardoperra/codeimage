@@ -7,6 +7,7 @@ import {FLAGS} from './flags';
 import {createRenderer} from '@codeimage/render';
 import type {SnapshotDocument} from '@codeimage/render';
 import {planAnimation} from './flags/animate';
+import {loadTimeline} from './flags/timeline';
 import {runFontCommand} from './commands/fonts';
 import {runSkillCommand} from './commands/skills';
 import {planImages} from './images';
@@ -39,6 +40,18 @@ async function readStdin() {
   return code;
 }
 
+async function readFiles(files: string[]) {
+  const inputs: CodeInput[] = [];
+  for (const file of files.length ? files : ['-']) {
+    inputs.push(
+      file === '-'
+        ? {name: 'stdin', code: await readStdin()}
+        : {name: file, code: await readInput(file)},
+    );
+  }
+  return inputs;
+}
+
 type Subcommand = Exclude<
   ReturnType<typeof parseArgs>,
   {kind: 'render'} | {kind: 'help'}
@@ -61,6 +74,9 @@ async function main() {
       'Video: codeimage a.ts b.ts --animate -o demo.mp4 [--ffmpeg <path>] (requires ffmpeg with libx264)',
     );
     ui.text(
+      'Timeline: codeimage --timeline steps.json -o demo.mp4, or --timeline - with the JSON on stdin',
+    );
+    ui.text(
       'Agents: codeimage skills prints the agent skill; codeimage skills --path prints its folder',
     );
     return;
@@ -77,7 +93,8 @@ async function main() {
         ? args.values['font-file']
         : undefined,
   });
-  if (!args.files.length && process.stdin.isTTY) {
+  const timeline = await loadTimeline(args.values.timeline, readStdin);
+  if (!timeline && !args.files.length && process.stdin.isTTY) {
     ui.usage(await renderUsage(COMMAND));
     process.exitCode = 2;
     return;
@@ -85,26 +102,28 @@ async function main() {
   const preset = args.preset
     ? parsePreset(await readInput(args.preset, '--preset: '))
     : undefined;
-  const files = args.files.length ? args.files : ['-'];
-  const inputs: CodeInput[] = [];
-  for (const file of files) {
-    inputs.push(
-      file === '-'
-        ? {name: 'stdin', code: await readStdin()}
-        : {name: file, code: await readInput(file)},
-    );
-  }
+  const inputs = timeline?.inputs ?? (await readFiles(args.files));
   const outputs = await planImages(args, inputs, preset);
   const render = (snapshot: SnapshotDocument) => {
     if (!args.animation) return renderer.render(snapshot);
-    const {document, notes} = planAnimation(snapshot, args.animation, preset);
+    const {document, notes} = planAnimation(
+      snapshot,
+      args.animation,
+      preset,
+      timeline,
+    );
     for (const note of notes) ui.warn(note);
     return renderer.renderAnimation(document);
   };
   for (const output of outputs) {
     const started = performance.now();
     if (args.mp4 && args.animation) {
-      const {document} = planAnimation(output.snapshot, args.animation, preset);
+      const {document} = planAnimation(
+        output.snapshot,
+        args.animation,
+        preset,
+        timeline,
+      );
       const {exportMp4} = await import('./video/ffmpeg');
       const {resolveFfmpeg} = await import('./video/ffmpegSetup');
       const ffmpeg = await resolveFfmpeg({

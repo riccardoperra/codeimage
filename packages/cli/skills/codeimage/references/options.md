@@ -41,6 +41,7 @@ Each file becomes a tab. With no files, or with `-`, the command reads stdin.
 - `--transition` `<ms>`: Time of each morph (default: 700).
 - `--easing` `<name>`: smooth, snappy, strong, linear, or cubic-bezier(x1, y1, x2, y2) (default: smooth).
 - `--fps` `<n>`: 24, 30, 50, or 60 (default: 30). GIF plays at 50 or 25.
+- `--timeline` `<json>`: Animation timeline as a JSON file path, inline JSON, or - for stdin. Implies --animate.
 
 ## Subcommand options
 

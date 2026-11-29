@@ -15,6 +15,8 @@ import type {
 import {UsageError} from '../errors';
 import type {Preset} from '../snapshot';
 import type {Flag, FlagValues} from './index';
+import {mergeAnimation} from './timeline';
+import type {Timeline} from './timeline';
 
 type Format = AnimationDocument['format'];
 
@@ -106,9 +108,14 @@ export function parseAnimation(values: FlagValues): AnimationArgs | undefined {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
-function storedAnimation(snapshot: SnapshotDocument, preset?: Preset): unknown {
+function storedAnimation(
+  snapshot: SnapshotDocument,
+  preset?: Preset,
+  timeline?: Timeline,
+): unknown {
   if ('animation' in snapshot) return snapshot.animation;
-  const stored = isRecord(preset?.animation) ? preset.animation : {};
+  const saved = mergeAnimation(preset?.animation, timeline);
+  const stored = isRecord(saved) ? saved : {};
   const steps = Array.isArray(stored.steps) ? stored.steps : [];
   return {
     ...stored,
@@ -147,9 +154,10 @@ export function planAnimation(
   snapshot: SnapshotDocument,
   args: AnimationArgs,
   preset?: Preset,
+  timeline?: Timeline,
 ): {document: AnimationDocument; notes: string[]} {
   const [first, ...rest] = snapshot.editor.editors;
-  const stored = storedAnimation(snapshot, preset);
+  const stored = storedAnimation(snapshot, preset, timeline);
   const settings = withFlags(
     parseAnimationSettings(stored, [first, ...rest]),
     args,
