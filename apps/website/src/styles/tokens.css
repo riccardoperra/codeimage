@@ -1,7 +1,7 @@
 :root {
   --ci-page-width: 1392px;
 
-  --ci-display-size: clamp(2.75rem, 4.1vw, 4rem);
+  --ci-display-size: clamp(2.5rem, 3.5vw, 3.375rem);
   --ci-display-size-phone: clamp(2.25rem, 10.4vw, 3.25rem);
   --ci-display-line-height: 1.04;
   --ci-display-tracking: -0.03em;

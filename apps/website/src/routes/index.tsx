@@ -12,7 +12,6 @@ import {createHeroEditor} from '~/sections/Hero/heroEditor';
 import {Hero} from '~/sections/Hero/Hero';
 import {Nav} from '~/sections/Nav/Nav';
 
-const Problem = lazy(() => import('~/sections/Problem/Problem'));
 const Animate = lazy(() => import('~/sections/Animate/Animate'));
 const Looks = lazy(() => import('~/sections/Looks/Looks'));
 const Annotate = lazy(() => import('~/sections/Annotate/Annotate'));
@@ -80,9 +79,6 @@ function Home() {
             />
           }
         />
-        <NoHydration>
-          <Problem />
-        </NoHydration>
         <Animate />
         <Looks />
         <Annotate editor={editor} commandMenu={commandMenu} />

@@ -38,7 +38,7 @@ export const badgeLabels: Readonly<
 
 export const metaCopy = {
   siteName: 'CodeImage',
-  title: 'CodeImage · Show your code. Still or moving.',
+  title: 'CodeImage · Beautify your code screenshots, and animate them',
   description:
     'Paste a snippet. Pick a theme, mark the lines that matter, and export an image or a video at the size X, LinkedIn and your README expect. Free and open source.',
 } as const;
@@ -64,7 +64,7 @@ export const navCopy = {
 
 export const heroCopy = {
   release: 'New: code animations',
-  headline: ['Show your code.', 'Still or moving.'],
+  headline: ['Beautify your code screenshots.', 'And now, animate them.'],
   sub: 'Paste a snippet. Pick a theme, mark the lines that matter, and export an image or a video at the size X, LinkedIn and your README expect.',
   primary: 'Open the editor',
   secondary: 'Star on GitHub',
@@ -107,14 +107,6 @@ export const proofCopy = {
   license: 'MIT licensed',
   since: 'Open source since 2022',
   builtWith: 'Built with SolidJS',
-} as const;
-
-export const problemCopy = {
-  label: 'Why CodeImage',
-  before:
-    'A screenshot from your editor shows your tabs, your sidebar and whatever the window was cropped to. Nobody can tell which line changed.',
-  after:
-    'CodeImage starts from the code itself, so the image has only what you want in it.',
 } as const;
 
 export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {

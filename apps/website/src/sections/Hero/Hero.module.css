@@ -42,6 +42,7 @@
 
 .display > span {
   display: block;
+  text-wrap: balance;
 }
 
 .lede {
