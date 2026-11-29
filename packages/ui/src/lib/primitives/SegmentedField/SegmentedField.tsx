@@ -87,7 +87,7 @@ export function SegmentedField<T>(props: SegmentedFieldProps<T>): JSX.Element {
             <div
               data-index={index()}
               class={clsx(styles.segment, segmentedTextStyle())}
-              data-active={index() === activeIndex()}
+              data-active={String(index() === activeIndex())}
               onClick={() => props.onChange?.(item.value)}
             >
               {item.label}

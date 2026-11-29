@@ -67,7 +67,10 @@ interface Reading {
 
 export function Watermark(props: {enabled: boolean; darkMode: boolean}) {
   return (
-    <FadeInOutTransition show={props.enabled}>
+    <FadeInOutTransition
+      show={props.enabled}
+      class={styles.watermarkTransition}
+    >
       <Show when={props.enabled}>
         <MountedWatermark darkMode={props.darkMode} />
       </Show>

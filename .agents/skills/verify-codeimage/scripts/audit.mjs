@@ -255,10 +255,10 @@ export async function audit({page, context, base, out, server}) {
     await surface.screenshot({path: resolve(out, 'appearance-wash.png')});
     PNG.sync.read(await download('wash.png'));
   });
-  await feature('watermark', async () => {
-    const {verifyWatermark} = await import('./watermark.mjs');
-    await verifyWatermark({page, out, download, section, windowStyle});
-  });
+  const checks = {page, out, download, section, windowStyle, editor};
+  const {auditWindowRegressions} = await import('./window-regressions.mjs');
+  await auditWindowRegressions(feature, checks);
+
   await auditTabLayouts({feature, fresh, out, shot, windowStyle, unzipSync});
   await feature('settings-search', () => auditSettingsSearch(page));
   await feature('settings', async () => {
