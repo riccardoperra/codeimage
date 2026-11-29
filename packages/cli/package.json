@@ -15,13 +15,15 @@
     "codeimage": "dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "scripts": {
     "build": "tsdown && node scripts/package.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "skill:generate": "tsx scripts/generate-skill-reference.ts"
   },
   "dependencies": {
     "citty": "0.2.2",
