@@ -62,8 +62,8 @@ export const agentsCopy = {
   ] satisfies readonly AgentFact[],
   tryIt: {
     title: 'Try it with your agent.',
-    hint: 'Paste this into Claude Code, Codex or Cursor, in a repository with uncommitted changes.',
-    prompt: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of my uncommitted changes, in the Dracula theme, sized for X, and save it as change.png.`,
+    hint: 'Paste this into Claude Code, Codex or Cursor. Swap ./app.ts for any file in your project.',
+    prompt: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of ./app.ts in the Dracula theme, sized for X, and save it as app.png.`,
     copy: 'Copy the prompt',
   },
 } as const;
