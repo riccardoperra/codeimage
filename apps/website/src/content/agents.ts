@@ -63,7 +63,7 @@ export const agentsCopy = {
   tryIt: {
     title: 'Try it with your agent.',
     hint: 'Paste this into Claude Code, Codex or Cursor. Swap ./app.ts for any file in your project.',
-    prompt: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of ./app.ts in the Dracula theme, sized for X.`,
+    prompt: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of ./app.ts in the VSCode Dark 2026 theme, sized for X.`,
     copy: 'Copy the prompt',
   },
 } as const;
