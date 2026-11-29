@@ -1,5 +1,13 @@
 # @codeimage/atomic-state
 
+## 2.0.0
+
+### Major Changes
+
+- [#806](https://github.com/riccardoperra/codeimage/pull/806) [`fc75199`](https://github.com/riccardoperra/codeimage/commit/fc751995e5c2b6a06eba32bf6807c5c311e838d6) Thanks [@riccardoperra](https://github.com/riccardoperra)! - Use Solid signals and callbacks for editor persistence, clipboard export, and local font access. Remove RxJS from the app and atomic-state package.
+
+  The third value returned by atomic-state's `createStore` exposes a `snapshot()` accessor. Use a Solid effect to observe committed snapshots. The observable adapters and the experimental RxJS effect API have been removed.
+
 ## 1.1.0
 
 ### Minor Changes
