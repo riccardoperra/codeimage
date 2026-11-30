@@ -50,7 +50,7 @@
   color: var(--cui-action-brand-base);
 }
 
-.accentWord {
+.word {
   display: inline-block;
   white-space: nowrap;
 }
@@ -96,7 +96,7 @@
     animation-delay: var(--cui-motion-duration-fast);
   }
 
-  .accentWord {
+  .word {
     animation: accent-in calc(var(--cui-motion-duration-rise) * 2)
       var(--cui-motion-ease-out) both;
     animation-delay: calc(var(--cui-motion-duration-slow) + var(--i) * 90ms);
@@ -104,7 +104,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .accentWord {
+  .word {
     animation: hero-fade var(--cui-motion-duration-panel) ease both;
   }
 

@@ -18,21 +18,23 @@ export type HeroProps = {
   commands?: JSX.Element;
 };
 
-function AnimatedAccent(props: {text: string}) {
-  const words = () => props.text.split(' ');
+const wordsOf = (text: string) => text.trim().split(' ');
+
+function AnimatedWords(props: {text: string; from?: number}) {
   return (
-    <em class={styles.accent}>
-      <For each={words()}>
-        {(word, index) => (
-          <>
-            {index() > 0 ? ' ' : ''}
-            <span class={styles.accentWord} style={{'--i': index()}}>
-              {word}
-            </span>
-          </>
-        )}
-      </For>
-    </em>
+    <For each={wordsOf(props.text)}>
+      {(word, index) => (
+        <>
+          {index() > 0 ? ' ' : ''}
+          <span
+            class={styles.word}
+            style={{'--i': (props.from ?? 0) + index()}}
+          >
+            {word}
+          </span>
+        </>
+      )}
+    </For>
   );
 }
 
@@ -59,8 +61,13 @@ export function Hero(props: HeroProps) {
         <h1 id="hero-title" class={styles.display}>
           <span>{heroCopy.headline.first}</span>{' '}
           <span>
-            {heroCopy.headline.second}
-            <AnimatedAccent text={heroCopy.headline.accent} />
+            <AnimatedWords text={heroCopy.headline.second} />{' '}
+            <em class={styles.accent}>
+              <AnimatedWords
+                text={heroCopy.headline.accent}
+                from={wordsOf(heroCopy.headline.second).length}
+              />
+            </em>
           </span>
         </h1>
         <p {...textStyleProps({size: 'lg', tone: 'muted', class: styles.lede})}>
