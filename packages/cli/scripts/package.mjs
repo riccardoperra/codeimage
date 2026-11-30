@@ -17,10 +17,16 @@ await Promise.all([
     cp(
       new URL(`dist/${directory}`, renderer),
       new URL(`dist/${directory}`, root),
-      {recursive: true},
+      {
+        recursive: true,
+        filter: source => directory !== 'ssr' || !source.endsWith('.woff2'),
+      },
     ),
   ),
   cp(new URL('README.md', root), new URL('publish/README.md', root)),
+  cp(new URL('skills', root), new URL('publish/skills', root), {
+    recursive: true,
+  }),
   cp(new URL('../../LICENSE', root), new URL('publish/LICENSE', root)),
 ]);
 await cp(new URL('dist', root), new URL('publish/dist', root), {

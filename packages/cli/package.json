@@ -1,21 +1,29 @@
 {
-  "name": "@codeimage/cli",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@codeimage-app/cli",
+  "version": "0.4.0",
   "description": "Render CodeImage screenshots from files or stdin",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/riccardoperra/codeimage.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://codeimage.dev",
+  "bugs": "https://github.com/riccardoperra/codeimage/issues",
   "bin": {
     "codeimage": "dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "scripts": {
     "build": "tsdown && node scripts/package.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "skill:generate": "tsx scripts/generate-skill-reference.ts"
   },
   "dependencies": {
     "citty": "0.2.2",

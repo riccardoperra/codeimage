@@ -318,6 +318,16 @@ describe('font commands', () => {
     ])
       expect(() => parseArgs(args)).toThrow(UsageError);
   });
+  it('dispatches the skills command', () => {
+    expect(parseArgs(['skills'])).toEqual({kind: 'skills', path: false});
+    expect(parseArgs(['skills', '--path'])).toEqual({
+      kind: 'skills',
+      path: true,
+    });
+    expect(parseArgs(['skills', '--help'])).toEqual({kind: 'help'});
+    expect(() => parseArgs(['skills', '--json'])).toThrow(UsageError);
+    expect(() => parseArgs(['skills', 'extra'])).toThrow(UsageError);
+  });
   it('sets the canonical font id while preserving snapshot serialization', () => {
     const args = renderArgs(['--font=monaspace-neon', '--offline', '--quiet']);
     expect(args.values).toMatchObject({

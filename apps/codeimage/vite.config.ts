@@ -119,6 +119,12 @@ const config: UserConfigExport = defineConfig(({mode}) => ({
       ? {
           alias: [
             {
+              find: /^(prettier|prettier-plugin-[\w-]+|@prettier\/[\w-]+)(\/.*)?$/,
+              replacement: fileURLToPath(
+                new URL('./src/render/prettierStub.ts', import.meta.url),
+              ),
+            },
+            {
               find: /^@codeimage\/ui$/,
               replacement: fileURLToPath(
                 new URL('../../packages/ui/src/index.tsx', import.meta.url),

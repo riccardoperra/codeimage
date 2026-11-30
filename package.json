@@ -1,6 +1,6 @@
 {
   "name": "codeimage",
-  "version": "1.10.0",
+  "version": "2.0.0",
   "description": "Create elegant code screenshots of your source code",
   "info": "Codeimage is the newest open source tool to help developers to create beautiful screenshots of their code, providing several features to speed up the process to post in social media. It's built on the top of solid-js and has a rich choice of customizations, 15+ custom themes, supports for mobile devices and much more!",
   "homepage": "https://codeimage.dev/",
@@ -39,11 +39,12 @@
     "dev": "pnpm --filter=@codeimage/app dev",
     "dev:api": "pnpm --filter=@codeimage/api dev",
     "libs:build": "pnpm libs:build:core && pnpm libs:build:config && pnpm libs:build:render && pnpm libs:build:cli",
-    "libs:build:core": "pnpm --filter \"@codeimage/*{packages/**}\" --filter='!@codeimage/config' --filter='!@codeimage/render' --filter='!@codeimage/cli' --parallel build",
+    "libs:build:core": "pnpm --filter \"@codeimage/*{packages/**}\" --filter='!@codeimage/config' --filter='!@codeimage/render' --parallel build",
     "libs:build:config": "pnpm --filter=@codeimage/config build",
     "libs:build:render": "pnpm --filter=@codeimage/render build",
     "libs:build:watch": "pnpm --filter \"{packages/**}\" --filter='!@codeimage/config' --parallel --aggregate-output build:watch",
     "kit:build": "pnpm --prefix=packages/kit build:kit",
+    "brand:build": "node scripts/brand/build.mjs",
     "lint": "node scripts/check-structure.mjs && node scripts/lint.mjs",
     "lint:tighten": "node scripts/lint.mjs --tighten",
     "format": "oxfmt",
@@ -57,7 +58,8 @@
     "prepare:env": "tsx ./scripts/make-env.ts",
     "prepare:env:codesandbox": "RUN_ON_CODESANDBOX=true tsx ./scripts/make-env",
     "prepare:api:deploy": "node ./scripts/prepare-api-deploy.mjs",
-    "libs:build:cli": "pnpm --filter=@codeimage/cli build"
+    "libs:build:cli": "pnpm --filter=@codeimage-app/cli build",
+    "release": "pnpm --dir apps/api exec prisma generate && pnpm --filter=@codeimage/prisma-models build && pnpm libs:build && changeset publish"
   },
   "packageManager": "pnpm@12.18.0",
   "devDependencies": {

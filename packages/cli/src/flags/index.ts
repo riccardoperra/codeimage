@@ -8,6 +8,7 @@ import {split} from './split';
 import {alt} from './alt';
 import {fonts} from './fonts';
 import {animate} from './animate';
+import {timelineFlag} from './timeline';
 
 export type FlagValues = Record<
   string,
@@ -43,4 +44,5 @@ export const FLAGS: readonly Flag[] = [
   alt,
   fonts,
   animate,
+  timelineFlag,
 ];

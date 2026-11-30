@@ -9,6 +9,10 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - name: Checkout PR
         uses: actions/checkout@v7
@@ -16,6 +20,11 @@ jobs:
         uses: ./.github/actions/setup-job
       - name: 📥 Monorepo install
         uses: ./.github/actions/pnpm-install
+      - name: Configure the npm registry
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
@@ -23,5 +32,8 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           version-script: pnpm changeset:pr
+          publish-script: pnpm release
           pr-title: 'chore(release): version packages'
           commit-message: 'chore(release): version packages'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

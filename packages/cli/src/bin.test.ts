@@ -75,7 +75,7 @@ describe('CLI streams', {timeout: 30_000}, () => {
         await renderUsage(COMMAND),
       ).replace(' (codeimage)', '');
       expect(result.stderr).toBe(
-        `CodeImage CLI\nhttps://app.codeimage.dev · https://github.com/riccardoperra/codeimage\n\n${usage.endsWith('\n') ? usage : `${usage}\n`}Fonts: codeimage fonts install [ids...] [--all] [--offline] | list [--json] | clean [-y]\nVideo: codeimage a.ts b.ts --animate -o demo.mp4 [--ffmpeg <path>] (requires ffmpeg with libx264)\n`,
+        `CodeImage CLI\nhttps://app.codeimage.dev · https://github.com/riccardoperra/codeimage\n\n${usage.endsWith('\n') ? usage : `${usage}\n`}Fonts: codeimage fonts install [ids...] [--all] [--offline] | list [--json] | clean [-y]\nVideo: codeimage a.ts b.ts --animate -o demo.mp4 [--ffmpeg <path>] (requires ffmpeg with libx264)\nTimeline: codeimage --timeline steps.json -o demo.mp4, or --timeline - with the JSON on stdin\nAgents: codeimage skills prints the agent skill; codeimage skills --path prints its folder\n`,
       );
     },
   );
@@ -137,6 +137,27 @@ describe('CLI streams', {timeout: 30_000}, () => {
           ['second', 'first'][index],
         );
       }
+    },
+  );
+  it.each([false, true])(
+    'prints the agent skill and its folder, packed=%s',
+    async packed => {
+      const text = await run(['skills'], {packed});
+      expect(text.status, text.stderr).toBe(0);
+      expect(text.stderr).toBe('');
+      const output = text.stdout.toString();
+      expect(output).toMatch(/^---\nname: codeimage\n/);
+      expect(output).toContain('# CodeImage CLI options');
+      const path = await run(['skills', '--path'], {packed});
+      expect(path.status, path.stderr).toBe(0);
+      const folder = path.stdout.toString().trimEnd();
+      expect(folder).toBe(
+        projectPath(`packages/cli/${packed ? 'publish/' : ''}skills/codeimage`),
+      );
+      expect(await readFile(join(folder, 'SKILL.md'), 'utf8')).toBe(
+        output.slice(0, output.indexOf('# CodeImage CLI options')).trimEnd() +
+          '\n',
+      );
     },
   );
   it('keeps help and human inventory off stdout', async () => {
