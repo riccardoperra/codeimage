@@ -6,7 +6,7 @@
 pnpm brand:build
 ```
 
-The script renders with Playwright's Chromium and also copies the favicon, PWA icons and splash logo into `apps/codeimage/public`.
+The script renders with Playwright's Chromium and also copies the icons, splash logo and Open Graph cards into `apps/codeimage/public` and `apps/website/public`.
 
 | Folder    | Contents                                                                                                                                            |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |

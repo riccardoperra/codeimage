@@ -14,36 +14,11 @@ const wordmark = [
 ];
 
 const lines = [
-  {
-    x: 83.95,
-    y: 134.35,
-    width: 53.15,
-    transform: 'translate(-42.28 47.27) rotate(-20.35)',
-  },
-  {
-    x: 57.33,
-    y: 109.86,
-    width: 88.58,
-    transform: 'translate(-34.31 42.64) rotate(-20.35)',
-  },
-  {
-    x: 34.58,
-    y: 94.74,
-    width: 73.6,
-    transform: 'translate(-30.94 31.18) rotate(-20.35)',
-  },
-  {
-    x: 48.81,
-    y: 40.65,
-    width: 53.15,
-    transform: 'translate(-11.88 29.19) rotate(-20.35)',
-  },
-  {
-    x: 40.15,
-    y: 63.55,
-    width: 88.58,
-    transform: 'translate(-19.28 33.77) rotate(-20.35)',
-  },
+  {x: -18.7, y: -60, width: 53},
+  {x: -36.5, y: -34, width: 88.6},
+  {x: -52.1, y: -8, width: 73.6},
+  {x: -36.5, y: 18, width: 88.6},
+  {x: -18.7, y: 44, width: 53},
 ];
 
 export function Logo(props: {label: string}) {
@@ -73,22 +48,15 @@ export function Logo(props: {label: string}) {
         fill="url(#codeimage-logo-gradient)"
         width="183.56"
         height="183.56"
-        rx="60.48"
+        rx="60.11"
       />
       <g fill="currentColor">
         <For each={wordmark}>{d => <path d={d} />}</For>
       </g>
-      <g fill="#fff">
+      <g fill="#fff" transform="translate(84.94 94.32) rotate(-20.35)">
         <For each={lines}>
           {line => (
-            <rect
-              x={line.x}
-              y={line.y}
-              width={line.width}
-              height="14.08"
-              rx="6.65"
-              transform={line.transform}
-            />
+            <rect x={line.x} y={line.y} width={line.width} height="16" rx="8" />
           )}
         </For>
       </g>

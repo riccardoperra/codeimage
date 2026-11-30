@@ -8,9 +8,39 @@ import {
   socialPreviewLayout,
   terminal,
 } from './cards.mjs';
-import {brand, dataUri, logos, read, root} from './paths.mjs';
+import {brand, dataUri, read, root} from './paths.mjs';
 
 const cliPackage = '@codeimage-app/cli';
+
+const appCopies = [
+  ['icons/favicon.ico', 'apps/codeimage/public/assets/favicon.ico'],
+  ['icons/favicon.svg', 'apps/codeimage/public/assets/favicon.svg'],
+  [
+    'icons/apple-touch-icon.png',
+    'apps/codeimage/public/pwa/apple-icon-180.png',
+  ],
+  [
+    'icons/icon-192-maskable.png',
+    'apps/codeimage/public/pwa/manifest-icon-192.maskable.png',
+  ],
+  [
+    'icons/icon-512-maskable.png',
+    'apps/codeimage/public/pwa/manifest-icon-512.maskable.png',
+  ],
+  [
+    'logos/logo-on-dark.svg',
+    'apps/codeimage/public/assets/codeimage-logo-blue-svg-v1.svg',
+  ],
+  ['social/og-dark.png', 'apps/codeimage/public/assets/og.png'],
+  ['icons/favicon.ico', 'apps/website/public/favicon.ico'],
+  ['icons/favicon.svg', 'apps/website/public/favicon.svg'],
+  ['icons/apple-touch-icon.png', 'apps/website/public/apple-touch-icon.png'],
+  ['icons/icon-192.png', 'apps/website/public/icon-192.png'],
+  ['icons/icon-512.png', 'apps/website/public/icon-512.png'],
+  ['icons/icon-192-maskable.png', 'apps/website/public/icon-192-maskable.png'],
+  ['icons/icon-512-maskable.png', 'apps/website/public/icon-512-maskable.png'],
+  ['social/og-light.png', 'apps/website/public/og.png'],
+];
 
 const out = async (path, data) => {
   const target = join(brand, path);
@@ -185,31 +215,9 @@ async function main() {
 
   await browser.close();
 
-  const app = join(root, 'apps/codeimage/public');
-  await copyFile(
-    join(brand, 'icons/favicon.ico'),
-    join(app, 'assets/favicon.ico'),
-  );
-  await copyFile(
-    join(brand, 'icons/favicon.svg'),
-    join(app, 'assets/favicon.svg'),
-  );
-  await copyFile(
-    join(brand, 'icons/apple-touch-icon.png'),
-    join(app, 'pwa/apple-icon-180.png'),
-  );
-  await copyFile(
-    join(brand, 'icons/icon-192-maskable.png'),
-    join(app, 'pwa/manifest-icon-192.maskable.png'),
-  );
-  await copyFile(
-    join(brand, 'icons/icon-512-maskable.png'),
-    join(app, 'pwa/manifest-icon-512.maskable.png'),
-  );
-  await copyFile(
-    join(logos, 'logo-on-dark.svg'),
-    join(app, 'assets/codeimage-logo-blue-svg-v1.svg'),
-  );
+  for (const [from, to] of appCopies) {
+    await copyFile(join(brand, from), join(root, to));
+  }
 }
 
 await main();

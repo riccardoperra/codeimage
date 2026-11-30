@@ -12,7 +12,6 @@ export const openCollectiveUrl = 'https://opencollective.com/codeimage';
 export const takumiUrl = 'https://takumi.kane.tw/';
 export const betterCommentsForGitHubUrl =
   'https://better-comments-for-github.netlify.app';
-export const ogImageUrl =
-  'https://github.com/riccardoperra/codeimage/blob/main/assets/codeimage_card.png?raw=true';
+export const ogImageUrl = `${websiteUrl}/og.png`;
 export const repositoryStatsUrl =
   'https://ungh.cc/repos/riccardoperra/codeimage';
