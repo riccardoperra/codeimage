@@ -73,3 +73,17 @@
 
   --ci-agents-flash: rgb(255 255 255 / 0.45);
 }
+
+:root {
+  --ci-success-ink: var(--cui-action-success-active);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-cui-theme='light']) {
+    --ci-success-ink: var(--cui-action-success-base);
+  }
+}
+
+:root[data-cui-theme='dark'] {
+  --ci-success-ink: var(--cui-action-success-base);
+}

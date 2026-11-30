@@ -19,7 +19,6 @@ export function Stage(props: StageProps) {
           '--frame-width': geometry().frame.width,
           '--frame-height': geometry().frame.height,
           '--tile-scale': geometry().tile.scale,
-          '--tile-top': geometry().tile.top,
         }}
       >
         <div {...animated(exportStage().flyer, styles.flyer)}>
@@ -32,18 +31,18 @@ export function Stage(props: StageProps) {
         </div>
         <div
           class={`${styles.tile} ${styles.first}`}
-          style={{'--tile-left': geometry().tile.firstLeft}}
+          style={{
+            '--tile-left': geometry().tile.firstLeft,
+            '--tile-top': geometry().tile.firstTop,
+          }}
         >
           <div class={styles.thumb}>
             <span {...animated(exportStage().badge, styles.badge)}>
               <PlayIcon class={styles.badgeIcon} />
-              {exportFormats.mp4.label}
+              <b>{exportFormats.mp4.label}</b>
+              <span class={styles.badgeUse}>{animateCopy.tiles.mp4}</span>
             </span>
           </div>
-          <p {...animated(exportStage().firstLabel, styles.label)}>
-            <b>{exportFormats.mp4.label}</b>
-            <span>{animateCopy.tiles.mp4}</span>
-          </p>
         </div>
         <div
           {...animated(
@@ -51,6 +50,7 @@ export function Stage(props: StageProps) {
             `${styles.tile} ${styles.second}`,
             {
               '--tile-left': geometry().tile.secondLeft,
+              '--tile-top': geometry().tile.secondTop,
             },
           )}
         >
@@ -63,12 +63,11 @@ export function Stage(props: StageProps) {
                 moving={false}
               />
             </div>
-            <span class={styles.badge}>{exportFormats.gif.label}</span>
+            <span class={styles.badge}>
+              <b>{exportFormats.gif.label}</b>
+              <span class={styles.badgeUse}>{animateCopy.tiles.gif}</span>
+            </span>
           </div>
-          <p class={styles.label}>
-            <b>{exportFormats.gif.label}</b>
-            <span>{animateCopy.tiles.gif}</span>
-          </p>
         </div>
       </div>
     </div>

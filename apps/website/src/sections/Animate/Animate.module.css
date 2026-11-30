@@ -18,3 +18,12 @@
   color: var(--cui-text-default);
   overflow-wrap: anywhere;
 }
+
+.command[data-manager='npm'],
+:global(:root[data-package-manager='npm']) .command[data-manager='pnpm'] {
+  display: none;
+}
+
+:global(:root[data-package-manager='npm']) .command[data-manager='npm'] {
+  display: inline;
+}

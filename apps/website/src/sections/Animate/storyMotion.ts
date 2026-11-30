@@ -16,7 +16,6 @@ export type BeatView = {
 
 export type ExportStageView = {
   readonly flyer: Animated;
-  readonly firstLabel: Animated;
   readonly badge: Animated;
   readonly second: Animated;
 };
@@ -68,15 +67,9 @@ export function buildExportStage(
     timeline.at(exportBeat, fractions[0]),
     timeline.at(exportBeat, fractions[1]),
   ];
-  const rise = (fractions: readonly [number, number]) =>
-    track({
-      opacity: ramp(0, 1, span(fractions), easeOut),
-      translate: ramp('0 0.4em', '0 0', span(fractions), easeOut),
-    });
   const round = (value: number) => Number(value.toFixed(3));
-  const behind = round(
-    geometry.tile.scale * geometry.frame.width + geometry.tile.gap,
-  );
+  const behindX = round(geometry.tile.secondLeft - geometry.tile.firstLeft);
+  const behindY = round(geometry.tile.secondTop - geometry.tile.firstTop);
   return {
     flyer: {
       motion: motions.add(
@@ -90,7 +83,6 @@ export function buildExportStage(
         }),
       ),
     },
-    firstLabel: {motion: motions.add(rise(tiles.label))},
     badge: {
       motion: motions.add(
         track({opacity: ramp(0, 1, span(tiles.badge), easeOut)}),
@@ -101,7 +93,7 @@ export function buildExportStage(
         track({
           opacity: ramp(0, 1, span(tiles.fade), easeOut),
           transform: ramp(
-            `translateX(${-behind}em) scale(0.96)`,
+            `translate(${-behindX}em,${-behindY}em) scale(0.96)`,
             'none',
             span(tiles.slide),
             easeOut,

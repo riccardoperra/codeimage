@@ -10,7 +10,7 @@
 }
 
 .check {
-  color: var(--cui-action-success-base);
+  color: var(--ci-success-ink);
   opacity: 0;
   scale: 0.8;
 }

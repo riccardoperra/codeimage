@@ -20,6 +20,7 @@ import '~/styles/tokens.css';
 import '~/styles/codeui-patches.css';
 import {UmamiScript} from '~/components/Umami/UmamiScript';
 import {colorSchemeScript, themeColors} from '~/core/colorScheme';
+import {packageManagerScript} from '~/core/packageManager';
 import {trackInputModality} from '~/core/inputModality';
 import {publicAsset} from '~/core/publicAsset';
 
@@ -52,7 +53,7 @@ export const Route = createRootRouteWithContext()({
       {rel: 'icon', type: 'image/svg+xml', href: publicAsset('favicon.svg')},
       {rel: 'icon', href: publicAsset('favicon.ico')},
     ],
-    scripts: [{children: colorSchemeScript}],
+    scripts: [{children: colorSchemeScript}, {children: packageManagerScript}],
   }),
   shellComponent: RootComponent,
 });

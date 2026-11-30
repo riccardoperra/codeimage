@@ -76,15 +76,26 @@
   display: flex;
   align-items: center;
   gap: 0.35em;
-  height: 1.7em;
-  padding: 0 0.6em;
+  height: 2em;
+  padding: 0 0.75em;
   border-radius: var(--cui-radius-full);
   background: var(--ci-animate-badge-background);
   color: var(--ci-animate-badge-text);
   font-family: var(--cui-font-family-sans);
-  font-size: 0.85em;
+  font-size: 0.9em;
   font-weight: var(--cui-font-weight-semibold);
   line-height: 1;
+  white-space: nowrap;
+}
+
+.badgeUse {
+  font-weight: var(--cui-font-weight-regular);
+  opacity: 0.8;
+}
+
+.badgeUse::before {
+  content: '·';
+  margin-right: 0.35em;
 }
 
 .first .badge {
@@ -96,27 +107,3 @@
   height: 0.8em;
 }
 
-.label {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.8em;
-  margin-top: 1em;
-  font-family: var(--cui-font-family-sans);
-  white-space: nowrap;
-}
-
-.first .label {
-  opacity: 0;
-}
-
-.label b {
-  font-size: 1.15em;
-  font-weight: var(--cui-font-weight-semibold);
-  color: var(--cui-text-default);
-}
-
-.label span {
-  font-size: 0.9em;
-  color: var(--cui-text-hint);
-}

@@ -1,4 +1,5 @@
 import {cliPackage} from '~/core/constants';
+import {type PackageManager, runPackage} from '~/core/packageManager';
 import type {LineMarks, Snippet} from './code';
 
 export type BeatId = 'steps' | 'diff' | 'focus' | 'export';
@@ -56,7 +57,6 @@ export type AnimateStory = {
   readonly cues: readonly PanelCue[];
   readonly flight: BeatSpan;
   readonly tiles: {
-    readonly label: BeatSpan;
     readonly badge: BeatSpan;
     readonly fade: BeatSpan;
     readonly slide: BeatSpan;
@@ -115,31 +115,31 @@ export const animateStory: AnimateStory = {
       id: 'steps',
       label: 'Steps',
       caption: 'Each tab is a step. Set how long each one holds.',
-      length: 70,
+      length: 50,
     },
     {
       id: 'diff',
       label: 'Diff',
       caption:
         'Code that both steps keep slides to its new position. Removed code fades out. New code fades in.',
-      length: 110,
+      length: 80,
     },
     {
       id: 'focus',
       label: 'Focus',
       caption:
         'Marks travel with the steps. Each transition has its own duration and easing.',
-      length: 110,
+      length: 80,
     },
     {
       id: 'export',
       label: 'Export',
       caption:
         'MP4 for social, GIF for a README, from the browser, with a file size estimate before you export.',
-      length: 100,
+      length: 90,
     },
   ],
-  tail: 25,
+  tail: 20,
   morph: [0.1, 0.62],
   firstHold: 0.45,
   steps: [
@@ -174,7 +174,6 @@ export const animateStory: AnimateStory = {
   ],
   flight: [0.08, 0.55],
   tiles: {
-    label: [0.5, 0.64],
     badge: [0.52, 0.62],
     fade: [0.56, 0.64],
     slide: [0.56, 0.86],
@@ -188,7 +187,8 @@ export const animateCopy = {
   beatsLabel: 'Animate scene',
   cta: 'Animate a snippet',
   cliLabel: 'Two files, one animation.',
-  cliCommand: `pnpm dlx ${cliPackage} before.ts after.ts --animate -o change.gif`,
+  cliCommand: (manager: PackageManager) =>
+    `${runPackage(manager, cliPackage)} before.ts after.ts --animate -o change.gif`,
   stillLabel: (index: number, label: string) => `${index} · ${label}`,
   tiles: {mp4: 'For social', gif: 'For your README'},
 } as const;
