@@ -34,6 +34,7 @@ export type HeroEditor = {
   restore(control?: HeroControl): void;
   step(): 0 | 1;
   togglePlay(): void;
+  autoplay(visible: boolean): void;
 };
 
 export const heroThemeIds: readonly EditorThemeId[] = [
@@ -76,6 +77,7 @@ export const initialHeroControls: HeroControls = {
 };
 
 const holdStep = 1800;
+const idleStep = 1600;
 
 const morphDuration = () =>
   prefersReducedMotion()
@@ -100,6 +102,8 @@ export function createHeroEditor(
     play: 'idle',
   });
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let looping = false;
+  let userControlled = false;
   onCleanup(() => clearTimeout(timer));
 
   const enter = (phase: PlayPhase) => {
@@ -107,6 +111,7 @@ export function createHeroEditor(
     setState('play', phase);
     const then = playback[phase];
     if (then) timer = setTimeout(() => enter(then.next), then.wait());
+    else if (looping) timer = setTimeout(() => enter('forward'), idleStep);
   };
 
   return {
@@ -133,9 +138,20 @@ export function createHeroEditor(
         }),
       ),
     step: () => (state.play === 'forward' || state.play === 'hold' ? 1 : 0),
-    togglePlay: () =>
+    togglePlay: () => {
+      userControlled = true;
+      looping = false;
       enter(
         state.play === 'idle' || state.play === 'back' ? 'forward' : 'back',
-      ),
+      );
+    },
+    autoplay: visible => {
+      const next = visible && !userControlled && !prefersReducedMotion();
+      if (next === looping) return;
+      looping = next;
+      if (state.play !== 'idle') return;
+      if (looping) enter('idle');
+      else clearTimeout(timer);
+    },
   };
 }

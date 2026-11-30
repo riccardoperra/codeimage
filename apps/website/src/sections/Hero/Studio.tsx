@@ -1,5 +1,11 @@
 import {textStyleProps} from '@codeui/styles/text';
-import {createMemo, createUniqueId, type JSX} from 'solid-js';
+import {
+  createMemo,
+  createUniqueId,
+  type JSX,
+  onCleanup,
+  onMount,
+} from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {CodeWindow} from '~/components/CodeWindow/CodeWindow';
 import {windowMetrics} from '~/components/CodeWindow/metrics';
@@ -55,9 +61,31 @@ export function Studio(props: StudioProps) {
   const windowStyle = () => props.editor.shown('windowStyle');
   const size = () => props.editor.shown('size');
   const metrics = createMemo(() => windowMetrics(snippet(), windowStyle()));
+  let root: HTMLDivElement | undefined;
+
+  onMount(() => {
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries)
+          props.editor.autoplay(entry.isIntersecting);
+      },
+      {threshold: 0.4},
+    );
+    observer.observe(root);
+    onCleanup(() => {
+      observer.disconnect();
+      props.editor.autoplay(false);
+    });
+  });
 
   return (
-    <div class={styles.studio} role="region" aria-label={studioCopy.label}>
+    <div
+      ref={root}
+      class={styles.studio}
+      role="region"
+      aria-label={studioCopy.label}
+    >
       <div class={styles.top}>
         {props.commands}
         <Button
