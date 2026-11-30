@@ -1,5 +1,11 @@
 # @codeimage-app/cli
 
+## 0.4.0
+
+### Minor Changes
+
+- [#821](https://github.com/riccardoperra/codeimage/pull/821) [`d935967`](https://github.com/riccardoperra/codeimage/commit/d935967a8f4cde7b55ff7539dd8189a44371d6d1) Thanks [@riccardoperra](https://github.com/riccardoperra)! - Add `--timeline` to describe an animation's steps and timing in one JSON document, from a file, inline, or stdin
+
 ## 0.3.0
 
 ### Minor Changes
