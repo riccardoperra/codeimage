@@ -16,18 +16,17 @@ export type StageGeometry = {
   readonly sizes: readonly WindowSize[];
   readonly max: WindowSize;
   readonly frame: {readonly width: number; readonly height: number};
-  readonly tile: {
+  readonly file: {
     readonly scale: number;
-    readonly firstLeft: number;
-    readonly firstTop: number;
-    readonly secondLeft: number;
-    readonly secondTop: number;
+    readonly top: number;
+    readonly height: number;
   };
   readonly flight: string;
 };
 
 const framePadding = {x: 3.8, y: 3.4};
-const tileScale = 0.66;
+const fileRow = 3.2;
+const fileGap = 0.8;
 
 const round = (value: number) => Number(value.toFixed(3));
 
@@ -56,22 +55,14 @@ export function stageGeometry(steps: readonly StoryStep[]): StageGeometry {
     width: round(max.width + 2 * framePadding.x),
     height: round(max.height + 2 * framePadding.y),
   };
-  const firstLeft = -frame.width / 2;
-  const firstTop = -frame.height / 2;
-  const x = firstLeft + (tileScale * frame.width) / 2;
-  const y = firstTop + (tileScale * frame.height) / 2;
+  const scale = round((frame.height - fileRow - fileGap) / frame.height);
+  const top = -frame.height / 2 + scale * frame.height + fileGap;
   return {
     sizes,
     max,
     frame,
-    tile: {
-      scale: tileScale,
-      firstLeft: round(firstLeft),
-      firstTop: round(firstTop),
-      secondLeft: round(frame.width / 2 - tileScale * frame.width),
-      secondTop: round(frame.height / 2 - tileScale * frame.height),
-    },
-    flight: `translate(${round(x)}em,${round(y)}em) scale(${tileScale})`,
+    file: {scale, top: round(top), height: fileRow},
+    flight: `translateY(${round(-(fileRow + fileGap) / 2)}em) scale(${scale})`,
   };
 }
 

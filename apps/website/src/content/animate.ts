@@ -56,11 +56,7 @@ export type AnimateStory = {
   readonly initial: PanelState;
   readonly cues: readonly PanelCue[];
   readonly flight: BeatSpan;
-  readonly tiles: {
-    readonly badge: BeatSpan;
-    readonly fade: BeatSpan;
-    readonly slide: BeatSpan;
-  };
+  readonly file: BeatSpan;
 };
 
 export const easingCurves: Readonly<
@@ -172,12 +168,8 @@ export const animateStory: AnimateStory = {
     {beat: 'export', at: 0.03, set: {exporting: true}},
     {beat: 'export', at: 0.58, set: {format: 'gif'}},
   ],
-  flight: [0.08, 0.55],
-  tiles: {
-    badge: [0.52, 0.62],
-    fade: [0.56, 0.64],
-    slide: [0.56, 0.86],
-  },
+  flight: [0.08, 0.42],
+  file: [0.3, 0.48],
 };
 
 export const animateCopy = {
@@ -190,7 +182,10 @@ export const animateCopy = {
   cliCommand: (manager: PackageManager) =>
     `${runPackage(manager, cliPackage)} before.ts after.ts --animate -o change.gif`,
   stillLabel: (index: number, label: string) => `${index} · ${label}`,
-  tiles: {mp4: 'For social', gif: 'For your README'},
+  uses: {mp4: 'For social', gif: 'For your README'},
+  fileName: (extension: string) => `get-user.${extension}`,
+  fileMeta: (fps: number, ms: number) =>
+    `${fps} fps · ${(ms / 1000).toFixed(1)} s`,
 } as const;
 
 export const animatePanelCopy = {

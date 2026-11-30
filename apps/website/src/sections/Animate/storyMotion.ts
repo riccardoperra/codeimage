@@ -16,8 +16,7 @@ export type BeatView = {
 
 export type ExportStageView = {
   readonly flyer: Animated;
-  readonly badge: Animated;
-  readonly second: Animated;
+  readonly file: Animated;
 };
 
 export function buildBeats(timeline: Timeline, motions: Motions): BeatView[] {
@@ -60,16 +59,13 @@ export function buildExportStage(
   geometry: StageGeometry,
   motions: Motions,
 ): ExportStageView {
-  const {tiles, flight} = timeline.story;
+  const {file, flight} = timeline.story;
   const easeOut = cubicBezier('snappy');
   const exportBeat = timeline.story.beats.at(-1)?.id ?? 'export';
   const span = (fractions: readonly [number, number]): Span => [
     timeline.at(exportBeat, fractions[0]),
     timeline.at(exportBeat, fractions[1]),
   ];
-  const round = (value: number) => Number(value.toFixed(3));
-  const behindX = round(geometry.tile.secondLeft - geometry.tile.firstLeft);
-  const behindY = round(geometry.tile.secondTop - geometry.tile.firstTop);
   return {
     flyer: {
       motion: motions.add(
@@ -83,21 +79,11 @@ export function buildExportStage(
         }),
       ),
     },
-    badge: {
-      motion: motions.add(
-        track({opacity: ramp(0, 1, span(tiles.badge), easeOut)}),
-      ),
-    },
-    second: {
+    file: {
       motion: motions.add(
         track({
-          opacity: ramp(0, 1, span(tiles.fade), easeOut),
-          transform: ramp(
-            `translate(${-behindX}em,${-behindY}em) scale(0.96)`,
-            'none',
-            span(tiles.slide),
-            easeOut,
-          ),
+          opacity: ramp(0, 1, span(file), easeOut),
+          translate: ramp('0 0.6em', '0 0', span(file), easeOut),
         }),
       ),
     },
