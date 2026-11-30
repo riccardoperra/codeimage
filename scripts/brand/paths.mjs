@@ -11,7 +11,7 @@ export const fonts = join(root, 'apps/website/public/fonts');
 export const read = file =>
   readFile(
     join(
-      /^(mark|logo)(-(black|white|on-dark|on-light))?\.svg$/.test(file)
+      /^(mark|logo|wordmark)(-(black|white|on-dark|on-light))?\.svg$/.test(file)
         ? logos
         : source,
       file,

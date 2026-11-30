@@ -31,7 +31,12 @@ async function renderSvg(page, file, size) {
 
 async function renderLogo(page, file, width) {
   const svg = await dataUri(file, 'image/svg+xml');
-  const height = Math.round((width * 183.56) / 943.8);
+  const [, , vbWidth, vbHeight] = (await read(file))
+    .toString()
+    .match(/viewBox="([^"]+)"/)[1]
+    .split(' ')
+    .map(Number);
+  const height = Math.round((width * vbHeight) / vbWidth);
   await page.setViewportSize({width, height});
   await page.setContent(
     `<style>*{margin:0}html,body{background:transparent}</style><img src="${svg}" width="${width}" height="${height}" style="display:block">`,
@@ -91,6 +96,10 @@ async function main() {
     'logo-on-light',
     'logo-black',
     'logo-white',
+    'wordmark-on-dark',
+    'wordmark-on-light',
+    'wordmark-black',
+    'wordmark-white',
   ]) {
     await out(`logos/${file}.png`, await renderLogo(page, `${file}.svg`, 1888));
   }
