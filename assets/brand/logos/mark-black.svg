@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 183.56 183.56">
+  <defs>
+    <mask id="ci-mark-cut">
+      <rect width="183.56" height="183.56" fill="#fff"/>
+      <g fill="#000" transform="translate(84.94 94.32) rotate(-20.35)">
+        <rect x="-18.7" y="-60" width="53" height="16" rx="8"/>
+        <rect x="-36.5" y="-34" width="88.6" height="16" rx="8"/>
+        <rect x="-52.1" y="-8" width="73.6" height="16" rx="8"/>
+        <rect x="-36.5" y="18" width="88.6" height="16" rx="8"/>
+        <rect x="-18.7" y="44" width="53" height="16" rx="8"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="183.56" height="183.56" rx="60.11" fill="#000" mask="url(#ci-mark-cut)"/>
+</svg>

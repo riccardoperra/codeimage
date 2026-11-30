@@ -1,4 +1,7 @@
-![CodeImage logo](assets/banner.png?raw=true)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/social/readme-banner-dark.png">
+  <img alt="CodeImage: beautify your code screenshots, then animate them" src="assets/brand/social/readme-banner-light.png">
+</picture>
 
 > Create elegant code screenshots of your source code.
 

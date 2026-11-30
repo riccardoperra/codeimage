@@ -1,77 +1,107 @@
 import {createFileRoute} from '@tanstack/solid-router';
 import {lazy} from 'solid-js';
-import MainPage from '~/components/Main/MainPage';
-import {
-  ogImageUrl,
-  websiteDescription,
-  websiteTitle,
-  websiteUrl,
-} from '~/core/constants';
-import {publicAsset} from '~/core/publicAsset';
-import {breakpoints} from '~/theme/breakpoints';
-import {loadMainData} from '../components/Main/MainData.tsx';
+import {NoHydration} from 'solid-js/web';
+import {CommandMenu} from '~/components/CommandMenu/CommandMenu';
+import {CommandMenuTrigger} from '~/components/CommandMenu/CommandMenuTrigger';
+import {createCommandMenu} from '~/components/CommandMenu/createCommandMenu';
+import {metaCopy, studioCopy} from '~/content/copy';
+import {faqJsonLd} from '~/content/faq';
+import {ogImageUrl, websiteUrl} from '~/core/constants';
+import {loadRepositoryStars} from '~/core/repositoryStats';
+import {createHeroEditor} from '~/sections/Hero/heroEditor';
+import {Hero} from '~/sections/Hero/Hero';
+import {Nav} from '~/sections/Nav/Nav';
 
-const EditorSteps = lazy(
-  () => import('../components/Landing/EditorSteps/EditorSteps'),
-);
+const Animate = lazy(() => import('~/sections/Animate/Animate'));
+const Looks = lazy(() => import('~/sections/Looks/Looks'));
+const Annotate = lazy(() => import('~/sections/Annotate/Annotate'));
+const Export = lazy(() => import('~/sections/Export/Export'));
+const Cli = lazy(() => import('~/sections/Cli/Cli'));
+const Agents = lazy(() => import('~/sections/Agents/Agents'));
+const Faq = lazy(() => import('~/sections/Faq/Faq'));
+const CodeUi = lazy(() => import('~/sections/CodeUi/CodeUi'));
+const OpenSource = lazy(() => import('~/sections/OpenSource/OpenSource'));
+const Closing = lazy(() => import('~/sections/Closing/Closing'));
+const Footer = lazy(() => import('~/sections/Footer/Footer'));
 
-const OpenSource = lazy(
-  () => import('../components/Landing/OpenSource/OpenSource'),
-);
-
-const Showcase = lazy(() => import('../components/Landing/Showcase/Showcase'));
-
-const Footer = lazy(() => import('../components/Footer/Footer'));
+const softwareApplication = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: metaCopy.siteName,
+  url: websiteUrl,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+  license: 'https://opensource.org/licenses/MIT',
+};
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      {title: websiteTitle},
-      {name: 'title', content: 'CodeImage'},
-      {name: 'description', content: websiteDescription},
+      {title: metaCopy.title},
+      {name: 'description', content: metaCopy.description},
       {property: 'og:type', content: 'website'},
+      {property: 'og:site_name', content: metaCopy.siteName},
       {property: 'og:url', content: websiteUrl},
-      {property: 'og:title', content: websiteTitle},
-      {property: 'og:description', content: websiteDescription},
+      {property: 'og:title', content: metaCopy.title},
+      {property: 'og:description', content: metaCopy.description},
       {property: 'og:image', content: ogImageUrl},
       {name: 'twitter:card', content: 'summary_large_image'},
-      {property: 'twitter:url', content: websiteUrl},
-      {property: 'twitter:title', content: websiteTitle},
-      {property: 'twitter:description', content: websiteDescription},
-      {property: 'twitter:image', content: ogImageUrl},
+      {name: 'twitter:title', content: metaCopy.title},
+      {name: 'twitter:description', content: metaCopy.description},
+      {name: 'twitter:image', content: ogImageUrl},
+      {'script:ld+json': softwareApplication},
+      {'script:ld+json': faqJsonLd},
     ],
-    links: [
-      {rel: 'canonical', href: websiteUrl},
-      {
-        rel: 'preload',
-        href: publicAsset('landing/codeimage_preview_mobile.webp'),
-        as: 'image',
-        media: `(min-width: ${breakpoints.tablet}px) and (max-width: ${
-          breakpoints.desktop - 1
-        }px)`,
-      },
-      {
-        rel: 'preload',
-        href: publicAsset('landing/codeimage_preview_desktop.webp'),
-        as: 'image',
-        media: `(min-width: ${breakpoints.desktop}px)`,
-      },
-    ],
+    links: [{rel: 'canonical', href: websiteUrl}],
   }),
-  loader: () => loadMainData(),
+  loader: async () => ({stars: await loadRepositoryStars()}),
   component: Home,
 });
 
-export default function Home() {
+function Home() {
   const data = Route.useLoaderData();
+  const editor = createHeroEditor();
+  const commandMenu = createCommandMenu();
 
   return (
-    <main>
-      <MainPage data={data()} />
-      <EditorSteps />
-      <Showcase />
-      <OpenSource />
-      <Footer />
-    </main>
+    <>
+      <Nav />
+      <main id="main">
+        <Hero
+          editor={editor}
+          stars={data().stars}
+          commands={
+            <CommandMenuTrigger
+              controller={commandMenu}
+              label={studioCopy.commands}
+              search
+            />
+          }
+        />
+        <Animate />
+        <Agents />
+        <Looks />
+        <Annotate editor={editor} commandMenu={commandMenu} />
+        <NoHydration>
+          <Export />
+        </NoHydration>
+        <Cli />
+        <Faq />
+        <CodeUi />
+        <NoHydration>
+          <OpenSource />
+        </NoHydration>
+        <Closing editor={editor} />
+      </main>
+      <NoHydration>
+        <Footer />
+      </NoHydration>
+      <CommandMenu
+        controller={commandMenu}
+        editor={editor}
+        reveal={() => scrollTo({top: 0})}
+      />
+    </>
   );
 }

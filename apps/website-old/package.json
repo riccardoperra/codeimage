@@ -1,0 +1,41 @@
+{
+  "name": "@codeimage/website-old",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 3001",
+    "build": "vite build",
+    "start": "node .output/server/index.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lighthouse": "lhci autorun"
+  },
+  "dependencies": {
+    "@codeimage/highlight": "workspace:*",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "catalog:next",
+    "@codemirror/state": "catalog:next",
+    "@codemirror/view": "catalog:next",
+    "@lezer/highlight": "catalog:next",
+    "@solid-primitives/media": "^2.3.5",
+    "@solid-primitives/platform": "^0.2.1",
+    "@tanstack/router-plugin": "^1.167.7",
+    "@tanstack/solid-router": "latest",
+    "@tanstack/solid-router-devtools": "latest",
+    "@tanstack/solid-router-ssr-query": "latest",
+    "@tanstack/solid-start": "latest",
+    "motion": "^10.15.5",
+    "solid-codemirror": "catalog:next",
+    "solid-js": "catalog:next",
+    "solid-motionone": "^1.0.4",
+    "vite-tsconfig-paths": "catalog:next"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.1",
+    "@tanstack/devtools-vite": "latest",
+    "@types/node": "catalog:next",
+    "typescript": "^6.0.2",
+    "vite": "catalog:next",
+    "vite-plugin-solid": "catalog:next"
+  }
+}

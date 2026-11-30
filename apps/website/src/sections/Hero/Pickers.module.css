@@ -1,0 +1,130 @@
+.group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+}
+
+.trigger {
+  gap: var(--cui-space-2);
+}
+
+.themeTrigger {
+  width: calc(var(--cui-space-40) + var(--cui-space-2));
+}
+
+.backgroundTrigger {
+  width: auto;
+}
+
+.triggerValue {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  min-width: 0;
+}
+
+.triggerText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backgroundName {
+  display: none;
+}
+
+.chevron {
+  width: calc(var(--cui-space-3) + var(--cui-space-0-5));
+  height: calc(var(--cui-space-3) + var(--cui-space-0-5));
+  color: var(--cui-text-hint);
+}
+
+.swatch,
+.optionSwatch {
+  flex: none;
+  border-radius: var(--cui-radius-badge);
+  box-shadow: inset 0 0 0 var(--cui-border-width)
+    color-mix(in srgb, var(--cui-text-default) 12%, transparent);
+}
+
+.swatch {
+  width: calc(var(--cui-space-5) + var(--cui-space-0-5));
+  height: calc(var(--cui-space-5) + var(--cui-space-0-5));
+}
+
+.optionSwatch {
+  width: var(--cui-space-4);
+  height: var(--cui-space-4);
+}
+
+.popover {
+  position: absolute;
+  left: calc(-1 * var(--cui-space-2));
+  bottom: calc(100% + var(--cui-space-4));
+  --cui-popper-content-transform-origin: var(--cui-space-8)
+    calc(100% + var(--cui-space-4));
+}
+
+.themePopover {
+  --cui-popover-content-max-width: min(
+    468px,
+    calc(100vw - 2 * var(--cui-space-4))
+  );
+  width: min(468px, calc(100vw - 2 * var(--cui-space-4)));
+  padding: var(--cui-space-2);
+  white-space: normal;
+}
+
+.backgroundPopover {
+  width: calc(var(--cui-space-56) + var(--cui-space-4));
+}
+
+.option {
+  cursor: pointer;
+}
+
+.option > svg {
+  color: var(--cui-action-brand-base);
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .themeTrigger,
+  .backgroundTrigger {
+    width: 100%;
+  }
+
+  .backgroundName {
+    display: inline;
+  }
+
+  .popover {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    top: calc(100% + var(--cui-space-2));
+    width: auto;
+    --cui-popper-content-transform-origin: var(--cui-space-8)
+      calc(-1 * var(--cui-space-2));
+  }
+
+  .themePopover,
+  .backgroundPopover {
+    width: calc(200% + var(--cui-space-4));
+  }
+
+  .backgroundPopover {
+    left: auto;
+    right: 0;
+  }
+}

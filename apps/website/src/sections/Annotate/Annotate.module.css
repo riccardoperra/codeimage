@@ -1,0 +1,20 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--cui-space-4);
+}
+
+.wide {
+  grid-column: span 7;
+}
+
+.narrow {
+  grid-column: span 5;
+}
+
+@media (max-width: 1023px) {
+  .wide,
+  .narrow {
+    grid-column: 1 / -1;
+  }
+}

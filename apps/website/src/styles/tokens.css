@@ -1,0 +1,102 @@
+:root {
+  --ci-page-width: 1392px;
+
+  --ci-display-size: clamp(2.5rem, 3.5vw, 3.375rem);
+  --ci-display-size-phone: clamp(2.25rem, 10.4vw, 3.25rem);
+  --ci-display-line-height: 1.04;
+  --ci-display-tracking: -0.03em;
+  --ci-heading-size: clamp(2rem, 3.4vw, 3rem);
+  --ci-heading-xl-size: clamp(2.25rem, 4vw, 3.75rem);
+  --ci-heading-line-height: 1.06;
+  --ci-heading-tracking: -0.025em;
+  --ci-statement-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  --ci-statement-line-height: 1.18;
+  --ci-statement-tracking: -0.022em;
+
+  --ci-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ci-shift-duration: 600ms;
+  --ci-spring-bubble: linear(
+    0,
+    0.08 4%,
+    0.3 10%,
+    0.62 18%,
+    0.88 27%,
+    1.03 36%,
+    1.07 43%,
+    1.06 50%,
+    1.02 60%,
+    0.995 72%,
+    1
+  );
+  --ci-code-size: 14px;
+  --ci-frame-radius: 6px;
+  --ci-window-radius: calc(12em / 14);
+  --ci-window-shadow:
+    0 2em 4em -1.43em rgb(0 0 0 / 0.55),
+    0 0.71em 1.57em -0.71em rgb(0 0 0 / 0.4);
+
+  --ci-swatch-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.5);
+
+  --ci-mark-added-background: rgb(46 160 67 / 0.18);
+  --ci-mark-added-sign: #2ea043;
+  --ci-mark-removed-background: rgb(248 81 73 / 0.18);
+  --ci-mark-removed-sign: #f85149;
+  --ci-mark-highlight-background: rgb(128 128 128 / 0.16);
+  --ci-mark-highlight-edge: rgb(64 128 224 / 0.8);
+  --ci-mark-dimmed-opacity: 0.35;
+
+  --ci-morph-duration: 700ms;
+  --ci-morph-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --ci-animate-stage-min: 400px;
+  --ci-animate-stage-max: 540px;
+  --ci-animate-stage-reserve: 360px;
+  --ci-animate-stage-tablet: clamp(280px, 50vw, 480px);
+  --ci-animate-stage-phone: clamp(240px, 70vw, 420px);
+  --ci-animate-stage-still: clamp(300px, 34vw, 440px);
+  --ci-animate-code-min: 4px;
+  --ci-animate-code-max: 20px;
+  --ci-animate-fill-x: 92;
+  --ci-animate-fill-y: 84;
+  --ci-animate-caption-width: 52ch;
+  --ci-animate-badge-background: rgb(0 0 0 / 0.55);
+  --ci-animate-badge-text: #fff;
+  --ci-animate-progress-height: 3px;
+  --ci-animate-playhead-width: 2px;
+  --ci-animate-playhead-knob: 8px;
+  --ci-animate-curve-point: 7px;
+  --ci-animate-curve-dot: 10px;
+  --ci-animate-glyph-width: 18px;
+  --ci-animate-number-size: 22px;
+
+  --ci-signature-frame: linear-gradient(
+    135deg,
+    #ffd3a5 0%,
+    #fd8a7b 50%,
+    #e0457b 100%
+  );
+  --ci-signature-ink: #fff;
+  --ci-signature-halo: 0 1px 8px rgb(0 0 0 / 0.25);
+  --ci-signature-pill: rgb(0 0 0 / 0.32);
+  --ci-signature-card: rgb(255 255 255 / 0.94);
+  --ci-signature-card-ink: #141414;
+  --ci-signature-card-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.4);
+  --ci-signature-avatar: #fff;
+  --ci-signature-avatar-ink: #141414;
+
+  --ci-agents-flash: rgb(255 255 255 / 0.45);
+}
+
+:root {
+  --ci-success-ink: var(--cui-action-success-active);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-cui-theme='light']) {
+    --ci-success-ink: var(--cui-action-success-base);
+  }
+}
+
+:root[data-cui-theme='dark'] {
+  --ci-success-ink: var(--cui-action-success-base);
+}

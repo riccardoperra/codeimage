@@ -1,0 +1,5 @@
+.icon {
+  flex: none;
+  width: var(--cui-space-4);
+  height: var(--cui-space-4);
+}

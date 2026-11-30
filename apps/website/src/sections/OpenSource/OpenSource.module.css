@@ -1,0 +1,40 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--cui-space-8);
+  align-items: end;
+  padding: var(--cui-space-10);
+}
+
+.body {
+  margin-top: var(--cui-space-4);
+  text-wrap: pretty;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--cui-space-2);
+}
+
+@media (max-width: 1199px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    gap: var(--cui-space-6);
+    padding: var(--cui-space-6);
+  }
+
+  .cta > * {
+    flex: 1 1 auto;
+  }
+}

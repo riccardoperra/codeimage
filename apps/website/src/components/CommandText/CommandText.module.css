@@ -1,0 +1,23 @@
+.command {
+  min-width: 0;
+  font-family: var(--cui-font-family-mono);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: var(--cui-text-default);
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.word[data-kind='bin'] {
+  color: var(--cui-action-brand-soft-text);
+}
+
+.word[data-kind='run'] {
+  color: var(--cui-text-hint);
+}
+
+.word[data-kind='flag'] {
+  color: var(--cui-text-muted);
+}

@@ -1,11 +1,17 @@
-export const mainWebsiteLink = 'https://app.codeimage.dev';
-export const betterCommentsForGitHubLink =
-  'https://better-comments-for-github.netlify.app';
 export const websiteUrl = 'https://codeimage.dev';
-export const websiteTitle =
-  'CodeImage - Manage and beautify your code screenshots';
-export const websiteDescription =
-  'CodeImage is the newest tool to help developers to manage their snippets and create beautiful screenshots of their source code';
-export const websiteThemeColor = '#111111';
-export const ogImageUrl =
-  'https://github.com/riccardoperra/codeimage/blob/main/assets/codeimage_card.png?raw=true';
+export const editorUrl = 'https://app.codeimage.dev';
+export const repositoryUrl = 'https://github.com/riccardoperra/codeimage';
+export const issuesUrl = `${repositoryUrl}/issues`;
+export const releasesUrl = `${repositoryUrl}/releases`;
+export const contributingUrl = `${repositoryUrl}/blob/main/CONTRIBUTING.md`;
+export const cliPackage = '@codeimage-app/cli';
+export const skillSource = 'riccardoperra/codeimage';
+export const cliDocsUrl = `${repositoryUrl}/tree/main/packages/cli`;
+export const codeUiUrl = 'https://github.com/riccardoperra/codeui';
+export const openCollectiveUrl = 'https://opencollective.com/codeimage';
+export const takumiUrl = 'https://takumi.kane.tw/';
+export const betterCommentsForGitHubUrl =
+  'https://better-comments-for-github.netlify.app';
+export const ogImageUrl = `${websiteUrl}/og.png`;
+export const repositoryStatsUrl =
+  'https://ungh.cc/repos/riccardoperra/codeimage';
