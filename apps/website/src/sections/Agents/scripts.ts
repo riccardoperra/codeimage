@@ -1,4 +1,4 @@
-import type {AgentMode} from '~/content/agents';
+import {type AgentMode, agentsCopy} from '~/content/agents';
 import {cliPackage} from '~/core/constants';
 import type {SocialSizeId} from '~/content/sizes';
 import {editorThemes, type EditorThemeId} from '~/content/themes';
@@ -149,6 +149,7 @@ const agent: Script = {
       kind: 'output',
       stream: 'stderr',
       text: `codeimage: ${wanted.file} · ${wanted.bytes} B · ${wanted.ms} ms`,
+      highlight: agentsCopy.duration(wanted.ms),
       effect: effects.none,
       run: 0,
       rest: 300,

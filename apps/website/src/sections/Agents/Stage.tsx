@@ -88,7 +88,7 @@ function FileChip(props: {file: SavedFile}) {
         {agentsCopy.pixels(size().width, size().height)}
       </span>
       <Show when={props.file.ms}>
-        {ms => <span class={styles.chipMeta}>{agentsCopy.duration(ms())}</span>}
+        {ms => <span class={styles.chipFast}>{agentsCopy.duration(ms())}</span>}
       </Show>
       <Show when={!props.file.name}>
         <span class={styles.chipDone}>

@@ -58,6 +58,7 @@ export type Step = StepTiming & {readonly effect: Effect} & (
         readonly kind: 'output';
         readonly stream: 'stdout' | 'stderr';
         readonly text: string;
+        readonly highlight?: string;
       }
     | {readonly kind: 'exit'; readonly code: 0 | 1 | 2}
   );

@@ -33,7 +33,7 @@ function rowContent(step: Step): JSX.Element {
       return (
         <>
           <code class={styles.output} data-stream={step.stream}>
-            {step.text}
+            <OutputText text={step.text} highlight={step.highlight} />
           </code>
           <span class={styles.stream}>{step.stream}</span>
         </>
@@ -41,6 +41,30 @@ function rowContent(step: Step): JSX.Element {
     case 'exit':
       return <span class={styles.exit}>{agentsCopy.exit(step.code)}</span>;
   }
+}
+
+function OutputText(props: {text: string; highlight?: string}) {
+  const parts = () => {
+    const at = props.highlight ? props.text.lastIndexOf(props.highlight) : -1;
+    return at < 0 || !props.highlight
+      ? undefined
+      : {
+          before: props.text.slice(0, at),
+          match: props.highlight,
+          after: props.text.slice(at + props.highlight.length),
+        };
+  };
+  return (
+    <Show when={parts()} fallback={props.text}>
+      {part => (
+        <>
+          {part().before}
+          <span class={styles.fast}>{part().match}</span>
+          {part().after}
+        </>
+      )}
+    </Show>
+  );
 }
 
 type RowProps = {
