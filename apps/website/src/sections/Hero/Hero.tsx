@@ -42,9 +42,10 @@ export function Hero(props: HeroProps) {
   let title: HTMLHeadingElement | undefined;
 
   onMount(() => {
+    const editor = props.editor;
     const words = title?.getAnimations({subtree: true}) ?? [];
     void Promise.allSettled(words.map(animation => animation.finished)).then(
-      () => props.editor.release(),
+      editor.release,
     );
   });
 
