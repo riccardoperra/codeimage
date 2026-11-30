@@ -51,6 +51,7 @@ export type StepTiming = {readonly run: number; readonly rest: number};
 
 export type Step = StepTiming & {readonly effect: Effect} & (
     | {readonly kind: 'tool'; readonly call: ToolCall}
+    | {readonly kind: 'skill'; readonly name: string}
     | {readonly kind: 'command'; readonly command: string}
     | {
         readonly kind: 'output';

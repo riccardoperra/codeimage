@@ -92,11 +92,18 @@ const command = [
   `-o ${wanted.file}`,
 ].join(' ');
 
-const terminal: Script = {
-  mode: 'terminal',
+const agent: Script = {
+  mode: 'agent',
   leadIn: 600,
   initial: {image: null, file: null},
   steps: [
+    {
+      kind: 'skill',
+      name: 'codeimage',
+      effect: effects.none,
+      run: 700,
+      rest: 250,
+    },
     {kind: 'command', command, effect: effects.none, run: 0, rest: 700},
     {
       kind: 'output',
@@ -136,6 +143,6 @@ const terminal: Script = {
 };
 
 export const timelines: Readonly<Record<AgentMode, Timeline>> = {
+  agent: buildTimeline(agent),
   browser: buildTimeline(browser),
-  terminal: buildTimeline(terminal),
 };

@@ -59,7 +59,7 @@ function ModeLabel(props: {mode: AgentMode}) {
 }
 
 export default function Agents() {
-  const [mode, setMode] = createSignal<AgentMode>('browser');
+  const [mode, setMode] = createSignal<AgentMode>('agent');
   const [animated, setAnimated] = createSignal(false);
   const timeline = () => timelines[mode()];
   const player = createPlayer({
@@ -68,6 +68,8 @@ export default function Agents() {
     leadIn: () => timeline().leadIn,
   });
   const frames = () => timeline().frames;
+  const frame = () =>
+    frames()[Math.min(player.state.cursor.index, frames().length - 1)];
   const control = () => controls[player.state.playback];
   const modeOptions = agentModes.map(value => ({
     value,
@@ -125,7 +127,7 @@ export default function Agents() {
             onJump={index => player.jump(index)}
           />
           <Stage
-            state={frames()[player.state.cursor.index]}
+            state={frame()}
             final={frames()[frames().length - 1]}
             snippets={timeline().snippets}
             run={player.state.run}

@@ -1,4 +1,4 @@
-import {cliPackage} from '~/core/constants';
+import {cliPackage, skillSource} from '~/core/constants';
 import type {RichText} from './richText';
 
 export type FaqEntry = {
@@ -31,8 +31,10 @@ export const faqEntries: readonly FaqEntry[] = [
     answer: [
       'The ',
       {code: 'codeimage'},
-      ' command renders the same images in Node, for CI and docs builds. Run it with ',
+      ' command renders the same images and videos in Node, for CI, docs builds and coding agents. Run it with ',
       {code: `pnpm dlx ${cliPackage}`},
+      ', or give your agent the skill with ',
+      {code: `pnpm dlx skills add ${skillSource}`},
       '.',
     ],
   },

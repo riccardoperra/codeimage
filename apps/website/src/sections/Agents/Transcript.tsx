@@ -20,6 +20,13 @@ function rowContent(step: Step): JSX.Element {
           <span class={styles.args}>{argsPreview(step.call)}</span>
         </>
       );
+    case 'skill':
+      return (
+        <>
+          <span class={styles.tool}>{agentsCopy.skill}</span>
+          <span class={styles.args}>{step.name}</span>
+        </>
+      );
     case 'command':
       return <CommandText command={step.command} class={styles.command} />;
     case 'output':
@@ -45,7 +52,9 @@ type RowProps = {
 
 function Row(props: RowProps) {
   const marked = () =>
-    props.step.kind === 'tool' || props.step.kind === 'command';
+    props.step.kind === 'tool' ||
+    props.step.kind === 'skill' ||
+    props.step.kind === 'command';
   const statusText = () =>
     props.status === 'hidden' ? '' : agentsCopy.status[props.status];
 
@@ -73,6 +82,23 @@ function Row(props: RowProps) {
   );
 }
 
+function Request(props: {text: string}) {
+  const parts = () => {
+    const [first, ...rest] = props.text.split(' ');
+    return first.startsWith('/')
+      ? {command: first, text: ` ${rest.join(' ')}`}
+      : {command: '', text: props.text};
+  };
+  return (
+    <p class={styles.request}>
+      <Show when={parts().command}>
+        <code class={styles.slash}>{parts().command}</code>
+      </Show>
+      {parts().text}
+    </p>
+  );
+}
+
 export type TranscriptProps = {
   mode: AgentMode;
   steps: readonly Step[];
@@ -88,9 +114,9 @@ export function Transcript(props: TranscriptProps) {
 
   return (
     <div class={styles.transcript}>
-      <div class={styles.turn}>
+      <div class={styles.turn} data-who="you">
         <span class={styles.who}>{agentsCopy.you}</span>
-        <p class={styles.request}>{agentsCopy.request}</p>
+        <Request text={agentsCopy.requests[props.mode]} />
       </div>
       <div class={styles.turn}>
         <span class={styles.who}>

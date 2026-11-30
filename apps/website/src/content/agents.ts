@@ -3,7 +3,7 @@ import {type PackageManager, runPackage} from '~/core/packageManager';
 import type {BadgeTone} from './copy';
 import type {RichText} from './richText';
 
-export type AgentMode = 'browser' | 'terminal';
+export type AgentMode = 'agent' | 'browser';
 
 export type AgentFact = {
   readonly title: string;
@@ -13,20 +13,25 @@ export type AgentFact = {
 
 export type AgentPrompt = 'image' | 'animation';
 
-export const agentModes: readonly AgentMode[] = ['browser', 'terminal'];
+export const agentModes: readonly AgentMode[] = ['agent', 'browser'];
 
 export const agentsCopy = {
-  lead: 'Ask your coding agent for an image of the change it just made. It can drive the web editor or run the CLI.',
+  lead: 'Ask your coding agent for an image or a video of the change it just made. With the skill it runs the CLI, and in Chrome it can drive the web editor.',
   demo: 'An agent makes a code image',
-  request: 'Make an image of the fix I just made, in Dracula, sized for X.',
+  requests: {
+    agent:
+      '/codeimage make an image of the fix I just made, in Dracula, sized for X.',
+    browser: 'Make an image of the fix I just made, in Dracula, sized for X.',
+  } satisfies Record<AgentMode, string>,
   you: 'You',
   agent: 'Agent',
   modesLabel: 'How the agent reaches CodeImage',
   modes: {
+    agent: {label: 'In your agent', badge: 'new', via: 'skill + CLI'},
     browser: {label: 'In the browser', badge: 'experimental', via: 'WebMCP'},
-    terminal: {label: 'In the terminal', badge: 'new', via: 'zsh'},
   } satisfies Record<AgentMode, {label: string; badge: BadgeTone; via: string}>,
-  steps: {browser: 'Tool calls', terminal: 'Command and output'},
+  steps: {agent: 'Skill, command and output', browser: 'Tool calls'},
+  skill: 'Skill',
   control: {play: 'Play', pause: 'Pause', replay: 'Replay'},
   status: {running: 'running', done: 'done', pending: 'not run yet'},
   exit: (code: number) => `exit ${code}`,
