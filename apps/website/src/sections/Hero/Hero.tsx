@@ -19,36 +19,19 @@ export type HeroProps = {
 };
 
 function AnimatedAccent(props: {text: string}) {
-  const words = () => {
-    let index = 0;
-    return props.text
-      .split(' ')
-      .map(word => [...word].map(char => ({char, index: index++})));
-  };
+  const words = () => props.text.split(' ');
   return (
     <em class={styles.accent}>
-      <span class="sr-only">{props.text}</span>
-      <span aria-hidden="true">
-        <For each={words()}>
-          {(word, wordIndex) => (
-            <>
-              {wordIndex() > 0 ? ' ' : ''}
-              <span class={styles.accentWord}>
-                <For each={word}>
-                  {letter => (
-                    <span
-                      class={styles.accentChar}
-                      style={{'--i': letter.index}}
-                    >
-                      {letter.char}
-                    </span>
-                  )}
-                </For>
-              </span>
-            </>
-          )}
-        </For>
-      </span>
+      <For each={words()}>
+        {(word, index) => (
+          <>
+            {index() > 0 ? ' ' : ''}
+            <span class={styles.accentWord} style={{'--i': index()}}>
+              {word}
+            </span>
+          </>
+        )}
+      </For>
     </em>
   );
 }

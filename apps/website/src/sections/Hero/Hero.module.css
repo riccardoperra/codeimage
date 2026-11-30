@@ -55,10 +55,6 @@
   white-space: nowrap;
 }
 
-.accentChar {
-  display: inline-block;
-}
-
 .lede {
   margin-top: var(--cui-space-5);
   max-width: 38ch;
@@ -100,13 +96,18 @@
     animation-delay: var(--cui-motion-duration-fast);
   }
 
-  .accentChar {
-    animation: accent-in 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(240ms + var(--i) * 32ms);
+  .accentWord {
+    animation: accent-in calc(var(--cui-motion-duration-rise) * 2)
+      var(--cui-motion-ease-out) both;
+    animation-delay: calc(var(--cui-motion-duration-slow) + var(--i) * 90ms);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .accentWord {
+    animation: hero-fade var(--cui-motion-duration-panel) ease both;
+  }
+
   .copy > :not(.display, .lede) {
     animation: hero-fade var(--cui-motion-duration-panel) ease both;
   }
@@ -121,8 +122,9 @@
 
 @keyframes accent-in {
   from {
-    color: var(--cui-text-default);
-    transform: translateY(0.3em);
+    opacity: 0;
+    transform: translateY(0.25em);
+    filter: blur(8px);
   }
 }
 
