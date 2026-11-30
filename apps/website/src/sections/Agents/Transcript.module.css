@@ -38,6 +38,43 @@
   align-items: flex-end;
 }
 
+.turn[data-who='you'] .request {
+  transform-origin: 100% 100%;
+}
+
+.turn[data-waiting] {
+  opacity: 0;
+}
+
+.turn[data-sent] .request {
+  animation:
+    bubble-send 560ms var(--ci-spring-bubble) both,
+    bubble-show var(--cui-motion-duration-fast) var(--cui-motion-ease-out) both;
+}
+
+.turn[data-sent] .who {
+  animation: bubble-show var(--cui-motion-duration-normal)
+    var(--cui-motion-ease-out) 180ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn[data-sent] .request {
+    animation: bubble-show var(--cui-motion-duration-normal) ease both;
+  }
+}
+
+@keyframes bubble-send {
+  from {
+    transform: translateY(0.75rem) scale(0.6);
+  }
+}
+
+@keyframes bubble-show {
+  from {
+    opacity: 0;
+  }
+}
+
 .request {
   max-width: 34ch;
   padding: var(--cui-space-3) var(--cui-space-4);

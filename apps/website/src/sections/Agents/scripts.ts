@@ -50,7 +50,7 @@ const thinking: Step = {
 
 const browser: Script = {
   mode: 'browser',
-  leadIn: 400,
+  leadIn: 700,
   revealAt: 2,
   initial: {
     image: {snippet: counterSnippet, theme: 'fleetDark', windowStyle: 'editor'},
@@ -106,7 +106,7 @@ const command = [
 
 const agent: Script = {
   mode: 'agent',
-  leadIn: 400,
+  leadIn: 700,
   revealAt: 3,
   initial: {image: null, file: null},
   steps: [

@@ -15,6 +15,19 @@
 
   --ci-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ci-shift-duration: 600ms;
+  --ci-spring-bubble: linear(
+    0,
+    0.08 4%,
+    0.3 10%,
+    0.62 18%,
+    0.88 27%,
+    1.03 36%,
+    1.07 43%,
+    1.06 50%,
+    1.02 60%,
+    0.995 72%,
+    1
+  );
   --ci-code-size: 14px;
   --ci-frame-radius: 6px;
   --ci-window-radius: calc(12em / 14);

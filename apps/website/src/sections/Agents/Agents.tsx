@@ -126,6 +126,11 @@ export default function Agents() {
           <Transcript
             mode={mode()}
             steps={timeline().steps}
+            sending={
+              player.state.playback === 'playing' &&
+              player.state.cursor.index === 0
+            }
+            waiting={player.state.playback === 'armed'}
             cursor={player.state.cursor}
             reached={player.state.reached}
             paused={player.state.playback === 'paused'}

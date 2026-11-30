@@ -138,6 +138,8 @@ function Request(props: {text: string}) {
 export type TranscriptProps = {
   mode: AgentMode;
   steps: readonly Step[];
+  sending: boolean;
+  waiting: boolean;
   cursor: Cursor;
   reached: number;
   paused: boolean;
@@ -150,7 +152,12 @@ export function Transcript(props: TranscriptProps) {
 
   return (
     <div class={styles.transcript}>
-      <div class={styles.turn} data-who="you">
+      <div
+        class={styles.turn}
+        data-who="you"
+        data-sent={props.sending ? '' : undefined}
+        data-waiting={props.waiting ? '' : undefined}
+      >
         <span class={styles.who}>{agentsCopy.you}</span>
         <Request text={agentsCopy.requests[props.mode]} />
       </div>
