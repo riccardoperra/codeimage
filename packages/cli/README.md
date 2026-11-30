@@ -356,6 +356,16 @@ size, and code font to stdout. `skills --path` prints the folder that holds
 them, to copy into `.claude/skills/` or `.agents/skills/` so the agent always
 has it.
 
+To install it with the [`skills`](https://github.com/vercel-labs/skills) CLI:
+
+```sh
+npx skills add riccardoperra/codeimage
+```
+
+It asks which agents to install it for, and whether to install it in the
+project or globally. Pass `-g` to install it globally. In Claude Code the
+skill is then available as `/codeimage`.
+
 ## Fonts and offline rendering
 
 Inter and JetBrains Mono are bundled. Other code fonts and emoji/CJK fallbacks

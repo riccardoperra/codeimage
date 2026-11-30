@@ -1,6 +1,8 @@
 ---
 name: verify-codeimage
 description: Verify CodeImage's web editor, settings, signatures, line marks, presets, secrets, exports and saved projects through real browser actions and downloaded artifacts. Use after changing user-facing behavior or investigating regressions.
+metadata:
+  internal: true
 ---
 
 # Verify CodeImage
