@@ -52,6 +52,7 @@ export type StepTiming = {readonly run: number; readonly rest: number};
 
 export type Step = StepTiming & {readonly effect: Effect} & (
     | {readonly kind: 'tool'; readonly call: ToolCall}
+    | {readonly kind: 'thinking'}
     | {readonly kind: 'skill'; readonly name: string}
     | {readonly kind: 'command'; readonly command: string}
     | {
@@ -66,6 +67,7 @@ export type Step = StepTiming & {readonly effect: Effect} & (
 export type Script = {
   readonly mode: AgentMode;
   readonly leadIn: number;
+  readonly revealAt: number;
   readonly initial: DemoState;
   readonly steps: readonly Step[];
 };

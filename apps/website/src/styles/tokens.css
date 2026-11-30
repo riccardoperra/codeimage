@@ -13,6 +13,8 @@
   --ci-statement-line-height: 1.18;
   --ci-statement-tracking: -0.022em;
 
+  --ci-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ci-shift-duration: 600ms;
   --ci-code-size: 14px;
   --ci-frame-radius: 6px;
   --ci-window-radius: calc(12em / 14);

@@ -68,6 +68,7 @@ export default function Agents() {
     leadIn: () => timeline().leadIn,
   });
   const frames = () => timeline().frames;
+  const revealed = () => player.state.cursor.index >= timeline().revealAt;
   const frame = () =>
     frames()[Math.min(player.state.cursor.index, frames().length - 1)];
   const control = () => controls[player.state.playback];
@@ -117,7 +118,11 @@ export default function Agents() {
             </Button>
           </Show>
         </div>
-        <div ref={demo} class={styles.body}>
+        <div
+          ref={demo}
+          class={styles.body}
+          data-revealed={revealed() ? '' : undefined}
+        >
           <Transcript
             mode={mode()}
             steps={timeline().steps}

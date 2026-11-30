@@ -211,6 +211,35 @@
   color: var(--cui-text-muted);
 }
 
+.thinking {
+  color: var(--cui-text-muted);
+  font-family: var(--cui-font-family-sans);
+}
+
+.thinking[data-running] {
+  background: linear-gradient(
+      90deg,
+      var(--cui-text-hint) 0%,
+      var(--cui-text-default) 50%,
+      var(--cui-text-hint) 100%
+    )
+    0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thinking[data-running] {
+    animation: thinking-shimmer 1.2s linear infinite;
+  }
+}
+
+@keyframes thinking-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
 .fast {
   font-weight: var(--cui-font-weight-medium);
   color: var(--cui-action-success-base);

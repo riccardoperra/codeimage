@@ -32,6 +32,8 @@ export const agentsCopy = {
   } satisfies Record<AgentMode, {label: string; badge: BadgeTone; via: string}>,
   steps: {agent: 'Skill, command and output', browser: 'Tool calls'},
   skill: 'Skill',
+  thinking: 'Thinking',
+  thought: (ms: number) => `Thought for ${(ms / 1000).toFixed(1)}s`,
   control: {play: 'Play', pause: 'Pause', replay: 'Replay'},
   status: {running: 'running', done: 'done', pending: 'not run yet'},
   exit: (code: number) => `exit ${code}`,

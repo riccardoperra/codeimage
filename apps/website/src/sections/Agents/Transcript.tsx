@@ -11,8 +11,19 @@ import {
 } from './model';
 import styles from './Transcript.module.css';
 
-function rowContent(step: Step): JSX.Element {
+function rowContent(step: Step, status: RowStatus): JSX.Element {
   switch (step.kind) {
+    case 'thinking':
+      return (
+        <span
+          class={styles.thinking}
+          data-running={status === 'running' ? '' : undefined}
+        >
+          {status === 'done'
+            ? agentsCopy.thought(step.run)
+            : agentsCopy.thinking}
+        </span>
+      );
     case 'tool':
       return (
         <>
@@ -77,6 +88,7 @@ type RowProps = {
 function Row(props: RowProps) {
   const marked = () =>
     props.step.kind === 'tool' ||
+    props.step.kind === 'thinking' ||
     props.step.kind === 'skill' ||
     props.step.kind === 'command';
   const statusText = () =>
@@ -97,7 +109,7 @@ function Row(props: RowProps) {
             <CheckIcon class={styles.check} />
           </span>
         </Show>
-        {rowContent(props.step)}
+        {rowContent(props.step, props.status)}
         <Show when={marked()}>
           <span class="sr-only">, {statusText()}</span>
         </Show>

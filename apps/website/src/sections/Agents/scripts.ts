@@ -8,6 +8,7 @@ import {
   effects,
   type ExportTargetId,
   type Script,
+  type Step,
   type Timeline,
 } from './model';
 import {
@@ -40,14 +41,23 @@ const wanted: {
   readonly ms: number;
 } = {theme: 'dracula', size: 'x', file: 'fix.png', bytes: 61556, ms: 136};
 
+const thinking: Step = {
+  kind: 'thinking',
+  effect: effects.none,
+  run: 900,
+  rest: 150,
+};
+
 const browser: Script = {
   mode: 'browser',
-  leadIn: 600,
+  leadIn: 400,
+  revealAt: 2,
   initial: {
     image: {snippet: counterSnippet, theme: 'fleetDark', windowStyle: 'editor'},
     file: null,
   },
   steps: [
+    thinking,
     {
       kind: 'tool',
       call: {tool: 'set_code', args: {code: sourceOf(fixSnippet)}},
@@ -96,17 +106,19 @@ const command = [
 
 const agent: Script = {
   mode: 'agent',
-  leadIn: 600,
+  leadIn: 400,
+  revealAt: 3,
   initial: {image: null, file: null},
   steps: [
+    thinking,
     {
       kind: 'skill',
       name: 'codeimage',
       effect: effects.none,
-      run: 700,
+      run: 800,
       rest: 250,
     },
-    {kind: 'command', command, effect: effects.none, run: 0, rest: 150},
+    {kind: 'command', command, effect: effects.none, run: 0, rest: 550},
     {
       kind: 'output',
       stream: 'stderr',
