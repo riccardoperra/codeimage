@@ -66,8 +66,8 @@ function ImageView(props: ImageViewProps) {
           steps={props.snippets}
           theme={theme()}
           windowStyle={props.image.windowStyle}
-          surface="solid"
-          border="none"
+          surface="wash"
+          border="hairline"
           marks={props.image.marks}
           label={label()}
         />

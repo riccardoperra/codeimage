@@ -109,8 +109,8 @@ export function Studio(props: StudioProps) {
               steps={heroSteps}
               theme={theme()}
               windowStyle={windowStyle()}
-              surface="solid"
-              border="none"
+              surface="wash"
+              border="hairline"
               marks={stepMarks[props.editor.step()]}
               label={studioCopy.preview}
             />

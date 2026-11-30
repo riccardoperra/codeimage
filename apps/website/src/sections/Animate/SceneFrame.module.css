@@ -35,7 +35,9 @@
   position: absolute;
   inset: 0;
   border-radius: var(--ci-window-radius);
-  box-shadow: var(--ci-window-shadow);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--code-foreground) 14%, transparent),
+    var(--ci-window-shadow);
   transform-origin: 0 0;
 }
 
@@ -43,6 +45,24 @@
   position: absolute;
   inset: 0;
   background: var(--code-background);
+}
+
+.body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      color-mix(in srgb, var(--code-accent) 22%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 80% at 100% 100%,
+      color-mix(in srgb, var(--code-accent) 14%, transparent) 0%,
+      transparent 60%
+    );
 }
 
 .bar {

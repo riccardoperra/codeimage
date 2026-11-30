@@ -56,8 +56,8 @@ export default function Closing(props: ClosingProps) {
               snippet={heroSnippet}
               theme={theme()}
               windowStyle={windowStyle()}
-              surface="solid"
-              border="none"
+              surface="wash"
+              border="hairline"
             />
           </Frame>
         </Island>
