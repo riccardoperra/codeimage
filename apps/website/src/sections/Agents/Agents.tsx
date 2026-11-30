@@ -10,6 +10,7 @@ import {sectionCopy} from '~/content/copy';
 import {prefersReducedMotion} from '~/core/inputModality';
 import styles from './Agents.module.css';
 import {Facts} from './Facts';
+import {Setup} from './Setup';
 import {PauseIcon, ReplayIcon} from './icons';
 import {createPlayer, type Player, type Playback} from './player';
 import {timelines} from './scripts';
@@ -131,6 +132,7 @@ export default function Agents() {
           />
         </div>
       </Island>
+      <Setup />
       <Facts />
     </Section>
   );

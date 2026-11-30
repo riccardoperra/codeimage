@@ -51,10 +51,10 @@ export const navCopy = {
   openEditor: 'Open the editor',
   links: [
     {label: 'Animate', href: '#animate'},
+    {label: 'Agents', href: '#agents'},
     {label: 'Features', href: '#features'},
     {label: 'Export', href: '#export'},
     {label: 'CLI', href: '#cli'},
-    {label: 'Agents', href: '#agents'},
     {label: 'CodeUI', href: '#codeui'},
   ],
   githubLink: 'GitHub',
@@ -123,7 +123,7 @@ export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {
   annotate: {anchor: 'annotate', heading: 'Annotate and share.'},
   export: {
     anchor: 'export',
-    heading: 'One renderer, in the browser and in the terminal.',
+    heading: 'One renderer, in the browser and in your agent.',
     eyebrow: {tone: 'experimental'},
   },
   cli: {
@@ -163,6 +163,10 @@ export const footerCopy = {
 export const windowCopy = {
   prompt: (file: string) => `cat ${file}`,
   lines: (count: number) => `${count} lines`,
+} as const;
+
+export const packageManagerCopy = {
+  label: 'Package manager',
 } as const;
 
 export const copyButtonCopy = {

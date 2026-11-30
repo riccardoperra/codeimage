@@ -1,10 +1,9 @@
 import {cliPackage} from '~/core/constants';
+import {type PackageManager, runPackage} from '~/core/packageManager';
 import type {BandMarks, Snippet, WindowStyle} from './code';
 import type {RichText} from './richText';
 import type {SocialSizeId} from './sizes';
 import type {EditorThemeId} from './themes';
-
-const run = `pnpm dlx ${cliPackage}`;
 
 export const exampleSnippet: Snippet = {
   name: 'example.ts',
@@ -60,7 +59,8 @@ export type CliOutput = {
 export type CliCommand = {
   readonly id: string;
   readonly label: string;
-  readonly command: string;
+  readonly args: string;
+  readonly pipe?: string;
   readonly output: CliOutput;
 };
 
@@ -76,7 +76,7 @@ export const cliCommands: readonly CliCommand[] = [
   {
     id: 'file',
     label: 'A file to an image.',
-    command: `${run} src/example.ts -o example.png`,
+    args: 'src/example.ts -o example.png',
     output: {
       file: 'example.png',
       format: 'PNG',
@@ -87,7 +87,8 @@ export const cliCommands: readonly CliCommand[] = [
   {
     id: 'diff',
     label: 'Your diff, marked.',
-    command: `git diff | ${run} --diff -o changes.png`,
+    pipe: 'git diff |',
+    args: '--diff -o changes.png',
     output: {
       file: 'changes.png',
       format: 'PNG',
@@ -99,7 +100,7 @@ export const cliCommands: readonly CliCommand[] = [
   {
     id: 'focus',
     label: 'Focus and highlight.',
-    command: `${run} src/example.ts --focus 3-5 --highlight 4 -o focused.png`,
+    args: 'src/example.ts --focus 3-5 --highlight 4 -o focused.png',
     output: {
       file: 'focused.png',
       format: 'PNG',
@@ -112,7 +113,7 @@ export const cliCommands: readonly CliCommand[] = [
   {
     id: 'social',
     label: 'Sized and signed for X.',
-    command: `${run} src/example.ts --size x-landscape --signature @you -o social.png`,
+    args: 'src/example.ts --size x-landscape --signature @you -o social.png',
     output: {
       file: 'social.png',
       format: 'PNG',
@@ -125,7 +126,7 @@ export const cliCommands: readonly CliCommand[] = [
   {
     id: 'animate',
     label: 'Two files, one animation.',
-    command: `${run} before.ts after.ts --animate -o change.gif`,
+    args: 'before.ts after.ts --animate -o change.gif',
     output: {
       file: 'change.gif',
       format: 'GIF',
@@ -137,6 +138,11 @@ export const cliCommands: readonly CliCommand[] = [
 ];
 
 export const initialCliCommand = 3;
+
+export const commandLine = (entry: CliCommand, manager: PackageManager) =>
+  [entry.pipe, runPackage(manager, cliPackage), entry.args]
+    .filter(Boolean)
+    .join(' ');
 
 export const cliCopy = {
   lead: [

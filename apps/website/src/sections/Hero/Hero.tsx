@@ -1,6 +1,6 @@
 import {badgeStyleProps, label as badgeLabelClass} from '@codeui/styles/badge';
 import {textStyleProps} from '@codeui/styles/text';
-import type {JSX} from 'solid-js';
+import {For, type JSX} from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {ArrowDownIcon, GitHubIcon} from '~/components/Icon/icons';
 import {heroCopy, sectionCopy} from '~/content/copy';
@@ -17,6 +17,41 @@ export type HeroProps = {
   stars: RepositoryStars;
   commands?: JSX.Element;
 };
+
+function AnimatedAccent(props: {text: string}) {
+  const words = () => {
+    let index = 0;
+    return props.text
+      .split(' ')
+      .map(word => [...word].map(char => ({char, index: index++})));
+  };
+  return (
+    <em class={styles.accent}>
+      <span class="sr-only">{props.text}</span>
+      <span aria-hidden="true">
+        <For each={words()}>
+          {(word, wordIndex) => (
+            <>
+              {wordIndex() > 0 ? ' ' : ''}
+              <span class={styles.accentWord}>
+                <For each={word}>
+                  {letter => (
+                    <span
+                      class={styles.accentChar}
+                      style={{'--i': letter.index}}
+                    >
+                      {letter.char}
+                    </span>
+                  )}
+                </For>
+              </span>
+            </>
+          )}
+        </For>
+      </span>
+    </em>
+  );
+}
 
 export function Hero(props: HeroProps) {
   return (
@@ -42,7 +77,7 @@ export function Hero(props: HeroProps) {
           <span>{heroCopy.headline.first}</span>{' '}
           <span>
             {heroCopy.headline.second}
-            <em class={styles.accent}>{heroCopy.headline.accent}</em>
+            <AnimatedAccent text={heroCopy.headline.accent} />
           </span>
         </h1>
         <p {...textStyleProps({size: 'lg', tone: 'muted', class: styles.lede})}>

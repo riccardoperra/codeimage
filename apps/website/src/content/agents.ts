@@ -1,4 +1,5 @@
-import {cliPackage} from '~/core/constants';
+import {cliPackage, skillSource} from '~/core/constants';
+import {type PackageManager, runPackage} from '~/core/packageManager';
 import type {BadgeTone} from './copy';
 import type {RichText} from './richText';
 
@@ -7,9 +8,10 @@ export type AgentMode = 'browser' | 'terminal';
 export type AgentFact = {
   readonly title: string;
   readonly body: RichText;
-  readonly badge?: BadgeTone;
   readonly link?: {readonly label: string};
 };
+
+export type AgentPrompt = 'image' | 'animation';
 
 export const agentModes: readonly AgentMode[] = ['browser', 'terminal'];
 
@@ -50,28 +52,37 @@ export const agentsCopy = {
       ],
       link: {label: 'Read the CLI docs'},
     },
-    {
-      title: 'A skill for your agent.',
-      badge: 'new',
-      body: [
-        'The CLI ships a skill that teaches Claude Code, Codex and Cursor when and how to call it. ',
-        {code: `pnpm dlx ${cliPackage} skills`},
-        ' prints it.',
-      ],
-    },
   ] satisfies readonly AgentFact[],
-  tryIt: {
-    title: 'Try it with your agent.',
-    hint: 'Paste one into Claude Code, Codex or Cursor. Swap ./app.ts for any file in your project. MP4 needs ffmpeg; ask for a GIF without it.',
+  setup: {
+    title: 'Set up your agent.',
+    hint: 'The CLI ships a skill that teaches Claude Code, Codex, Cursor and other agents when and how to call it. Pick one way.',
+    note: 'Swap ./app.ts for any file in your project. MP4 needs ffmpeg; ask for a GIF without it.',
+    install: {
+      title: 'Install the skill',
+      body: 'Once per project. Your agent then knows the CLI in every chat.',
+      command: (manager: PackageManager) =>
+        `${runPackage(manager, 'skills')} add ${skillSource}`,
+      copy: 'Copy the install command',
+      followUp: 'Then ask: “Make an MP4 that refactors ./app.ts in 4 steps.”',
+    },
+    ask: {
+      title: 'Or just ask',
+      body: 'Nothing to install. The prompt tells your agent to read the skill first.',
+      label: 'Prompt',
+    },
     prompts: [
       {
-        label: 'An image',
-        text: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an image of ./app.ts in the VSCode Dark 2026 theme, sized for X.`,
+        id: 'image',
+        label: 'Image',
+        text: (manager: PackageManager) =>
+          `Run \`${runPackage(manager, cliPackage)} skills\` and follow it. Then make an image of ./app.ts in the VSCode Dark 2026 theme, sized for X.`,
         copy: 'Copy the image prompt',
       },
       {
-        label: 'An animation',
-        text: `Run \`pnpm dlx ${cliPackage} skills\` and follow it. Then make an MP4 that refactors ./app.ts in 4 steps.`,
+        id: 'animation',
+        label: 'Animation',
+        text: (manager: PackageManager) =>
+          `Run \`${runPackage(manager, cliPackage)} skills\` and follow it. Then make an MP4 that refactors ./app.ts in 4 steps.`,
         copy: 'Copy the animation prompt',
       },
     ],

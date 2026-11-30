@@ -4,16 +4,20 @@ import styles from './CommandText.module.css';
 
 type WordKind = 'bin' | 'run' | 'flag' | 'word';
 
-const runners = new Set(['pnpm', 'dlx']);
+const runners = new Set(['pnpm', 'dlx', 'npx']);
 
-function wordKind(word: string): WordKind {
-  if (word === cliPackage) return 'bin';
+function wordKind(word: string, bin: string): WordKind {
+  if (word === bin) return 'bin';
   if (runners.has(word)) return 'run';
   if (word.startsWith('-') || word === '|') return 'flag';
   return 'word';
 }
 
-export function CommandText(props: {command: string; class?: string}) {
+export function CommandText(props: {
+  command: string;
+  bin?: string;
+  class?: string;
+}) {
   const words = () => props.command.split(' ');
   return (
     <code
@@ -23,7 +27,10 @@ export function CommandText(props: {command: string; class?: string}) {
         {(word, index) => (
           <>
             {index() > 0 ? ' ' : ''}
-            <span class={styles.word} data-kind={wordKind(word)}>
+            <span
+              class={styles.word}
+              data-kind={wordKind(word, props.bin ?? cliPackage)}
+            >
               {word}
             </span>
           </>

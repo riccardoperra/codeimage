@@ -7,6 +7,7 @@ import {
   type CliCommand,
   cliCommands,
   cliCopy,
+  commandLine,
   initialCliCommand,
 } from '~/content/cli';
 import {sectionCopy} from '~/content/copy';
@@ -14,6 +15,8 @@ import {RichTextView} from '~/components/RichTextView/RichTextView';
 import styles from './Cli.module.css';
 import {CliOutput} from './CliOutput';
 import {CommandText} from '~/components/CommandText/CommandText';
+import {PackageManagerSwitch} from '~/components/PackageManagerSwitch/PackageManagerSwitch';
+import {packageManager} from '~/core/packageManager';
 
 type CommandRowProps = {
   entry: CliCommand;
@@ -23,6 +26,7 @@ type CommandRowProps = {
 
 function CommandRow(props: CommandRowProps) {
   const labelId = createUniqueId();
+  const line = () => commandLine(props.entry, packageManager());
   return (
     <li
       class={styles.command}
@@ -46,11 +50,8 @@ function CommandRow(props: CommandRowProps) {
         <span class={styles.prompt} aria-hidden="true">
           $
         </span>
-        <CommandText command={props.entry.command} class={styles.code} />
-        <CopyButton
-          text={props.entry.command}
-          label={cliCopy.copy(props.entry.label)}
-        />
+        <CommandText command={line()} class={styles.code} />
+        <CopyButton text={line()} label={cliCopy.copy(props.entry.label)} />
       </div>
     </li>
   );
@@ -70,13 +71,17 @@ export default function Cli() {
           role="region"
           aria-label={cliCopy.terminal}
         >
-          <div class={styles.head} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <span {...textStyleProps({size: 'caption', tone: 'hint'})}>
+          <div class={styles.head}>
+            <i aria-hidden="true" />
+            <i aria-hidden="true" />
+            <i aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              {...textStyleProps({size: 'caption', tone: 'hint'})}
+            >
               {cliCopy.shell}
             </span>
+            <PackageManagerSwitch class={styles.manager} />
           </div>
           <ol class={styles.commands} aria-label={cliCopy.commands}>
             <For each={cliCommands}>

@@ -1,0 +1,134 @@
+.setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-5);
+  margin-top: var(--cui-space-4);
+  padding: var(--cui-space-6);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cui-space-4);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-2);
+  max-width: 60ch;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cui-space-2);
+  font-size: var(--cui-font-size-lg);
+  font-weight: var(--cui-font-weight-semibold);
+  line-height: var(--cui-font-line-height-snug);
+}
+
+.manager {
+  flex: none;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cui-space-4);
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--cui-space-3);
+  min-width: 0;
+  padding-top: var(--cui-space-4);
+  border-top: var(--cui-border-width) solid var(--cui-border-divider);
+}
+
+.wayTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  font-size: var(--cui-font-size-md);
+  font-weight: var(--cui-font-weight-semibold);
+}
+
+.wayIndex {
+  display: inline-grid;
+  place-items: center;
+  width: var(--cui-space-5);
+  height: var(--cui-space-5);
+  border-radius: var(--cui-radius-full);
+  background: var(--cui-surface-input);
+  font-size: var(--cui-font-size-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--cui-text-muted);
+}
+
+.body {
+  text-wrap: pretty;
+}
+
+.promptSwitch {
+  align-self: flex-start;
+}
+
+.box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-3) var(--cui-space-2) var(--cui-space-3)
+    var(--cui-space-4);
+  background: var(--cui-surface-input);
+  border-radius: var(--cui-radius-md);
+  font-family: var(--cui-font-family-mono);
+  font-size: var(--cui-font-size-sm);
+  line-height: var(--cui-font-line-height-normal);
+}
+
+.dollar {
+  flex: none;
+  padding-top: var(--cui-space-1);
+  color: var(--cui-text-tertiary);
+  user-select: none;
+}
+
+.code,
+.prompt {
+  flex: 1;
+  min-width: 0;
+  padding-top: var(--cui-space-1);
+  font-size: inherit;
+}
+
+.code span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.prompt {
+  color: var(--cui-text-default);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .setup {
+    padding: var(--cui-space-5);
+  }
+
+  .head {
+    flex-direction: column;
+  }
+}

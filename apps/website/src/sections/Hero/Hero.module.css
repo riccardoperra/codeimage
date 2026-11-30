@@ -50,6 +50,15 @@
   color: var(--cui-action-brand-base);
 }
 
+.accentWord {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.accentChar {
+  display: inline-block;
+}
+
 .lede {
   margin-top: var(--cui-space-5);
   max-width: 38ch;
@@ -90,6 +99,11 @@
   .copy > .note {
     animation-delay: var(--cui-motion-duration-fast);
   }
+
+  .accentChar {
+    animation: accent-in 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(240ms + var(--i) * 32ms);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -102,6 +116,13 @@
   from {
     opacity: 0;
     transform: translateY(var(--rise, var(--cui-space-3)));
+  }
+}
+
+@keyframes accent-in {
+  from {
+    color: var(--cui-text-default);
+    transform: translateY(0.3em);
   }
 }
 

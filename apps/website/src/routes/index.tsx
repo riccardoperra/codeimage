@@ -80,13 +80,13 @@ function Home() {
           }
         />
         <Animate />
+        <Agents />
         <Looks />
         <Annotate editor={editor} commandMenu={commandMenu} />
         <NoHydration>
           <Export />
         </NoHydration>
         <Cli />
-        <Agents />
         <Faq />
         <CodeUi />
         <NoHydration>

@@ -35,6 +35,10 @@
   margin-left: var(--cui-space-2);
 }
 
+.manager {
+  margin-left: auto;
+}
+
 .commands {
   display: flex;
   flex-direction: column;
