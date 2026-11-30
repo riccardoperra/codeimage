@@ -36,7 +36,9 @@ const wanted: {
   readonly theme: EditorThemeId;
   readonly size: SocialSizeId;
   readonly file: string;
-} = {theme: 'dracula', size: 'x', file: 'fix.png'};
+  readonly bytes: number;
+  readonly ms: number;
+} = {theme: 'dracula', size: 'x', file: 'fix.png', bytes: 61556, ms: 136};
 
 const browser: Script = {
   mode: 'browser',
@@ -104,14 +106,14 @@ const agent: Script = {
       run: 700,
       rest: 250,
     },
-    {kind: 'command', command, effect: effects.none, run: 0, rest: 700},
+    {kind: 'command', command, effect: effects.none, run: 0, rest: 150},
     {
       kind: 'output',
       stream: 'stderr',
       text: 'stdin:9:29: stripe-access-token',
       effect: effects.none,
       run: 0,
-      rest: 160,
+      rest: 60,
     },
     {
       kind: 'output',
@@ -119,7 +121,7 @@ const agent: Script = {
       text: 'redacted 1 secret',
       effect: effects.none,
       run: 0,
-      rest: 800,
+      rest: 60,
     },
     {
       kind: 'output',
@@ -133,10 +135,23 @@ const agent: Script = {
           windowStyle: 'card',
           size: wanted.size,
         }),
-        effects.save({format: 'PNG', size: wanted.size, name: wanted.file}),
+        effects.save({
+          format: 'PNG',
+          size: wanted.size,
+          name: wanted.file,
+          ms: wanted.ms,
+        }),
       ),
       run: 0,
-      rest: 500,
+      rest: 60,
+    },
+    {
+      kind: 'output',
+      stream: 'stderr',
+      text: `codeimage: ${wanted.file} · ${wanted.bytes} B · ${wanted.ms} ms`,
+      effect: effects.none,
+      run: 0,
+      rest: 300,
     },
     {kind: 'exit', code: 0, effect: effects.none, run: 0, rest: 0},
   ],

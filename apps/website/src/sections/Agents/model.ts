@@ -15,6 +15,7 @@ export type SavedFile = {
   readonly format: 'PNG';
   readonly size: SocialSizeId;
   readonly name?: string;
+  readonly ms?: number;
 };
 
 export type DemoState = {
