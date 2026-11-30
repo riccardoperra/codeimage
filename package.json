@@ -44,6 +44,7 @@
     "libs:build:render": "pnpm --filter=@codeimage/render build",
     "libs:build:watch": "pnpm --filter \"{packages/**}\" --filter='!@codeimage/config' --parallel --aggregate-output build:watch",
     "kit:build": "pnpm --prefix=packages/kit build:kit",
+    "brand:build": "node scripts/brand/build.mjs",
     "lint": "node scripts/check-structure.mjs && node scripts/lint.mjs",
     "lint:tighten": "node scripts/lint.mjs --tighten",
     "format": "oxfmt",
