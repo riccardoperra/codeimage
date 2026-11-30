@@ -1,6 +1,6 @@
 import {badgeStyleProps, label as badgeLabelClass} from '@codeui/styles/badge';
 import {textStyleProps} from '@codeui/styles/text';
-import {For, type JSX} from 'solid-js';
+import {For, type JSX, onMount} from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {ArrowDownIcon, GitHubIcon} from '~/components/Icon/icons';
 import {heroCopy, sectionCopy} from '~/content/copy';
@@ -39,6 +39,15 @@ function AnimatedWords(props: {text: string; from?: number}) {
 }
 
 export function Hero(props: HeroProps) {
+  let title: HTMLHeadingElement | undefined;
+
+  onMount(() => {
+    const words = title?.getAnimations({subtree: true}) ?? [];
+    void Promise.allSettled(words.map(animation => animation.finished)).then(
+      () => props.editor.release(),
+    );
+  });
+
   return (
     <section
       id="top"
@@ -58,7 +67,7 @@ export function Hero(props: HeroProps) {
           <span class={badgeLabelClass}>{heroCopy.release}</span>
           <ArrowDownIcon class={styles.releaseIcon} />
         </a>
-        <h1 id="hero-title" class={styles.display}>
+        <h1 ref={title} id="hero-title" class={styles.display}>
           <span>{heroCopy.headline.first}</span>{' '}
           <span>
             <AnimatedWords text={heroCopy.headline.second} />{' '}

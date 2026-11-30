@@ -35,6 +35,7 @@ export type HeroEditor = {
   step(): 0 | 1;
   togglePlay(): void;
   autoplay(visible: boolean): void;
+  release(): void;
 };
 
 export const heroThemeIds: readonly EditorThemeId[] = [
@@ -103,6 +104,8 @@ export function createHeroEditor(
   });
   let timer: ReturnType<typeof setTimeout> | undefined;
   let looping = false;
+  let visible = false;
+  let released = false;
   let userControlled = false;
   onCleanup(() => clearTimeout(timer));
 
@@ -112,6 +115,16 @@ export function createHeroEditor(
     const then = playback[phase];
     if (then) timer = setTimeout(() => enter(then.next), then.wait());
     else if (looping) timer = setTimeout(() => enter('forward'), idleStep);
+  };
+
+  const sync = () => {
+    const next =
+      visible && released && !userControlled && !prefersReducedMotion();
+    if (next === looping) return;
+    looping = next;
+    if (state.play !== 'idle') return;
+    if (looping) enter('forward');
+    else clearTimeout(timer);
   };
 
   return {
@@ -145,13 +158,13 @@ export function createHeroEditor(
         state.play === 'idle' || state.play === 'back' ? 'forward' : 'back',
       );
     },
-    autoplay: visible => {
-      const next = visible && !userControlled && !prefersReducedMotion();
-      if (next === looping) return;
-      looping = next;
-      if (state.play !== 'idle') return;
-      if (looping) enter('idle');
-      else clearTimeout(timer);
+    autoplay: inView => {
+      visible = inView;
+      sync();
+    },
+    release: () => {
+      released = true;
+      sync();
     },
   };
 }
