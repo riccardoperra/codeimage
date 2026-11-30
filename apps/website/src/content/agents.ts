@@ -59,15 +59,25 @@ export const agentsCopy = {
     note: 'Swap ./app.ts for any file in your project. MP4 needs ffmpeg; ask for a GIF without it.',
     install: {
       title: 'Install the skill',
-      body: 'Once per project. Your agent then knows the CLI in every chat.',
+      body: [
+        'It asks which agents to set up, and whether to install in this project or for every project. Add ',
+        {code: '-g'},
+        ' to skip straight to every project.',
+      ] satisfies RichText,
       command: (manager: PackageManager) =>
         `${runPackage(manager, 'skills')} add ${skillSource}`,
       copy: 'Copy the install command',
-      followUp: 'Then ask: “Make an MP4 that refactors ./app.ts in 4 steps.”',
+      followUp: [
+        'Then ask for an image or a video, or type ',
+        {code: '/codeimage'},
+        ' in Claude Code.',
+      ] satisfies RichText,
     },
     ask: {
       title: 'Or just ask',
-      body: 'Nothing to install. The prompt tells your agent to read the skill first.',
+      body: [
+        'Nothing to install. The prompt has your agent read the skill first.',
+      ] satisfies RichText,
       label: 'Prompt',
     },
     prompts: [

@@ -7,6 +7,8 @@ import {Island} from '~/components/Island/Island';
 import {PackageManagerSwitch} from '~/components/PackageManagerSwitch/PackageManagerSwitch';
 import {SegmentedControl} from '~/components/SegmentedControl/SegmentedControl';
 import {type AgentPrompt, agentsCopy} from '~/content/agents';
+import {RichTextView} from '~/components/RichTextView/RichTextView';
+import type {RichText} from '~/content/richText';
 import {packageManager} from '~/core/packageManager';
 import styles from './Setup.module.css';
 
@@ -20,7 +22,7 @@ const promptOptions = copy.prompts.map(prompt => ({
 function Way(props: {
   index: number;
   title: string;
-  body: string;
+  body: RichText;
   children: JSX.Element;
 }) {
   return (
@@ -32,7 +34,7 @@ function Way(props: {
         {props.title}
       </h4>
       <p {...textStyleProps({size: 'sm', tone: 'muted', class: styles.body})}>
-        {props.body}
+        <RichTextView text={props.body} codeClass={styles.inline} />
       </p>
       {props.children}
     </li>
@@ -51,7 +53,7 @@ function InstallWay() {
         <CopyButton text={command()} label={copy.install.copy} />
       </div>
       <p {...textStyleProps({size: 'sm', tone: 'hint'})}>
-        {copy.install.followUp}
+        <RichTextView text={copy.install.followUp} codeClass={styles.inline} />
       </p>
     </Way>
   );
