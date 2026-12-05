@@ -36,12 +36,6 @@ export default function CodeUi() {
   return (
     <Section
       {...sectionHeading(copy)}
-      heading={
-        <span class={styles.heading}>
-          <span>{copy.heading}</span>
-          <Badge tone="beta" size="md" class={styles.headingBadge} />
-        </span>
-      }
       lead={<RichTextView text={codeUiCopy.lead} codeClass={styles.inline} />}
     >
       <div class={styles.kit}>

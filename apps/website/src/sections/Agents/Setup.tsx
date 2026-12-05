@@ -87,10 +87,10 @@ export function Setup() {
     <Island as="aside" class={styles.setup} aria-labelledby="agents-setup">
       <div class={styles.head}>
         <div class={styles.intro}>
-          <h3 id="agents-setup" class={styles.title}>
-            {copy.title}
+          <div class={styles.title}>
+            <h3 id="agents-setup">{copy.title}</h3>
             <Badge tone="new" />
-          </h3>
+          </div>
           <p {...textStyleProps({size: 'sm', tone: 'muted'})}>{copy.hint}</p>
         </div>
         <PackageManagerSwitch class={styles.manager} />
