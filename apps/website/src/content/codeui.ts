@@ -18,7 +18,7 @@ export const codeUiCopy = {
     {code: '@codeui/solid'},
     ' has the components for Solid 2. ',
     {code: '@codeui/styles'},
-    ' is the same design as plain CSS, for any framework. Expect changes before 1.0.',
+    ' is the same design as plain CSS, for any framework. Expect breaking changes before 1.0.',
   ] satisfies RichText,
   packages: [
     {name: '@codeui/solid', tag: 'Solid 2'},

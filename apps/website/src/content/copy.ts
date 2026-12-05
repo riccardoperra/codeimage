@@ -151,7 +151,7 @@ export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {
 };
 
 export const closingCopy = {
-  heading: 'Your next snippet is one paste away.',
+  heading: 'Try it with your own code.',
   cta: 'Open the editor',
   note: 'Free and open source. No account needed.',
 } as const;

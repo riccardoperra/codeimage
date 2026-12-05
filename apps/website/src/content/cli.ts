@@ -147,7 +147,9 @@ export const commandLine = (entry: CliCommand, manager: PackageManager) =>
 export const cliCopy = {
   lead: [
     {code: 'codeimage'},
-    ' renders in Node 24 with no browser, using the presets you saved in the web app. Secrets are redacted by default.',
+    ' renders in Node 24 with no browser and redacts secrets by default. Copy a preset from the web app as JSON and pass it with ',
+    {code: '--preset'},
+    '.',
   ] satisfies RichText,
   terminal: 'Terminal',
   shell: 'zsh',

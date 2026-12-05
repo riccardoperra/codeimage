@@ -34,7 +34,10 @@ export const looksCopy = {
       body: 'TypeScript, Python, Rust, Go, SQL and 25 more.',
     },
     {title: 'Several files in one image.', body: 'Tabs, as in your editor.'},
-    {title: 'Presets.', body: 'Save a look and apply it to the next snippet.'},
+    {
+      title: 'Presets.',
+      body: 'Save the theme, background, window and font as a preset. Apply it to the next snippet, or copy it as JSON for the CLI.',
+    },
     {
       title: 'Your snippets, saved.',
       body: 'Sign in to keep projects and open them from any device.',

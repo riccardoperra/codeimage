@@ -82,11 +82,11 @@ export const annotateCopy = {
   },
   sizes: {
     title: 'Sized for the feed.',
-    body: 'Pick X, LinkedIn, Square or Open Graph. The whole window is fitted inside that exact size, so nothing is cropped when you post.',
+    body: 'Pick X, LinkedIn, Square or Open Graph. CodeImage fits the whole window inside that size, so nothing is cropped when you post.',
   },
   signature: {
     title: 'Sign your work.',
-    body: 'Put your handle on the image as Minimal, Pill or Card. It is saved with your presets.',
+    body: 'Put your handle on the image as Minimal, Pill or Card. Presets keep it.',
     stylesLabel: 'Signature styles',
     sample: {initials: 'RP', handle: '@riccardoperra'},
     example: {initials: 'Y', handle: '@you'},
@@ -98,7 +98,7 @@ export const annotateCopy = {
   },
   secrets: {
     title: 'Secrets check.',
-    body: 'API keys and tokens are flagged before you export, and redacted in one click.',
+    body: 'CodeImage flags API keys and tokens before you export. Redact them in one click.',
     warning: (kind: string) => `Looks like ${kind}`,
     redacted: 'Redacted',
     visible: (count: number) =>

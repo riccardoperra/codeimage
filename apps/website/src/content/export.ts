@@ -3,7 +3,7 @@ export const exportCopy = {
     before: '2.0 adds ',
     link: 'Takumi',
     after:
-      ', a new export engine. The same engine draws the image in the web app and in the CLI, so a preset gives the same picture in both places.',
+      ', a new export engine. It draws the image in both the web app and the CLI, so one preset gives the same picture in each.',
   },
   linkHint: 'opens in a new tab',
   figure:
@@ -19,8 +19,8 @@ export const exportCopy = {
       body: 'Text is exported as vector paths, so the file opens in Figma, Illustrator or Keynote with no missing fonts and scales to any size.',
     },
     {
-      title: 'A safety net.',
-      body: 'If Takumi cannot draw a snippet, the classic export takes over.',
+      title: 'The classic export as a fallback.',
+      body: 'If Takumi cannot draw a snippet, the classic export draws it instead.',
     },
   ],
   formats: {
