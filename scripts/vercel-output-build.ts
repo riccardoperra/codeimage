@@ -8,7 +8,10 @@ const ENABLE_VERCEL_BUILD = true;
 /**
  * Generate a .vercel/output folder with the static assets from the generated build.
  */
-export function withStaticVercelPreview(options?: {folder: string}): Plugin {
+export function withStaticVercelPreview(options?: {
+  folder: string;
+  redirects?: Readonly<Record<string, string>>;
+}): Plugin {
   let config: ResolvedConfig;
   let command: ConfigEnv['command'];
 
@@ -19,6 +22,11 @@ export function withStaticVercelPreview(options?: {folder: string}): Plugin {
   const configuration = {
     version: 3,
     routes: [
+      ...Object.entries(options?.redirects ?? {}).map(([from, to]) => ({
+        src: `^${from.replaceAll('.', '\\.')}$`,
+        status: 308,
+        headers: {Location: to},
+      })),
       {
         handle: 'filesystem',
       },

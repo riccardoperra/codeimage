@@ -6,7 +6,13 @@ import {CommandMenuTrigger} from '~/components/CommandMenu/CommandMenuTrigger';
 import {createCommandMenu} from '~/components/CommandMenu/createCommandMenu';
 import {metaCopy, studioCopy} from '~/content/copy';
 import {faqJsonLd} from '~/content/faq';
-import {ogImageUrl, websiteUrl} from '~/core/constants';
+import {
+  cliNpmUrl,
+  editorUrl,
+  ogImageUrl,
+  repositoryUrl,
+  websiteUrl,
+} from '~/core/constants';
 import {loadRepositoryStars} from '~/core/repositoryStats';
 import {createHeroEditor} from '~/sections/Hero/heroEditor';
 import {Hero} from '~/sections/Hero/Hero';
@@ -29,8 +35,13 @@ const softwareApplication = {
   '@type': 'SoftwareApplication',
   name: metaCopy.siteName,
   url: websiteUrl,
+  description: metaCopy.description,
+  image: ogImageUrl,
+  installUrl: editorUrl,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web',
+  author: {'@type': 'Person', name: metaCopy.author},
+  sameAs: [repositoryUrl, cliNpmUrl],
   offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
   license: 'https://opensource.org/licenses/MIT',
 };
@@ -46,10 +57,14 @@ export const Route = createFileRoute('/')({
       {property: 'og:title', content: metaCopy.title},
       {property: 'og:description', content: metaCopy.description},
       {property: 'og:image', content: ogImageUrl},
+      {property: 'og:image:width', content: String(metaCopy.ogImageWidth)},
+      {property: 'og:image:height', content: String(metaCopy.ogImageHeight)},
+      {property: 'og:image:alt', content: metaCopy.ogImageAlt},
       {name: 'twitter:card', content: 'summary_large_image'},
       {name: 'twitter:title', content: metaCopy.title},
       {name: 'twitter:description', content: metaCopy.description},
       {name: 'twitter:image', content: ogImageUrl},
+      {name: 'twitter:image:alt', content: metaCopy.ogImageAlt},
       {'script:ld+json': softwareApplication},
       {'script:ld+json': faqJsonLd},
     ],

@@ -41,6 +41,11 @@ export const metaCopy = {
   title: 'CodeImage · Beautify your code screenshots, and animate them',
   description:
     'Paste a snippet. Pick a theme, mark the lines that matter, and export an image or a video at the size X, LinkedIn and your README expect. Free and open source.',
+  author: 'Riccardo Perra',
+  ogImageAlt:
+    'CodeImage. Beautify your code screenshots. And now, animate them. Beside the headline, a TypeScript snippet in a dark editor window on a gradient background.',
+  ogImageWidth: 2400,
+  ogImageHeight: 1260,
 } as const;
 
 export const navCopy = {
@@ -154,6 +159,10 @@ export const closingCopy = {
 export const footerCopy = {
   copyright: '© 2026 Riccardo Perra',
   label: 'Footer',
+  editor: 'Open the editor',
+  signIn: 'Sign in',
+  cli: 'CLI on npm',
+  codeUi: 'CodeUI docs',
   github: 'GitHub',
   issues: 'Issues and feedback',
   releases: 'Releases',

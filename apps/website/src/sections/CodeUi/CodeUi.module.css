@@ -97,8 +97,10 @@
   color: var(--cui-text-tertiary);
 }
 
-.github {
-  align-self: flex-start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cui-space-3);
 }
 
 @media (max-width: 1199px) {

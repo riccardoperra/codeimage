@@ -4,15 +4,23 @@ import {Button} from '~/components/Button/Button';
 import {footerCopy} from '~/content/copy';
 import {
   betterCommentsForGitHubUrl,
+  cliNpmUrl,
+  codeUiDocsUrl,
+  editorUrl,
   issuesUrl,
   releasesUrl,
   repositoryUrl,
+  signInUrl,
 } from '~/core/constants';
 import {publicAsset} from '~/core/publicAsset';
 import layout from '~/styles/layout.module.css';
 import styles from './Footer.module.css';
 
 const links = [
+  {label: footerCopy.editor, href: editorUrl},
+  {label: footerCopy.signIn, href: signInUrl},
+  {label: footerCopy.cli, href: cliNpmUrl},
+  {label: footerCopy.codeUi, href: codeUiDocsUrl},
   {label: footerCopy.github, href: repositoryUrl},
   {label: footerCopy.issues, href: issuesUrl},
   {label: footerCopy.releases, href: releasesUrl},

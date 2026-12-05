@@ -44,6 +44,7 @@ export const codeUiCopy = {
     {code: '@codeui/styles'},
     '.',
   ] satisfies RichText,
+  docs: 'Read the CodeUI docs',
   github: 'CodeUI on GitHub',
   specimen: {
     label: 'CodeUI components',

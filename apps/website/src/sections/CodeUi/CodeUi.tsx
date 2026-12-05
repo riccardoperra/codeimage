@@ -8,7 +8,7 @@ import {GitHubIcon} from '~/components/Icon/icons';
 import {Section, sectionHeading} from '~/components/Section/Section';
 import {codeUiCopy} from '~/content/codeui';
 import {sectionCopy} from '~/content/copy';
-import {codeUiUrl} from '~/core/constants';
+import {codeUiDocsUrl, codeUiUrl} from '~/core/constants';
 import {RichTextView} from '~/components/RichTextView/RichTextView';
 import styles from './CodeUi.module.css';
 import {Specimen} from './Specimen';
@@ -74,16 +74,15 @@ export default function CodeUi() {
           <p {...textStyleProps({size: 'md', tone: 'muted'})}>
             <RichTextView text={codeUiCopy.proof} codeClass={styles.inline} />
           </p>
-          <Button
-            href={codeUiUrl}
-            external
-            size="md"
-            variant="secondary"
-            class={styles.github}
-          >
-            <GitHubIcon />
-            {codeUiCopy.github}
-          </Button>
+          <div class={styles.actions}>
+            <Button href={codeUiDocsUrl} external size="md" variant="primary">
+              {codeUiCopy.docs}
+            </Button>
+            <Button href={codeUiUrl} external size="md" variant="secondary">
+              <GitHubIcon />
+              {codeUiCopy.github}
+            </Button>
+          </div>
         </div>
         <Specimen />
       </div>
