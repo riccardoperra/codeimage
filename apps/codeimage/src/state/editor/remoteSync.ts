@@ -9,7 +9,19 @@ type Timer = ReturnType<typeof setTimeout>;
 interface SaveLane {
   indicator?: Timer;
   save?: Timer;
-  tail?: Promise<void>;
+  write: () => void;
+}
+
+const writeTails = new Map<string, Promise<unknown>>();
+
+function enqueueWrite(id: string, write: () => Promise<unknown>) {
+  const tail = Promise.resolve(writeTails.get(id))
+    .then(write)
+    .catch(() => undefined);
+  writeTails.set(id, tail);
+  void tail.then(() => {
+    if (writeTails.get(id) === tail) writeTails.delete(id);
+  });
 }
 
 export function createRemoteSaves<T>(
@@ -23,27 +35,30 @@ export function createRemoteSaves<T>(
   function schedule(state: T) {
     const id = project.id();
     if (disposed || !id || !project.loggedIn() || project.readOnly()) return;
-    const lane = lanes.get(id) ?? {};
+    const previous = lanes.get(id);
+    clearTimeout(previous?.indicator);
+    clearTimeout(previous?.save);
+    const lane: SaveLane = {
+      write: () => enqueueWrite(id, () => save(id, state)),
+    };
     lanes.set(id, lane);
-    clearTimeout(lane.indicator);
     lane.indicator = setTimeout(() => {
       if (project.id() === id) setPending(true);
-      clearTimeout(lane.save);
       lane.save = setTimeout(() => {
+        lanes.delete(id);
+        lane.write();
         if (project.id() === id) setPending(false);
-        const write = async () => {
-          if (!disposed) await save(id, state);
-        };
-        lane.tail = (lane.tail?.then(write) ?? write()).catch(() => {});
       }, 3000);
     }, 150);
   }
 
   function dispose() {
     disposed = true;
+    const loggedIn = project.loggedIn();
     for (const lane of lanes.values()) {
       clearTimeout(lane.indicator);
       clearTimeout(lane.save);
+      if (loggedIn) lane.write();
     }
     lanes.clear();
   }
