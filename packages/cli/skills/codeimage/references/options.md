@@ -79,7 +79,7 @@ Each file becomes a tab. With no files, or with `-`, the command reads stdin.
 
 ## Themes for `--theme`
 
-`fleetDark`, `vesper`, `tanstackDark`, `tanstackLight`, `vsCodeDark2026`, `vsCodeLight2026`, `xCodeDark`, `nightOwlTheme`, `githubDark`, `githubDarkDimmed`, `dracula`, `xCodeLight`, `materialOcean`, `synthwave84`, `poimandres`, `materialVolcano`, `oneDark`, `panda`, `aura`, `oneLight`, `materialPalenight`, `githubLight`, `moonlight`, `vitesseDark`, `duotoneSea`, `duotoneDark`, `shadeOfPurple`, `coldarkCold`, `coldarkDark`, `materialLightTheme`, `catppuccinMocha`, `catppuccinLatte`, `tokyoNight`, `tokyoNightLight`, `rosePine`, `rosePineDawn`, `kanagawa`, `gruvboxMaterialDark`, `nord`, `ayuMirage`, `ayuLight`, `vitesseLight`, `vsCodeDarkTheme`
+`fleetDark`, `tanstackDark`, `vsCodeDark2026`, `catppuccinMocha`, `tokyoNight`, `vesper`, `rosePine`, `githubDark`, `kanagawa`, `dracula`, `oneDark`, `nightOwlTheme`, `gruvboxMaterialDark`, `nord`, `ayuMirage`, `poimandres`, `vitesseDark`, `synthwave84`, `aura`, `githubDarkDimmed`, `panda`, `moonlight`, `materialPalenight`, `materialOcean`, `materialVolcano`, `xCodeDark`, `shadeOfPurple`, `duotoneDark`, `duotoneSea`, `coldarkDark`, `tanstackLight`, `vsCodeLight2026`, `githubLight`, `catppuccinLatte`, `rosePineDawn`, `tokyoNightLight`, `vitesseLight`, `ayuLight`, `oneLight`, `xCodeLight`, `materialLightTheme`, `coldarkCold`, `vsCodeDarkTheme`
 
 ## Languages for `--lang`
 
