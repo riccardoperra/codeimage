@@ -7,6 +7,10 @@ export const nightOwlTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Night Owl',
+    author: {
+      name: 'Sarah Drasner',
+      url: 'https://github.com/sdras/night-owl-vscode-theme',
+    },
     previewBackground:
       'linear-gradient(140deg, rgb(9, 171, 241), rgb(5, 105, 148), rgb(4, 84, 118), rgb(6, 119, 167))',
     terminal: {

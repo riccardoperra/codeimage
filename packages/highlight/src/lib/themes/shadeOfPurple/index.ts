@@ -7,6 +7,10 @@ export const shadeOfPurpleTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Shades Of Purple',
+    author: {
+      name: 'Ahmad Awais',
+      url: 'https://github.com/ahmadawais/shades-of-purple-vscode',
+    },
     previewBackground: `#8663ed`,
     terminal: {
       accent: '#FF9D00',

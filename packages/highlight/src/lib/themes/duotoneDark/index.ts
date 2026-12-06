@@ -7,6 +7,10 @@ export const duotoneDarkTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Duotone Dark',
+    author: {
+      name: 'Simurai',
+      url: 'https://simurai.com/projects/2016/01/01/duotone-themes',
+    },
     previewBackground: palette.salmon,
     terminal: {
       accent: '#ffcc99',

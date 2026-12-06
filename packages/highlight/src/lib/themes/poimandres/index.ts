@@ -7,6 +7,10 @@ export const poimandresTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Poimandres',
+    author: {
+      name: 'Paul Henschel',
+      url: 'https://github.com/drcmda/poimandres-theme',
+    },
     previewBackground:
       'linear-gradient(140deg, rgb(165, 142, 251), rgb(65, 206, 189))',
     terminal: {

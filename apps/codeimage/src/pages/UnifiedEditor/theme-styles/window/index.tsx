@@ -2,6 +2,7 @@ import {For} from 'solid-js';
 import {ThemeSwatch} from '../../ThemeSwatch';
 import type {ThemeListProps} from '../ThemePicker';
 import {ModeIcon} from '../ModeIcon';
+import {ThemeOption} from '../ThemeOption';
 import * as picker from '../picker.css';
 import * as styles from './window.css';
 
@@ -10,7 +11,11 @@ export function WindowList(props: ThemeListProps) {
     <div class={styles.grid}>
       <For each={props.browser.themes()}>
         {theme => (
-          <button class={styles.item} {...props.browser.optionProps(theme)}>
+          <ThemeOption
+            theme={theme}
+            browser={props.browser}
+            class={styles.item}
+          >
             <span class={`${picker.mark} ${styles.swatch}`}>
               <ThemeSwatch
                 theme={theme}
@@ -24,7 +29,7 @@ export function WindowList(props: ThemeListProps) {
               <span class={picker.name}>{theme.name}</span>
               <ModeIcon dark={theme.dark} />
             </span>
-          </button>
+          </ThemeOption>
         )}
       </For>
     </div>

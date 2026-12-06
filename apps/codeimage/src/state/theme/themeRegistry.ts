@@ -12,9 +12,9 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.fleetDarkTheme),
   },
   {
-    id: 'vsCodeDarkTheme',
+    id: 'tanstackDark',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.vsCodeDarkTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.tanstackDarkTheme),
   },
   {
     id: 'vsCodeDark2026',
@@ -22,19 +22,24 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
       import('@codeimage/highlight/themes').then(m => m.vsCodeDark2026Theme),
   },
   {
-    id: 'vsCodeLight2026',
-    load: () =>
-      import('@codeimage/highlight/themes').then(m => m.vsCodeLight2026Theme),
+    id: 'catppuccinMocha',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.catppuccinMochaTheme),
   },
   {
-    id: 'xCodeDark',
+    id: 'tokyoNight',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.xCodeDarkTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.tokyoNightTheme),
   },
   {
-    id: 'nightOwlTheme',
+    id: 'vesper',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.nightOwlTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.vesperTheme),
+  },
+  {
+    id: 'rosePine',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.rosePineTheme),
   },
   {
     id: 'githubDark',
@@ -42,9 +47,9 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.githubDarkTheme),
   },
   {
-    id: 'githubDarkDimmed',
+    id: 'kanagawa',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.githubDarkDimmedTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.kanagawaTheme),
   },
   {
     id: 'dracula',
@@ -52,19 +57,29 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.draculaTheme),
   },
   {
-    id: 'xCodeLight',
+    id: 'oneDark',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.xCodeLightTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.oneDarkTheme),
   },
   {
-    id: 'materialOcean',
+    id: 'nightOwlTheme',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.materialOceanTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.nightOwlTheme),
   },
   {
-    id: 'synthwave84',
+    id: 'gruvboxMaterialDark',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.synthwave84Theme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.gruvboxMaterialDarkTheme),
+  },
+  {
+    id: 'nord',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.nordTheme),
+  },
+  {
+    id: 'ayuMirage',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.ayuMirageTheme),
   },
   {
     id: 'poimandres',
@@ -72,19 +87,14 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.poimandresTheme),
   },
   {
-    id: 'materialVolcano',
+    id: 'vitesseDark',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.materialVolcanoTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.vitesseDarkTheme),
   },
   {
-    id: 'oneDark',
+    id: 'synthwave84',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.oneDarkTheme),
-  },
-  {
-    id: 'panda',
-    // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.pandaTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.synthwave84Theme),
   },
   {
     id: 'aura',
@@ -92,19 +102,14 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.auraTheme),
   },
   {
-    id: 'oneLight',
+    id: 'githubDarkDimmed',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.lightTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.githubDarkDimmedTheme),
   },
   {
-    id: 'materialPalenight',
+    id: 'panda',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.materialPalenightTheme),
-  },
-  {
-    id: 'githubLight',
-    // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.githubLightTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.pandaTheme),
   },
   {
     id: 'moonlight',
@@ -112,19 +117,24 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.moonlightTheme),
   },
   {
-    id: 'vitesseDark',
+    id: 'materialPalenight',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.vitesseDarkTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.materialPalenightTheme),
   },
   {
-    id: 'duotoneSea',
+    id: 'materialOcean',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.duotoneSeaTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.materialOceanTheme),
   },
   {
-    id: 'duotoneDark',
+    id: 'materialVolcano',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.duotoneDarkTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.materialVolcanoTheme),
+  },
+  {
+    id: 'xCodeDark',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.xCodeDarkTheme),
   },
   {
     id: 'shadeOfPurple',
@@ -132,9 +142,14 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.shadeOfPurpleTheme),
   },
   {
-    id: 'coldarkCold',
+    id: 'duotoneDark',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.coldarkColdTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.duotoneDarkTheme),
+  },
+  {
+    id: 'duotoneSea',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.duotoneSeaTheme),
   },
   {
     id: 'coldarkDark',
@@ -142,8 +157,68 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.coldarkDarkTheme),
   },
   {
+    id: 'tanstackLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.tanstackLightTheme),
+  },
+  {
+    id: 'vsCodeLight2026',
+    load: () =>
+      import('@codeimage/highlight/themes').then(m => m.vsCodeLight2026Theme),
+  },
+  {
+    id: 'githubLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.githubLightTheme),
+  },
+  {
+    id: 'catppuccinLatte',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.catppuccinLatteTheme),
+  },
+  {
+    id: 'rosePineDawn',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.rosePineDawnTheme),
+  },
+  {
+    id: 'tokyoNightLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.tokyoNightLightTheme),
+  },
+  {
+    id: 'vitesseLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.vitesseLightTheme),
+  },
+  {
+    id: 'ayuLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.ayuLightTheme),
+  },
+  {
+    id: 'oneLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.lightTheme),
+  },
+  {
+    id: 'xCodeLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.xCodeLightTheme),
+  },
+  {
     id: 'materialLightTheme',
     // prettier-ignore
     load: () => import('@codeimage/highlight/themes').then(m => m.materialLightTheme),
+  },
+  {
+    id: 'coldarkCold',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.coldarkColdTheme),
+  },
+  {
+    id: 'vsCodeDarkTheme',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.vsCodeDarkTheme),
   },
 ];

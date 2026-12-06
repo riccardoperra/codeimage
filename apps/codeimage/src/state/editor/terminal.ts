@@ -27,7 +27,7 @@ export function getInitialTerminalState(): TerminalState {
     showWatermark: true,
     showGlassReflection: false,
     borderType: 'glass',
-    surface: 'solid',
+    surface: 'wash',
     opacity: 100,
     alternativeTheme: false,
   };

@@ -10,8 +10,8 @@ import type {Stage} from '../stage';
 import {AaList} from './aa-list';
 import type {ThemeBrowser} from './browser';
 import {createThemeBrowser} from './browser';
-import {OrbList} from './orb';
 import * as styles from './picker.css';
+import {ThemeWashToggle} from './ThemeWashToggle';
 import type {ThemeStyleId} from './style';
 import {WindowList} from './window';
 
@@ -21,7 +21,6 @@ export interface ThemeListProps {
 }
 
 const LISTS: Record<ThemeStyleId, Component<ThemeListProps>> = {
-  orb: OrbList,
   aa: AaList,
   window: WindowList,
 };
@@ -72,6 +71,7 @@ export function ThemePicker(props: ThemePickerProps) {
       data-theme-style={props.style}
       data-cui-density={props.touchDensity ? 'touch' : undefined}
     >
+      <ThemeWashToggle model={props.model} />
       <div class={styles.tools}>
         <div
           class={styles.search}

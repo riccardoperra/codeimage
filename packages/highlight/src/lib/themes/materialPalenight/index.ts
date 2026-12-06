@@ -7,6 +7,10 @@ export const materialPalenightTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Material Palenight',
+    author: {
+      name: 'Mattia Astorino',
+      url: 'https://github.com/material-theme/vsc-material-theme',
+    },
     previewBackground: 'linear-gradient(135deg, #54D2EF 0%, #2AA6DA 100%)',
     terminal: {
       accent: '#c792ea',

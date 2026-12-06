@@ -19,10 +19,14 @@ export const [terminalTheme, terminalVars] = createTheme({
   tabTextColor: 'unset',
 });
 
-const glassBorderDark = `0 0 0 1px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0,0,0,.90), inset 0 0 0 1.5px rgba(255, 255, 255, 0.4)`;
-const glassBorderLight = `0 0 15px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.1), 0 0 0 1px rgb(0,0,0,.05), inset 0 0 0 1px rgba(255, 255, 255, 0.15)`;
+const glassBorderDark = `0 0 0 1px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0,0,0,.90)`;
+const glassBorderLight = `0 0 15px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.1), 0 0 0 1px rgb(0,0,0,.05)`;
+const glassEdgeDark = `inset 0 0 0 1.5px rgba(255, 255, 255, 0.4)`;
+const glassEdgeLight = `inset 0 0 0 1px rgba(255, 255, 255, 0.15)`;
 
 const glassBorderVar = createVar();
+const glassEdgeVar = createVar();
+const edgeVar = createVar();
 
 export const wrapper = style([
   terminalTheme,
@@ -44,19 +48,22 @@ export const wrapper = style([
         vars: {
           [terminalVars.headerColor]: `255, 255, 255`,
           [glassBorderVar]: glassBorderLight,
+          [glassEdgeVar]: glassEdgeLight,
         },
       },
       '&[data-codeimage-frame-mode=dark]': {
         vars: {
           [glassBorderVar]: glassBorderDark,
+          [glassEdgeVar]: glassEdgeDark,
           [terminalVars.headerColor]: `0, 0, 0`,
         },
       },
       '&[data-custom-border=hairline]': {
-        boxShadow: `0 0 0 1px ${windowVars.ink14}, inset 0 1px 0 ${windowVars.ink08}, ${terminalVars.boxShadow}`,
+        vars: {[edgeVar]: `inset 0 1px 0 ${windowVars.ink08}`},
+        boxShadow: `0 0 0 1px ${windowVars.ink14}, ${terminalVars.boxShadow}`,
       },
       '&[data-custom-border=glass]': {
-        vars: {'--codeimage-line-border': '1.5px'},
+        vars: {'--codeimage-line-border': '1.5px', [edgeVar]: glassEdgeVar},
         boxShadow: `${glassBorderVar}, ${terminalVars.boxShadow}`,
       },
     },
@@ -69,8 +76,18 @@ export const wrapper = style([
 export const wash = style({
   position: 'absolute',
   inset: 0,
+  zIndex: 20,
   pointerEvents: 'none',
   backgroundImage: `radial-gradient(120% 90% at 0% 0%, ${windowVars.accent22} 0%, rgba(0, 0, 0, 0) 55%), radial-gradient(90% 80% at 100% 100%, ${windowVars.accent14} 0%, rgba(0, 0, 0, 0) 60%)`,
+});
+
+export const edge = style({
+  position: 'absolute',
+  inset: 0,
+  zIndex: 30,
+  borderRadius: 'inherit',
+  pointerEvents: 'none',
+  boxShadow: fallbackVar(edgeVar, 'none'),
 });
 
 export const content = style({
@@ -85,7 +102,7 @@ export const content = style({
   paddingInlineEnd: 'var(--codeimage-content-inset)',
 
   selectors: {
-    [`[data-surface=wash] &`]: {zIndex: 1},
+    [`[data-surface=wash] &`]: {zIndex: 21},
     [`[data-lite=true] &`]: {
       vars: {'--codeimage-content-inset': themeVars.spacing['2']},
       paddingBottom: themeVars.spacing['2'],

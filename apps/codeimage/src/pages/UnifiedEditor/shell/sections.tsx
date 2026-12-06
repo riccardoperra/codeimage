@@ -475,6 +475,37 @@ export function createSettingSections(model: EditorControlsModel) {
         ],
       },
       {
+        title: t('editor.themePicker'),
+        rows: [
+          {
+            id: 'theme-cards' as const,
+            title: t('editor.themeCards'),
+            description: () => t('editor.themeCardsHint'),
+            wide: true,
+            control: () => (
+              <Show when={theme()}>
+                {current => (
+                  <ChoiceCards
+                    label={t('editor.themeCards')}
+                    options={THEME_CARDS.map(option => ({
+                      ...option,
+                      name: t(option.name),
+                      hint: t(option.hint),
+                    }))}
+                    value={preferences.themeCards()}
+                    default={DEFAULT_CARDS}
+                    onChange={preferences.setThemeCards}
+                    preview={option => (
+                      <ThemeCardsPreview style={option.id} theme={current()} />
+                    )}
+                  />
+                )}
+              </Show>
+            ),
+          },
+        ],
+      },
+      {
         title: t('editor.sidebar'),
         rows: [
           {
@@ -679,37 +710,6 @@ export function createSettingSections(model: EditorControlsModel) {
                   />
                 )}
               />
-            ),
-          },
-        ],
-      },
-      {
-        title: t('editor.themePicker'),
-        rows: [
-          {
-            id: 'theme-cards' as const,
-            title: t('editor.themeCards'),
-            description: () => t('editor.themeCardsHint'),
-            wide: true,
-            control: () => (
-              <Show when={theme()}>
-                {current => (
-                  <ChoiceCards
-                    label={t('editor.themeCards')}
-                    options={THEME_CARDS.map(option => ({
-                      ...option,
-                      name: t(option.name),
-                      hint: t(option.hint),
-                    }))}
-                    value={preferences.themeCards()}
-                    default={DEFAULT_CARDS}
-                    onChange={preferences.setThemeCards}
-                    preview={option => (
-                      <ThemeCardsPreview style={option.id} theme={current()} />
-                    )}
-                  />
-                )}
-              </Show>
             ),
           },
         ],

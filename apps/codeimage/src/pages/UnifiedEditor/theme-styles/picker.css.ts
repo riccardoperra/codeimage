@@ -167,3 +167,54 @@ export const modeIcon = style({
   flex: 'none',
   color: themeVars.dynamicColors.descriptionTextColor,
 });
+
+export const author = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: themeVars.spacing['1'],
+  fontSize: themeVars.fontSize.xs,
+  color: themeVars.dynamicColors.descriptionTextColor,
+});
+
+export const authorName = style({
+  fontSize: themeVars.fontSize.sm,
+  fontWeight: themeVars.fontWeight.medium,
+  color: themeVars.dynamicColors.panel.textColor,
+});
+
+export const authorLink = style({
+  color: 'inherit',
+  textDecoration: 'none',
+  selectors: {
+    '&:hover': {
+      color: themeVars.dynamicColors.panel.textColor,
+      textDecoration: 'underline',
+    },
+  },
+});
+
+export const wash = style({
+  flex: 'none',
+  display: 'grid',
+  gridTemplateColumns: '1fr auto',
+  alignItems: 'center',
+  gap: themeVars.spacing['3'],
+});
+
+export const washText = style({
+  display: 'flex',
+  flexDirection: 'column',
+  minWidth: 0,
+});
+
+export const washLabel = style({
+  fontSize: themeVars.fontSize.sm,
+  fontWeight: themeVars.fontWeight.medium,
+  color: themeVars.dynamicColors.panel.textColor,
+});
+
+export const washHint = style({
+  fontSize: themeVars.fontSize.xs,
+  lineHeight: 1.4,
+  color: themeVars.dynamicColors.descriptionTextColor,
+});

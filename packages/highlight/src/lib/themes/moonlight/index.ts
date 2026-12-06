@@ -7,6 +7,10 @@ export const moonlightTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Moonlight',
+    author: {
+      name: 'Atomiks',
+      url: 'https://github.com/atomiks/moonlight-vscode-theme',
+    },
     previewBackground: `linear-gradient(135deg, #6a3cc0 0%, #240573 100%)`,
     terminal: {
       accent: '#c5a0eb',

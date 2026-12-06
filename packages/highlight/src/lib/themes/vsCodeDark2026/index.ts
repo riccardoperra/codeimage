@@ -7,6 +7,7 @@ export const vsCodeDark2026Theme = createTheme({
   properties: {
     darkMode: true,
     label: 'VSCode Dark 2026',
+    author: {name: 'Microsoft', url: 'https://github.com/microsoft/vscode'},
     previewBackground: 'linear-gradient(135deg, #3994BC 0%, #d2a8ff 100%)',
     terminal: {
       main: background,

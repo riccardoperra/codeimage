@@ -34,7 +34,6 @@ export type PanelSide = 'left' | 'right';
 /** The theme card styles a user can choose, by their id in `theme-styles/`. */
 export const THEME_CARDS = [
   {id: 'window', name: 'frame.terminal', hint: 'editor.windowHint'},
-  {id: 'orb', name: 'editor.orb', hint: 'editor.orbHint'},
   {id: 'aa', name: 'editor.aa', hint: 'editor.aaHint'},
 ] as const;
 
@@ -217,16 +216,12 @@ export const preferences = {
     setProvider(id);
     save({localAiProvider: id});
   },
-  /** True while a layout, a theme card style or local AI that is not the default is on. */
+  /** True while a layout or local AI that is not the default is on. */
   experimenting: () =>
-    layout() !== DEFAULT_LAYOUT ||
-    themeStyle() !== DEFAULT_CARDS ||
-    localAi() ||
-    localAiProvider() !== 'auto',
-  /** Turns every experiment off: back to the default layout and theme cards, without local AI. */
+    layout() !== DEFAULT_LAYOUT || localAi() || localAiProvider() !== 'auto',
+  /** Turns every experiment off: back to the default layout, without local AI. */
   restoreDefaults: () => {
     preferences.setLayout(DEFAULT_LAYOUT);
-    preferences.setThemeCards(DEFAULT_CARDS);
     preferences.setLocalAi(false);
     preferences.setLocalAiProvider('auto');
   },

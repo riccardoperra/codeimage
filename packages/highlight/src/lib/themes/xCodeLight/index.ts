@@ -7,6 +7,7 @@ export const xCodeLightTheme = createTheme({
   properties: {
     darkMode: false,
     label: 'XCode Light',
+    author: {name: 'Apple', url: 'https://developer.apple.com/xcode/'},
     previewBackground: `linear-gradient(to right bottom, #ffcc99, #f6bd83, #edad6e, #e49e59, #da8f44)`,
     terminal: {
       accent: '#c541ad',
