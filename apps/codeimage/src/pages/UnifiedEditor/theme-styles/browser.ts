@@ -26,7 +26,7 @@ export interface ThemeBrowser {
   /** Spread on each theme's button. */
   readonly optionProps: (
     theme: ThemeEntry,
-  ) => JSX.ButtonHTMLAttributes<HTMLButtonElement>;
+  ) => JSX.ButtonHTMLAttributes<HTMLElement>;
   /** The applied theme, or the first one when the stored id matches none, as the editor draws it. */
   readonly isSelected: (theme: ThemeEntry) => boolean;
   /** Moves focus to the first option, e.g. on ArrowDown in the search field. */

@@ -66,7 +66,7 @@ const en = {
   themeCardsHint:
     'How the theme picker draws each theme: a miniature window or a compact Aa row.',
   windowHint: 'A miniature of the window',
-  themeCredit: '{{theme}} by {{author}}',
+  themeAuthor: 'by {{author}}',
   washHint:
     'Tints the window with the theme colour. Also under {{window}} › {{surface}}.',
   aa: 'Aa list',
@@ -278,7 +278,7 @@ const it = {
   themeCardsHint:
     'Come il selettore mostra ogni tema: una finestra in miniatura o una riga Aa compatta.',
   windowHint: 'Una miniatura della finestra',
-  themeCredit: '{{theme}} di {{author}}',
+  themeAuthor: 'di {{author}}',
   washHint:
     'Colora la finestra con il colore del tema. Si trova anche in {{window}} › {{surface}}.',
   aa: 'Elenco Aa',
@@ -493,7 +493,7 @@ const de = {
   themeCardsHint:
     'Wie die Themenauswahl jedes Thema zeigt: als Fensterminiatur oder als kompakte Aa-Zeile.',
   windowHint: 'Eine Miniatur des Fensters',
-  themeCredit: '{{theme}} von {{author}}',
+  themeAuthor: 'von {{author}}',
   washHint:
     'Färbt das Fenster in der Farbe des Themes. Auch unter {{window}} › {{surface}}.',
   aa: 'Aa-Liste',
@@ -707,7 +707,7 @@ const es = {
   themeCardsHint:
     'Cómo muestra el selector cada tema: una ventana en miniatura o una fila Aa compacta.',
   windowHint: 'Una miniatura de la ventana',
-  themeCredit: '{{theme}} de {{author}}',
+  themeAuthor: 'de {{author}}',
   washHint:
     'Tiñe la ventana con el color del tema. También en {{window}} › {{surface}}.',
   aa: 'Lista Aa',
