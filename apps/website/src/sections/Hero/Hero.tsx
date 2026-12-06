@@ -1,6 +1,6 @@
 import {badgeStyleProps, label as badgeLabelClass} from '@codeui/styles/badge';
 import {textStyleProps} from '@codeui/styles/text';
-import {For, type JSX, onMount} from 'solid-js';
+import {For, type JSX, onCleanup, onMount} from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {ArrowDownIcon, GitHubIcon} from '~/components/Icon/icons';
 import {heroCopy, sectionCopy} from '~/content/copy';
@@ -39,14 +39,17 @@ function AnimatedWords(props: {text: string; from?: number}) {
 }
 
 export function Hero(props: HeroProps) {
-  let title: HTMLHeadingElement | undefined;
+  let accent: HTMLElement | undefined;
 
   onMount(() => {
-    const editor = props.editor;
-    const words = title?.getAnimations({subtree: true}) ?? [];
-    void Promise.allSettled(words.map(animation => animation.finished)).then(
-      editor.release,
+    const reveal = accent?.firstElementChild?.getAnimations()[0];
+    const delay = reveal?.effect?.getTiming().delay ?? 0;
+    const elapsed = Number(reveal?.currentTime ?? 0);
+    const timer = setTimeout(
+      props.editor.release,
+      Math.max(0, delay - elapsed),
     );
+    onCleanup(() => clearTimeout(timer));
   });
 
   return (
@@ -68,11 +71,11 @@ export function Hero(props: HeroProps) {
           <span class={badgeLabelClass}>{heroCopy.release}</span>
           <ArrowDownIcon class={styles.releaseIcon} />
         </a>
-        <h1 ref={title} id="hero-title" class={styles.display}>
+        <h1 id="hero-title" class={styles.display}>
           <span>{heroCopy.headline.first}</span>{' '}
           <span>
             <AnimatedWords text={heroCopy.headline.second} />{' '}
-            <em class={styles.accent}>
+            <em ref={accent} class={styles.accent}>
               <AnimatedWords
                 text={heroCopy.headline.accent}
                 from={wordsOf(heroCopy.headline.second).length}

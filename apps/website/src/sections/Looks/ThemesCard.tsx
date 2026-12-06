@@ -5,7 +5,7 @@ import {Badge} from '~/components/Badge/Badge';
 import {CodeWindow} from '~/components/CodeWindow/CodeWindow';
 import {windowMetrics} from '~/components/CodeWindow/metrics';
 import {looksCopy, looksThemeIds, themeSnippet} from '~/content/looks';
-import {newEditorThemeIds} from '~/content/newEditorThemes';
+import {newEditorThemes} from '~/content/newEditorThemes';
 import {editorThemes, type EditorThemeId} from '~/content/themes';
 import {CardFrame, FeatureCard} from '~/components/FeatureCard/FeatureCard';
 import type {Looks} from './looksStore';
@@ -174,7 +174,7 @@ function ThemeCard(props: ThemeCardProps) {
         </span>
         <span class={styles.foot}>
           <span class={styles.name}>{theme().name}</span>
-          <Show when={newEditorThemeIds.includes(props.themeId)}>
+          <Show when={props.themeId in newEditorThemes}>
             <span data-cui-theme={theme().scheme}>
               <Badge tone="new" size="sm" />
             </span>

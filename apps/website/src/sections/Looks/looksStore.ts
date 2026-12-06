@@ -25,7 +25,7 @@ export type Looks = {
 };
 
 export const initialLooks: LooksControls = {
-  theme: 'dracula',
+  theme: 'vesper',
   windowStyle: 'card',
   surface: 'solid',
   border: 'hairline',

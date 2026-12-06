@@ -1,14 +1,50 @@
 import type {EditorTheme, EditorThemeId} from './editorThemeTypes';
 
-type NewThemeId = 'vesper' | 'tanstackDark' | 'tanstackLight';
-
-export const newEditorThemeIds: readonly EditorThemeId[] = [
-  'vesper',
-  'tanstackDark',
-  'tanstackLight',
-];
-
-export const newEditorThemes: Readonly<Record<NewThemeId, EditorTheme>> = {
+export const newEditorThemes = {
+  catppuccinLatte: {
+    id: 'catppuccinLatte',
+    name: 'Catppuccin Latte',
+    scheme: 'light',
+    background: '#eff1f5',
+    foreground: '#4c4f69',
+    accent: '#8839ef',
+    frame: 'linear-gradient(135deg, #ea76cb 0%, #7287fd 100%)',
+    syntax: {
+      keyword: '#8839ef',
+      string: '#40a02b',
+      number: '#fe640b',
+      function: '#1e66f5',
+      type: '#df8e1d',
+      tag: '#1e66f5',
+      attribute: '#4c4f69',
+      property: '#4c4f69',
+      comment: '#7c7f93',
+      punctuation: '#7c7f93',
+      plain: '#4c4f69',
+    },
+  },
+  nord: {
+    id: 'nord',
+    name: 'Nord',
+    scheme: 'dark',
+    background: '#2e3440',
+    foreground: '#d8dee9',
+    accent: '#88c0d0',
+    frame: 'linear-gradient(135deg, #88C0D0 0%, #5E81AC 100%)',
+    syntax: {
+      keyword: '#81A1C1',
+      string: '#A3BE8C',
+      number: '#B48EAD',
+      function: '#88C0D0',
+      type: '#8FBCBB',
+      tag: '#81A1C1',
+      attribute: '#8FBCBB',
+      property: '#D8DEE9',
+      comment: '#616E88',
+      punctuation: '#ECEFF4',
+      plain: '#d8dee9',
+    },
+  },
   vesper: {
     id: 'vesper',
     name: 'Vesper',
@@ -75,4 +111,26 @@ export const newEditorThemes: Readonly<Record<NewThemeId, EditorTheme>> = {
       plain: '#27272A',
     },
   },
-};
+  tokyoNight: {
+    id: 'tokyoNight',
+    name: 'Tokyo Night',
+    scheme: 'dark',
+    background: '#1a1b26',
+    foreground: '#a9b1d6',
+    accent: '#3d59a1',
+    frame: 'linear-gradient(135deg, #7aa2f7 0%, #bb9af7 100%)',
+    syntax: {
+      keyword: '#bb9af7',
+      string: '#9ece6a',
+      number: '#ff9e64',
+      function: '#7aa2f7',
+      type: '#0db9d7',
+      tag: '#f7768e',
+      attribute: '#a9b1d6',
+      property: '#c0caf5',
+      comment: '#51597d',
+      punctuation: '#89ddff',
+      plain: '#a9b1d6',
+    },
+  },
+} as const satisfies Partial<Record<EditorThemeId, EditorTheme>>;

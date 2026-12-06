@@ -38,14 +38,7 @@ export type HeroEditor = {
   release(): void;
 };
 
-export const heroThemeIds: readonly EditorThemeId[] = [
-  'fleetDark',
-  'vsCodeDark2026',
-  'vsCodeLight2026',
-  'dracula',
-  'nightOwlTheme',
-  'synthwave84',
-];
+export {featuredEditorThemeIds as heroThemeIds} from '~/content/themes';
 
 export const heroBackgroundIds: readonly BackgroundId[] = [
   'theme',
@@ -71,7 +64,7 @@ export const heroSizes: readonly HeroSize[] = [
 ];
 
 export const initialHeroControls: HeroControls = {
-  theme: 'fleetDark',
+  theme: 'vesper',
   background: 'theme',
   windowStyle: 'editor',
   size: 'auto',
