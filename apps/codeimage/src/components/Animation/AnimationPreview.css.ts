@@ -21,7 +21,8 @@ export const stage = style({
   borderRadius: themeVars.borderRadius.lg,
   outline: 'none',
   selectors: {
-    '&:focus-visible': {
+    [`${layers}[data-preview-moving] &:focus-visible`]: {outline: 'none'},
+    [`${layers}:not([data-preview-moving]) &:focus-visible`]: {
       boxShadow: `0 0 0 2px ${themeVars.dynamicColors.primary}`,
     },
   },

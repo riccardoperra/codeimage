@@ -6,8 +6,7 @@ async function setLineNumbers({page, section}, on) {
   const toggle = (await control.count())
     ? control.getByRole('switch')
     : page.getByRole('switch', {name: 'Line number', exact: true});
-  if ((await toggle.getAttribute('aria-checked')) !== String(on))
-    await toggle.press('Space');
+  if ((await toggle.isChecked()) !== on) await toggle.press('Space');
   const gutter = page.locator(
     '.cm-editor:has(.cm-content[contenteditable=true]) .cm-lineNumbers',
   );
@@ -82,6 +81,52 @@ export function badgesJourney(journey) {
         }
         results[on ? 'numbersOn' : 'numbersOff'] = badges;
       }
+
+      const stage = page.locator('[data-animation-stage]');
+      const pill = page.locator('[data-preview-pill]');
+      const play = page.getByRole('button', {
+        name: 'Play animation',
+        exact: true,
+      });
+      const pause = page.getByRole('button', {
+        name: 'Pause animation',
+        exact: true,
+      });
+      await play.press('Space');
+      await stage.waitFor();
+      await page.waitForFunction(() =>
+        document.activeElement?.hasAttribute('data-animation-stage'),
+      );
+      assert.equal(await pause.isVisible(), true);
+      const playing = {
+        badges: (await readBadges(page)).filter(badge => badge.shown).length,
+        pill: await pill.isVisible(),
+        mode: await page.locator('[data-animate-mode]').isVisible(),
+        shortcuts: await page.locator('[data-shortcut-help]').isVisible(),
+        focusRing: await stage.evaluate(element => {
+          const {boxShadow, outlineStyle} = getComputedStyle(element);
+          return {boxShadow, outlineStyle};
+        }),
+      };
+      await screenshot('playing');
+      assert.deepEqual(playing, {
+        badges: 0,
+        pill: false,
+        mode: false,
+        shortcuts: false,
+        focusRing: {boxShadow: 'none', outlineStyle: 'none'},
+      });
+
+      await stage.press('Space');
+      await pill.waitFor();
+      assert.equal(
+        (await readBadges(page)).some(badge => badge.shown),
+        false,
+      );
+      await pill.click();
+      await editor().waitFor();
+      await page.locator('[data-animate-aid="badge"]').first().waitFor();
+      results.playing = playing;
       return results;
     },
   );
