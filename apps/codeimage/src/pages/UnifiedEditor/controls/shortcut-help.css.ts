@@ -111,5 +111,6 @@ export const canvasEntry = style({
   left: '12px',
   zIndex: 2,
   borderRadius: themeVars.borderRadius.lg,
+  selectors: {[`${canvas}[data-animate-open] &`]: {display: 'none'}},
 });
 export const canvasButton = style([button, {gap: '8px', padding: '6px 10px'}]);
