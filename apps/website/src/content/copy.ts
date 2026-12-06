@@ -88,7 +88,7 @@ export const studioCopy = {
   openInEditor: 'Open in the editor',
   play: {idle: 'Play', forward: 'Step 2', back: 'Step 1'},
   playDescription:
-    'Shows the line that opens secret review when the scan finds a match, then returns to the first step',
+    'Shows the explicit Content-Type header being removed, then returns to the first step',
   theme: 'Theme',
   background: 'Background',
   window: 'Window',
