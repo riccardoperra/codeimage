@@ -71,6 +71,7 @@ export function ThemePicker(props: ThemePickerProps) {
       data-theme-style={props.style}
       data-cui-density={props.touchDensity ? 'touch' : undefined}
     >
+      <ThemeWashToggle model={props.model} />
       <div class={styles.tools}>
         <div
           class={styles.search}
@@ -127,7 +128,6 @@ export function ThemePicker(props: ThemePickerProps) {
           />
         </Show>
       </div>
-      <ThemeWashToggle model={props.model} />
     </div>
   );
 }

@@ -195,16 +195,15 @@ export const authorLink = style({
 
 export const wash = style({
   flex: 'none',
-  display: 'flex',
+  display: 'grid',
+  gridTemplateColumns: '1fr auto',
   alignItems: 'center',
-  justifyContent: 'space-between',
   gap: themeVars.spacing['3'],
 });
 
 export const washText = style({
   display: 'flex',
   flexDirection: 'column',
-  gap: themeVars.spacing['1'],
   minWidth: 0,
 });
 

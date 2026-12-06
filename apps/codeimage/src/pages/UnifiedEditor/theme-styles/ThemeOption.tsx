@@ -8,6 +8,23 @@ import type {ThemeEntry} from '../model';
 import type {ThemeBrowser} from './browser';
 import * as styles from './picker.css';
 
+const LIST = '[data-theme-list]';
+
+function panelSide(anchor: Element | undefined) {
+  const list = anchor?.closest(LIST)?.getBoundingClientRect();
+  if (!list) return 'left-start';
+  return list.left + list.width / 2 > window.innerWidth / 2
+    ? 'left-start'
+    : 'right-start';
+}
+
+function besidePanel(anchor?: HTMLElement) {
+  if (!anchor) return undefined;
+  const option = anchor.getBoundingClientRect();
+  const list = anchor.closest(LIST)?.getBoundingClientRect() ?? option;
+  return {x: list.x, y: option.y, width: list.width, height: option.height};
+}
+
 export function ThemeOption(props: {
   theme: ThemeEntry;
   browser: ThemeBrowser;
@@ -22,10 +39,18 @@ export function ThemeOption(props: {
       ? resource()?.properties.author
       : undefined;
   };
+  let trigger: HTMLElement | undefined;
   return (
-    <HoverCard open={author() ? undefined : false}>
+    <HoverCard
+      open={author() ? undefined : false}
+      placement={panelSide(trigger)}
+      getAnchorRect={besidePanel}
+      gutter={28}
+      flip={false}
+    >
       <HoverCardTrigger
         as="button"
+        ref={(element: HTMLElement) => (trigger = element)}
         {...props.browser.optionProps(props.theme)}
         class={props.class}
       >
