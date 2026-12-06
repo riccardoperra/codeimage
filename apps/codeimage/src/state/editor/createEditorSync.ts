@@ -157,33 +157,28 @@ function createEditorSyncAdapter(props: ParentProps<{snippetId?: string}>) {
     navigate(`/${id}`);
   }
 
-  async function saveRemote(
-    id: string,
-    {frame, terminal, editor, animation}: ProjectEditorPersistedState,
-  ) {
-    try {
-      await API.project.updateSnippet({
-        body: {
-          frame,
-          terminal,
-          editors: editor.editors,
-          editorOptions: editor.options,
-          animation,
-        },
-        params: {id},
-      });
-    } catch {
-      notifications.show({
-        tone: 'danger',
-        description: 'An error occurred while saving',
-        theme: 'page',
-      });
-    }
-  }
-
-  const remote = createRemoteSaves(
+  const remote = createRemoteSaves<ProjectEditorPersistedState>(
     {id: () => activeWorkspace()?.id, loggedIn: authState.loggedIn, readOnly},
-    saveRemote,
+    async (id, {frame, terminal, editor, animation}) => {
+      try {
+        await API.project.updateSnippet({
+          body: {
+            frame,
+            terminal,
+            editors: editor.editors,
+            editorOptions: editor.options,
+            animation,
+          },
+          params: {id},
+        });
+      } catch {
+        notifications.show({
+          tone: 'danger',
+          description: 'An error occurred while saving',
+          theme: 'page',
+        });
+      }
+    },
     setRemoteSync,
   );
   const local = new Map<string, ReturnType<typeof setTimeout>>();
@@ -212,10 +207,6 @@ function createEditorSyncAdapter(props: ParentProps<{snippetId?: string}>) {
   ];
 
   onCleanup(() => {
-    const workspace = activeWorkspace();
-    if (workspace && remoteSync() && !readOnly() && authState.loggedIn()) {
-      void saveRemote(workspace.id, stateToPersist());
-    }
     remote.dispose();
     for (const timer of local.values()) clearTimeout(timer);
     for (const stop of unsubscribe) stop();
