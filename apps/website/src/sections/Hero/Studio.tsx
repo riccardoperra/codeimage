@@ -15,7 +15,7 @@ import {SegmentedControl} from '~/components/SegmentedControl/SegmentedControl';
 import {backgroundFill} from '~/content/backgrounds';
 import {studioCopy} from '~/content/copy';
 import {socialSizes} from '~/content/sizes';
-import {heroReviewStep, heroSnippet} from '~/content/snippets';
+import {heroPostWithHeader, heroSnippet} from '~/content/snippets';
 import {editorThemes} from '~/content/themes';
 import {editorUrl} from '~/core/constants';
 import {BackgroundPicker} from './BackgroundPicker';
@@ -31,8 +31,8 @@ import {ThemePicker} from './ThemePicker';
 
 export type StudioProps = {editor: HeroEditor; commands?: JSX.Element};
 
-const heroSteps = [heroSnippet, heroReviewStep.snippet] as const;
-const stepMarks = [undefined, heroReviewStep.marks] as const;
+const heroSteps = [heroPostWithHeader.snippet, heroSnippet] as const;
+const stepMarks = [heroPostWithHeader.marks, undefined] as const;
 
 const playLabel: Readonly<Record<PlayPhase, keyof typeof studioCopy.play>> = {
   idle: 'idle',
