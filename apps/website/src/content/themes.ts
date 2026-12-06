@@ -9,7 +9,6 @@ export const featuredEditorThemeIds: readonly EditorThemeId[] = [
   'tanstackLight',
   'vsCodeDark2026',
   'nord',
-  'catppuccinLatte',
 ];
 
 export const editorThemes: Readonly<Record<EditorThemeId, EditorTheme>> = {

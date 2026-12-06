@@ -10,7 +10,6 @@ export type EditorThemeId =
   | 'poimandres'
   | 'tanstackDark'
   | 'tanstackLight'
-  | 'tokyoNight'
   | 'vesper'
   | 'vsCodeDark2026'
   | 'xCodeLight';

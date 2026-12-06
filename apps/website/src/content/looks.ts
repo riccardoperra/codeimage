@@ -47,7 +47,8 @@ export const looksCopy = {
 
 export const looksThemeIds: readonly EditorThemeId[] = [
   ...featuredEditorThemeIds,
-  'tokyoNight',
+  'catppuccinLatte',
+  'dracula',
   'poimandres',
 ];
 
