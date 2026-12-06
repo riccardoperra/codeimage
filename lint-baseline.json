@@ -27,7 +27,7 @@
   },
   ".agents/skills/verify-codeimage/scripts/audit.mjs": {
     "codeimage(no-comments)": 2,
-    "eslint(max-lines)": 918,
+    "eslint(max-lines)": 874,
     "eslint(max-lines-per-function)": 2,
     "eslint(no-param-reassign)": 4
   },
@@ -314,7 +314,6 @@
     "unicorn(no-empty-file)": 1
   },
   "apps/codeimage/src/components/Toolbar/SettingsDialog.tsx": {
-    "eslint(max-lines-per-function)": 1,
     "eslint(no-restricted-imports)": 1
   },
   "apps/codeimage/src/components/Toolbar/ToolbarSettings.tsx": {
@@ -934,16 +933,16 @@
     "codeimage(no-comments)": 14
   },
   "apps/codeimage/src/pages/UnifiedEditor/shell/preferences.ts": {
-    "codeimage(no-comments)": 18,
+    "codeimage(no-comments)": 17,
     "eslint(no-nested-ternary)": 1,
     "eslint(no-restricted-imports)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/shell/previews.tsx": {
-    "codeimage(no-comments)": 4
+    "codeimage(no-comments)": 3
   },
   "apps/codeimage/src/pages/UnifiedEditor/shell/sections.tsx": {
-    "codeimage(no-comments)": 28,
-    "eslint(max-lines)": 973,
+    "codeimage(no-comments)": 26,
+    "eslint(max-lines)": 928,
     "eslint(max-lines-per-function)": 1,
     "eslint(no-restricted-imports)": 2,
     "solid(components-return-once)": 1,
@@ -955,9 +954,9 @@
     "codeimage(no-document-query)": 2
   },
   "apps/codeimage/src/pages/UnifiedEditor/shell/settings.css.ts": {
-    "codeimage(no-comments)": 38,
+    "codeimage(no-comments)": 33,
     "codeimage(no-global-style)": 9,
-    "eslint(max-lines)": 602
+    "eslint(max-lines)": 521
   },
   "apps/codeimage/src/pages/UnifiedEditor/snippet.css.ts": {
     "codeimage(no-comments)": 1,
@@ -1201,8 +1200,7 @@
     "codeimage(no-comments)": 5
   },
   "apps/codeimage/src/theme/global.css.ts": {
-    "codeimage(no-comments)": 1,
-    "typescript(no-non-null-assertion)": 2
+    "codeimage(no-comments)": 1
   },
   "apps/codeimage/src/ui/ConfirmDialog/RenameContentDialog.tsx": {
     "codeimage(no-comments)": 1

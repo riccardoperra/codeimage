@@ -20,6 +20,8 @@ Run `settings-persistence` for Dock and Orb persisted across navigation to `/` w
 
 Run `settings-search` at desktop and phone widths. It uses `/` to focus the search input, finds Export scale, clears the query with Escape, moves focus to the sections with ArrowDown, and checks that closing the dialog restores focus to the opener. It also loads both Inter font families and checks that the Settings and Close icons keep their width.
 
+Run `obsidian-colour-mode` to select Obsidian in Appearance, check the page and dialog colors, confirm the selection survives reload, and switch to System on a phone while the browser prefers light. It also reapplies Obsidian from the command menu. Run `dashboard-colour-mode` to select the same palette from the signed-in Dashboard settings.
+
 ## Gotchas
 
 Palette refuses to open over another modal/popover. Close it first. Escape clears a nonempty search before closing; use the Close button for deterministic teardown. Audit only claims the actions it records; all layouts/locale/phone behavior need explicit runs. Preferences persist in localStorage `codeimage:editor-settings`; the layout and card style come only from there (no URL override). To force a layout before load, write that key, as `scripts/audit.mjs` does.

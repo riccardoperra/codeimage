@@ -1,4 +1,5 @@
 import {themeVars} from '@codeimage/ui';
+import {tokens} from '@codeui/solid/tokens';
 import {globalFontFace, globalStyle} from '@vanilla-extract/css';
 import interItalic from 'inter-ui/variable/InterVariable-Italic.woff2?url';
 import interNormal from 'inter-ui/variable/InterVariable.woff2?url';
@@ -28,11 +29,27 @@ globalStyle('body', {
   },
 });
 
-const cssVar = /(--)[^,:)]+/;
+const colors = themeVars.dynamicColors;
 
 globalStyle(':root[data-cui-theme=dark]', {
-  [cssVar.exec(themeVars.dynamicColors.panel.background)![0]]: '#151516',
-  [cssVar.exec(themeVars.dynamicColors.background)![0]]: '#0f0f10',
+  vars: {
+    [colors.panel.background]: '#151516',
+    [colors.background]: '#0f0f10',
+  },
+});
+
+globalStyle(':root[data-cui-theme=dark][data-cui-palette=obsidian]', {
+  vars: {
+    [colors.panel.background]: tokens.surface.panel,
+    [colors.background]: tokens.surface.canvas,
+    [colors.dialog.panelBackgroundColor]: tokens.surface.dialog,
+    [colors.dialog.panelShadow]: tokens.shadow.dialog,
+    [colors.dialog.titleBorderColor]: tokens.border.dialogTitle,
+    [colors.input.backgroundColor]: tokens.surface.input,
+    [colors.divider]: tokens.border.divider,
+    [colors.scrollBar.backgroundColor]: tokens.surface.scrollThumb,
+    [colors.scrollBar.hoverBackgroundColor]: tokens.surface.scrollThumbHover,
+  },
 });
 
 globalStyle('::-webkit-scrollbar', {

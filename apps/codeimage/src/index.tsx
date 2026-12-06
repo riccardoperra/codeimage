@@ -6,7 +6,9 @@ import {getUiStore} from '@codeimage/store/ui';
 import type {ThemeProviderProps} from '@codeimage/ui';
 import {backgroundColorVar, CodeImageThemeProvider} from '@codeimage/ui';
 import '@codeimage/ui/themes/lightTheme';
+import '@codeui/solid/obsidian.css';
 import {Toaster} from '@codeui/solid/toast';
+import '@codeui/styles/toast.css';
 import {appEnvironment} from '@core/configuration';
 import {createRouter, intentPreload, useNavigate} from '@solidjs/router';
 import {render} from '@solidjs/web';
@@ -42,6 +44,8 @@ const tokens: ThemeProviderProps['tokens'] = {
     weight: 'medium',
   },
 };
+
+const pageColors = {light: '#FFFFFF', dark: '#151516', obsidian: '#000000'};
 
 const Dashboard = lazyWithNoLauncher(
   () => import('./pages/Dashboard/Dashboard'),
@@ -107,12 +111,19 @@ export function Bootstrap(props: ParentProps) {
   const uiStore = getUiStore();
   const mode = () => uiStore.currentTheme();
 
-  createEffect(mode, theme => {
-    const scheme = document.head.querySelector('meta[name="theme-color"]');
-    const color = theme === 'dark' ? '#151516' : '#FFFFFF';
-    scheme?.setAttribute('content', color);
-    setElementVars(document.documentElement, {[backgroundColorVar]: color});
-  });
+  createEffect(
+    () => [mode(), uiStore.get.themeMode === 'obsidian'] as const,
+    ([theme, obsidian]) => {
+      const root = document.documentElement;
+      if (obsidian) root.dataset.cuiPalette = 'obsidian';
+      else delete root.dataset.cuiPalette;
+
+      const scheme = document.head.querySelector('meta[name="theme-color"]');
+      const color = pageColors[obsidian ? 'obsidian' : theme];
+      scheme?.setAttribute('content', color);
+      setElementVars(root, {[backgroundColorVar]: color});
+    },
+  );
 
   return (
     <Scaffold>

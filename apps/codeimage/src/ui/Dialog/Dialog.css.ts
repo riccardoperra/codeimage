@@ -1,3 +1,4 @@
+import {tokens} from '@codeui/solid/tokens';
 import {keyframes, style, styleVariants} from '@vanilla-extract/css';
 
 export const duration = 250;
@@ -58,6 +59,10 @@ const panelBase = style({
       backgroundColor: '#fff',
       boxShadow: '0 1px #0000000d,0 4px 10px rgba(0,0,0,.1)',
     },
+    '[data-cui-theme=dark][data-cui-palette=obsidian] &': {
+      backgroundColor: tokens.surface.dialog,
+      boxShadow: tokens.shadow.dialog,
+    },
     '&[data-expanded]': {
       animation: `${panelOpen} ${duration}ms ease-in-out`,
       pointerEvents: 'auto',
@@ -111,6 +116,9 @@ export const titleRow = style({
   fontWeight: 500,
   selectors: {
     '[data-cui-theme=light] &': {borderBottomColor: 'hsl(0,0%,90.9%)'},
+    '[data-cui-theme=dark][data-cui-palette=obsidian] &': {
+      borderBottomColor: tokens.border.dialogTitle,
+    },
   },
 });
 

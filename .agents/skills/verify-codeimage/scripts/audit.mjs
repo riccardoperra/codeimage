@@ -9,6 +9,7 @@ import {auditWhatsNew} from './audit-whats-new.mjs';
 import {auditExportNotifications} from './audit-export-notifications.mjs';
 import {verifyDefaultRenderer} from './export-dialog.mjs';
 import {auditEditor} from './editor-responsiveness.mjs';
+import {auditColourModes} from './appearance-modes.mjs';
 import {auditKeyboard} from './shortcut-help.mjs';
 import {createMockContext} from './mock-context.mjs';
 import {animationMp4Cases} from './animation-mp4.mjs';
@@ -262,59 +263,14 @@ export async function audit({page, context, base, out, server}) {
 
   await auditTabLayouts({feature, fresh, out, shot, windowStyle, unzipSync});
   await feature('settings-search', () => auditSettingsSearch(page));
-  await feature('settings', async () => {
-    await settings('appearance');
-    await page
-      .locator('[data-setting=panel-side]')
-      .getByRole('tab', {name: 'Left', exact: true})
-      .click();
-    await closeSettings();
-    assert.ok(
-      (
-        await page
-          .getByRole('complementary', {name: 'Image inspector', exact: true})
-          .boundingBox()
-      ).x < 500,
-    );
-    await settings('appearance');
-    await page
-      .locator('[data-setting=panel-side]')
-      .getByRole('tab', {name: 'Right', exact: true})
-      .click();
-    await page
-      .getByRole('textbox', {name: 'Search settings', exact: true})
-      .fill('quality');
-    await closeSettings();
-    await settings('general');
-    assert.equal(
-      await page
-        .getByRole('textbox', {name: 'Search settings', exact: true})
-        .inputValue(),
-      '',
-    );
-    await closeSettings();
-    await settings('general');
-    await page
-      .locator('[data-setting=language]')
-      .getByRole('tab', {name: 'Italian', exact: true})
-      .click();
-    assert.equal(
-      await page.locator('[data-setting=language] [id$="-title"]').innerText(),
-      'Lingua',
-    );
-    await page
-      .locator('[data-setting=language]')
-      .getByRole('tab', {name: 'Inglese', exact: true})
-      .click();
-    await closeSettings();
-    await page.keyboard.press('ControlOrMeta+k');
-    const search = page.getByRole('combobox', {
-      name: 'Search themes and options',
-      exact: true,
-    });
-    await search.fill('Dracula');
-    await search.press('Enter');
-    await search.waitFor({state: 'hidden'});
+  await auditColourModes({
+    feature,
+    fresh,
+    page,
+    settings,
+    closeSettings,
+    doctor,
+    shot,
   });
   await auditLineMarks({
     page,

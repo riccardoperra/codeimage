@@ -4,6 +4,7 @@
 import {mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {dismissNews} from './news.mjs';
 process.chdir(fileURLToPath(new URL('../../../..', import.meta.url)));
 const base = process.argv[2];
 if (!base) throw new Error('Pass the base URL of a dev server you started');
@@ -29,13 +30,11 @@ async function open(prefs, width) {
   await page.goto(`${base}/`);
   await page.reload();
   await page.waitForSelector('[data-fit-scale] .cm-content');
-  const nudge = page.locator('[data-whats-new=nudge]');
-  await nudge.waitFor({timeout: 8000}).catch(() => {});
-  await nudge
-    .getByRole('button', {name: "Dismiss what's new"})
-    .click()
-    .catch(() => {});
-  await nudge.waitFor({state: 'hidden'}).catch(() => {});
+  const announcement = page
+    .locator('[data-whats-new=showcase], [data-whats-new=nudge]')
+    .first();
+  await announcement.waitFor({timeout: 8000}).catch(() => {});
+  if (await announcement.isVisible()) await dismissNews(page);
   // The nudge sits over the Studio theme list: leaving the pointer there previews a theme.
   await page.mouse.move(width / 2, 4);
   await page.evaluate(() => document.fonts.ready);
@@ -60,18 +59,15 @@ const view = async (name, prefs, width, act) => {
   await ctx.close();
 };
 const settings = section => async page => {
-  await page.keyboard.press(`${mod}+k`);
-  await page.keyboard.type(`Settings: ${section}`);
-  await page.waitForTimeout(250);
-  await page.keyboard.press('Enter');
-  await page.getByRole('alertdialog').waitFor();
+  await page.locator('[data-settings-trigger]').click();
+  await page.locator(`[data-settings-section="${section}"]`).click();
 };
 
 const I = {layout: 'inspector'},
   D = {layout: 'dock'},
   St = {layout: 'studio'};
 await view('01-inspector-1440', I, 1440);
-await view('06-settings-experiments-1440', I, 1440, settings('Experiments'));
+await view('06-settings-experiments-1440', I, 1440, settings('experiments'));
 await view('07-command-menu-1440', I, 1440, async page => {
   await page.keyboard.press(`${mod}+k`);
   await page.keyboard.type('dracula');
