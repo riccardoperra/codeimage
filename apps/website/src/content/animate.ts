@@ -117,21 +117,21 @@ export const animateStory: AnimateStory = {
       id: 'diff',
       label: 'Diff',
       caption:
-        'Code that both steps keep slides to its new position. Removed code fades out. New code fades in.',
+        'Code that both steps share slides into place, removed code fades out and new code fades in.',
       length: 80,
     },
     {
       id: 'focus',
       label: 'Focus',
       caption:
-        'Marks travel with the steps. Each transition has its own duration and easing.',
+        'Line marks change with each step, and each transition has its own duration and easing.',
       length: 80,
     },
     {
       id: 'export',
       label: 'Export',
       caption:
-        'MP4 for social, GIF for a README, from the browser, with a file size estimate before you export.',
+        'Export an MP4 for social or a GIF for a README from the browser, and see the file size first.',
       length: 90,
     },
   ],
@@ -173,7 +173,7 @@ export const animateStory: AnimateStory = {
 };
 
 export const animateCopy = {
-  lead: 'Put each version of your code in a tab. CodeImage animates the change, so viewers see what moved, what went and what is new.',
+  lead: 'Put each version of your code in a tab. CodeImage animates from one to the next, so people can follow the change step by step.',
   description:
     'A scroll scene in four parts. Three tabs of the same getUser function become three steps. Code that two steps share slides to its new place, removed code fades out and new code fades in. The second step marks one line as removed and one as added. The third step adds a return type and focuses that line, so the rest dims. Beside the frame, the Animate panel lists the tabs with how long each one holds, and the transitions with their duration and easing. The frame then becomes an MP4 for social and a GIF for a README.',
   beatsLabel: 'Animate scene',

@@ -63,7 +63,7 @@ export type EditorLayout = 'sidebar' | 'dock';
 
 export const annotateCopy = {
   marks: {
-    title: 'Point at the line that matters.',
+    title: 'Diff, highlight and focus.',
     body: 'Mark lines as added or removed, highlight them, or focus on them so the rest of the snippet dims. Paste a unified diff or Shiki annotations and the marks come with the code.',
     modeLabel: 'Mark type',
     linesLabel: 'Lines of counter.tsx',

@@ -3,7 +3,7 @@ export const exportCopy = {
     before: '2.0 adds ',
     link: 'Takumi',
     after:
-      ', a new export engine. It draws the image in both the web app and the CLI, so one preset gives the same picture in each.',
+      '. It draws the image in both the web app and the CLI, so one preset gives the same picture in each.',
   },
   linkHint: 'opens in a new tab',
   figure:
@@ -12,11 +12,11 @@ export const exportCopy = {
   points: [
     {
       title: 'PNG, JPEG, WebP or SVG.',
-      body: 'Or copy the image straight to the clipboard.',
+      body: 'You can also copy the image to the clipboard.',
     },
     {
-      title: 'SVG with real outlines.',
-      body: 'Text is exported as vector paths, so the file opens in Figma, Illustrator or Keynote with no missing fonts and scales to any size.',
+      title: 'SVG with text as outlines.',
+      body: 'The file opens in Figma, Illustrator or Keynote with no missing fonts, and scales to any size.',
     },
     {
       title: 'The classic export as a fallback.',

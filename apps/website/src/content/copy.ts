@@ -40,7 +40,7 @@ export const metaCopy = {
   siteName: 'CodeImage',
   title: 'CodeImage · Beautify your code screenshots, and animate them',
   description:
-    'Paste a snippet. Pick a theme, mark the lines that matter, and export an image or a video at the size X, LinkedIn and your README expect. Free and open source.',
+    'Paste a snippet, pick a theme and mark the lines you changed. Export an image or a video sized for X, LinkedIn or your README. Free and open source.',
   author: 'Riccardo Perra',
   ogImageAlt:
     'CodeImage. Beautify your code screenshots. And now, animate them. Beside the headline, a TypeScript snippet in a dark editor window on a gradient background.',
@@ -74,7 +74,7 @@ export const heroCopy = {
     second: 'And now, ',
     accent: 'animate them.',
   },
-  sub: 'Paste a snippet. Pick a theme, mark the lines that matter, and export an image or a video at the size X, LinkedIn and your README expect.',
+  sub: 'Paste a snippet, pick a theme and mark the lines you changed. Export an image or a video sized for X, LinkedIn or your README.',
   primary: 'Open the editor',
   secondary: 'Star on GitHub',
   note: 'Free and open source. No account needed.',
@@ -128,7 +128,7 @@ export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {
   annotate: {anchor: 'annotate', heading: 'Annotate and share.'},
   export: {
     anchor: 'export',
-    heading: 'One renderer, in the browser and in your agent.',
+    heading: 'Takumi, a new export engine.',
     eyebrow: {tone: 'experimental'},
   },
   cli: {
@@ -144,10 +144,10 @@ export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {
   faq: {anchor: 'faq', heading: 'Questions.'},
   codeUi: {
     anchor: 'codeui',
-    heading: 'The editor’s UI kit is yours too.',
+    heading: 'Build with the editor’s UI kit.',
     eyebrow: {tone: 'neutral', label: 'For developers'},
   },
-  openSource: {anchor: 'open-source', heading: 'Built in the open since 2022.'},
+  openSource: {anchor: 'open-source', heading: 'Help build CodeImage.'},
 };
 
 export const closingCopy = {
