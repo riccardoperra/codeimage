@@ -85,6 +85,28 @@
   color: var(--cui-text-tertiary);
 }
 
+.more a {
+  color: var(--cui-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--cui-border-divider);
+  text-underline-offset: 0.25em;
+}
+
+.more a:hover {
+  color: var(--cui-text-default);
+  text-decoration-color: currentColor;
+}
+
+.showcase {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .showcase {
+    display: none;
+  }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

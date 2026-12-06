@@ -64,6 +64,13 @@ export default function CodeUi() {
                 </li>
               )}
             </For>
+            <li class={styles.more}>
+              <a href={codeUiDocsUrl} target="_blank" rel="noopener">
+                {codeUiCopy.more(
+                  codeUiCopy.componentTotal - codeUiCopy.components.length,
+                )}
+              </a>
+            </li>
           </ol>
           <p {...textStyleProps({size: 'md', tone: 'muted'})}>
             <RichTextView text={codeUiCopy.proof} codeClass={styles.inline} />
@@ -78,7 +85,9 @@ export default function CodeUi() {
             </Button>
           </div>
         </div>
-        <Specimen />
+        <div class={styles.showcase}>
+          <Specimen />
+        </div>
       </div>
     </Section>
   );

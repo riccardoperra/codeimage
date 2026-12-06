@@ -39,7 +39,7 @@ const wanted: {
   readonly file: string;
   readonly bytes: number;
   readonly ms: number;
-} = {theme: 'dracula', size: 'x', file: 'fix.png', bytes: 61556, ms: 136};
+} = {theme: 'dracula', size: 'x', file: 'fix.png', bytes: 64275, ms: 108};
 
 const thinking: Step = {
   kind: 'thinking',
@@ -119,22 +119,6 @@ const agent: Script = {
       rest: 250,
     },
     {kind: 'command', command, effect: effects.none, run: 0, rest: 550},
-    {
-      kind: 'output',
-      stream: 'stderr',
-      text: 'stdin:9:29: stripe-access-token',
-      effect: effects.none,
-      run: 0,
-      rest: 60,
-    },
-    {
-      kind: 'output',
-      stream: 'stderr',
-      text: 'redacted 1 secret',
-      effect: effects.none,
-      run: 0,
-      rest: 60,
-    },
     {
       kind: 'output',
       stream: 'stdout',

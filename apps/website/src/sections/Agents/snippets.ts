@@ -19,39 +19,37 @@ export const counterSnippet: Snippet = {
 };
 
 export const fixSnippet: Snippet = {
-  name: 'index.tsx',
+  name: 'search.ts',
   language: 'TypeScript',
   // oxfmt-ignore
   lines: [
-    [{text: 'import', kind: 'keyword'}, {text: ' Stripe', kind: 'type'}, {text: ' from', kind: 'keyword'}, {text: " 'stripe'", kind: 'string'}, {text: ';', kind: 'punctuation'}],
-    [{text: 'import', kind: 'keyword'}, {text: ' {', kind: 'punctuation'}, {text: 'env', kind: 'plain'}, {text: '}', kind: 'punctuation'}, {text: ' from', kind: 'keyword'}, {text: " './env'", kind: 'string'}, {text: ';', kind: 'punctuation'}],
-    [],
-    [{text: 'const', kind: 'keyword'}, {text: ' stripe', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' new', kind: 'keyword'}, {text: ' Stripe', kind: 'type'}, {text: '(', kind: 'punctuation'}, {text: 'env', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'STRIPE_KEY', kind: 'number'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
-    [],
-    [{text: 'export', kind: 'keyword'}, {text: ' function', kind: 'keyword'}, {text: ' refund', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'charge', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' string', kind: 'type'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
-    [{text: '  return', kind: 'keyword'}, {text: ' stripe', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'refunds', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'create', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: '{', kind: 'punctuation'}, {text: 'charge', kind: 'plain'}, {text: '}', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: 'export', kind: 'keyword'}, {text: ' async', kind: 'keyword'}, {text: ' function', kind: 'keyword'}, {text: ' search', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'query', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' string', kind: 'type'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
+    [{text: '  const', kind: 'keyword'}, {text: ' q', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' encodeURIComponent', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'query', kind: 'plain'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  const', kind: 'keyword'}, {text: ' res', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' await', kind: 'keyword'}, {text: ' fetch', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: '`/api/search?q=${q}`', kind: 'string'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  if', kind: 'keyword'}, {text: ' (', kind: 'punctuation'}, {text: '!', kind: 'punctuation'}, {text: 'res', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'ok', kind: 'property'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
+    [{text: '    throw', kind: 'keyword'}, {text: ' new', kind: 'keyword'}, {text: ' Error', kind: 'type'}, {text: '(', kind: 'punctuation'}, {text: '`Search failed: ${res.status}`', kind: 'string'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  }', kind: 'punctuation'}],
+    [{text: '  return', kind: 'keyword'}, {text: ' res', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'json', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
     [{text: '}', kind: 'punctuation'}],
   ],
 };
 
 export const fixDiffSnippet: Snippet = {
-  name: 'src/billing.ts',
+  name: 'search.ts',
   language: 'TypeScript',
   // oxfmt-ignore
   lines: [
-    [{text: 'import', kind: 'keyword'}, {text: ' Stripe', kind: 'type'}, {text: ' from', kind: 'keyword'}, {text: " 'stripe'", kind: 'string'}, {text: ';', kind: 'punctuation'}],
-    [{text: 'import', kind: 'keyword'}, {text: ' {', kind: 'punctuation'}, {text: 'env', kind: 'plain'}, {text: '}', kind: 'punctuation'}, {text: ' from', kind: 'keyword'}, {text: " './env'", kind: 'string'}, {text: ';', kind: 'punctuation'}],
-    [],
-    [{text: 'const', kind: 'keyword'}, {text: ' stripe', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' new', kind: 'keyword'}, {text: ' Stripe', kind: 'type'}, {text: '(', kind: 'punctuation'}, {text: "'sk_live_••••••••••••••••'", kind: 'string'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
-    [{text: 'const', kind: 'keyword'}, {text: ' stripe', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' new', kind: 'keyword'}, {text: ' Stripe', kind: 'type'}, {text: '(', kind: 'punctuation'}, {text: 'env', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'STRIPE_KEY', kind: 'number'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
-    [],
-    [{text: 'export', kind: 'keyword'}, {text: ' function', kind: 'keyword'}, {text: ' refund', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'charge', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' string', kind: 'type'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
-    [{text: '  return', kind: 'keyword'}, {text: ' stripe', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'refunds', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'create', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: '{', kind: 'punctuation'}, {text: 'charge', kind: 'plain'}, {text: '}', kind: 'punctuation'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
-    [{text: '}', kind: 'punctuation'}],
+    [{text: 'export', kind: 'keyword'}, {text: ' async', kind: 'keyword'}, {text: ' function', kind: 'keyword'}, {text: ' search', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'query', kind: 'property'}, {text: ':', kind: 'punctuation'}, {text: ' string', kind: 'type'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
+    [{text: '  const', kind: 'keyword'}, {text: ' res', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' await', kind: 'keyword'}, {text: ' fetch', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: '`/api/search?q=${query}`', kind: 'string'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  const', kind: 'keyword'}, {text: ' q', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' encodeURIComponent', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: 'query', kind: 'plain'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  const', kind: 'keyword'}, {text: ' res', kind: 'plain'}, {text: ' =', kind: 'punctuation'}, {text: ' await', kind: 'keyword'}, {text: ' fetch', kind: 'function'}, {text: '(', kind: 'punctuation'}, {text: '`/api/search?q=${q}`', kind: 'string'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  if', kind: 'keyword'}, {text: ' (', kind: 'punctuation'}, {text: '!', kind: 'punctuation'}, {text: 'res', kind: 'plain'}, {text: '.', kind: 'punctuation'}, {text: 'ok', kind: 'property'}, {text: ')', kind: 'punctuation'}, {text: ' {', kind: 'punctuation'}],
+    [{text: '    throw', kind: 'keyword'}, {text: ' new', kind: 'keyword'}, {text: ' Error', kind: 'type'}, {text: '(', kind: 'punctuation'}, {text: '`Search failed: ${res.status}`', kind: 'string'}, {text: ')', kind: 'punctuation'}, {text: ';', kind: 'punctuation'}],
+    [{text: '  }', kind: 'punctuation'}],
   ],
 };
 
-export const fixDiffMarks: BandMarks = {2: 'added', 4: 'removed', 5: 'added'};
+export const fixDiffMarks: BandMarks = {2: 'removed', 3: 'added', 4: 'added'};
 
 export function sourceOf(snippet: Snippet): string {
   return snippet.lines

@@ -27,6 +27,8 @@ export const codeUiCopy = {
   install: 'pnpm add @codeui/solid',
   copyInstall: 'Copy the install command',
   componentsLabel: 'Components',
+  componentTotal: 41,
+  more: (count: number) => `+ ${count} more`,
   components: [
     'Button',
     'Segmented control',

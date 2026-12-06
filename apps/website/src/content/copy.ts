@@ -138,7 +138,7 @@ export const sectionCopy: Readonly<Record<SectionId, SectionCopy>> = {
   },
   agents: {
     anchor: 'agents',
-    heading: 'Ready for agents, with WebMCP and skills.',
+    heading: 'Ready for agents, with skills, the CLI and WebMCP.',
     eyebrow: {tone: 'neutral', label: 'For agents'},
   },
   faq: {anchor: 'faq', heading: 'Questions.'},

@@ -72,7 +72,7 @@ export const annotateCopy = {
       `Line ${line}, ${markNames[mark ?? 'none']}. Activate to change the mark.`,
   },
   alt: {
-    title: 'Alt text, already written.',
+    title: 'Alt text for screen readers.',
     body: 'One button copies the language, file name, line range and the code itself.',
     badge: 'ALT',
     label: 'Alt text',

@@ -173,7 +173,7 @@ export const animateStory: AnimateStory = {
 };
 
 export const animateCopy = {
-  lead: 'Each tab is a step. CodeImage works out what stayed, what went and what is new, and moves each piece of code to its place.',
+  lead: 'Put each version of your code in a tab. CodeImage animates the change, so viewers see what moved, what went and what is new.',
   description:
     'A scroll scene in four parts. Three tabs of the same getUser function become three steps. Code that two steps share slides to its new place, removed code fades out and new code fades in. The second step marks one line as removed and one as added. The third step adds a return type and focuses that line, so the rest dims. Beside the frame, the Animate panel lists the tabs with how long each one holds, and the transitions with their duration and easing. The frame then becomes an MP4 for social and a GIF for a README.',
   beatsLabel: 'Animate scene',
