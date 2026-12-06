@@ -33,3 +33,10 @@ export const footer = style({
   gap: themeVars.spacing['2'],
   padding: `0 ${themeVars.spacing['1']} ${themeVars.spacing['1']}`,
 });
+
+export const names = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '2px',
+  minWidth: 0,
+});

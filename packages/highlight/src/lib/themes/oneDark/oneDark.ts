@@ -7,6 +7,7 @@ export const oneDarkTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'One dark',
+    author: {name: 'Atom', url: 'https://github.com/atom/atom'},
     previewBackground: '#814CE2',
     terminal: {
       accent: '#c678dd',

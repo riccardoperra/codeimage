@@ -7,6 +7,10 @@ export const coldarkColdTheme = createTheme({
   properties: {
     darkMode: false,
     label: 'Coldark Cold',
+    author: {
+      name: 'Armand Philippot',
+      url: 'https://github.com/ArmandPhilippot/coldark',
+    },
     previewBackground:
       'linear-gradient(140deg, rgb(165, 142, 251), rgb(233, 191, 248))',
     terminal: {

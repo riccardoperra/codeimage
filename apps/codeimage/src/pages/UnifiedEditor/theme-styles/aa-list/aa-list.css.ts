@@ -43,7 +43,12 @@ export const row = style([
   },
 ]);
 
-export const label = style({flex: 1});
+export const label = style({
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  minWidth: 0,
+});
 
 export const check = style({
   flex: 'none',

@@ -23,11 +23,17 @@ export interface TerminalThemeProperties {
   tabs?: TerminalTabsTheme;
 }
 
+export interface ThemeAuthor {
+  name: string;
+  url?: string;
+}
+
 export interface CustomThemeProperties {
   /**
    * @description Label of theme box preview
    */
   label: string;
+  author?: ThemeAuthor;
   /**
    * @description Background of theme box preview
    */

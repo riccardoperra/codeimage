@@ -139,13 +139,13 @@
       "types": "./dist/lib/themes/vesper/index.d.ts",
       "import": "./dist/lib/themes/vesper/index.js"
     },
-    "./terracottaDark": {
-      "types": "./dist/lib/themes/terracottaDark/index.d.ts",
-      "import": "./dist/lib/themes/terracottaDark/index.js"
+    "./tanstackDark": {
+      "types": "./dist/lib/themes/tanstackDark/index.d.ts",
+      "import": "./dist/lib/themes/tanstackDark/index.js"
     },
-    "./terracottaLight": {
-      "types": "./dist/lib/themes/terracottaLight/index.d.ts",
-      "import": "./dist/lib/themes/terracottaLight/index.js"
+    "./tanstackLight": {
+      "types": "./dist/lib/themes/tanstackLight/index.d.ts",
+      "import": "./dist/lib/themes/tanstackLight/index.js"
     }
   },
   "typesVersions": {
@@ -246,11 +246,11 @@
       "vesper": [
         "./dist/lib/themes/vesper/index.d.ts"
       ],
-      "terracottaDark": [
-        "./dist/lib/themes/terracottaDark/index.d.ts"
+      "tanstackDark": [
+        "./dist/lib/themes/tanstackDark/index.d.ts"
       ],
-      "terracottaLight": [
-        "./dist/lib/themes/terracottaLight/index.d.ts"
+      "tanstackLight": [
+        "./dist/lib/themes/tanstackLight/index.d.ts"
       ]
     }
   },

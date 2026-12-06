@@ -7,6 +7,10 @@ export const duotoneSeaTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Duotone Sea',
+    author: {
+      name: 'Simurai',
+      url: 'https://simurai.com/projects/2016/01/01/duotone-themes',
+    },
     previewBackground:
       'linear-gradient(to right bottom, #1e737e, #186b76, #13636d, #0d5b65, #06535d)',
     terminal: {

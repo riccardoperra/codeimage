@@ -7,6 +7,7 @@ export const lightTheme = createTheme({
   properties: {
     darkMode: false,
     label: 'One light',
+    author: {name: 'Atom', url: 'https://github.com/atom/atom'},
     previewBackground: 'linear-gradient(62deg, #8EC5FC 0%, #E0C3FC 100%)',
     terminal: {
       accent: '#708',

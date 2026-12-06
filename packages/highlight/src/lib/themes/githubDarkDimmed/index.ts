@@ -8,6 +8,10 @@ export const githubDarkDimmedTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'GitHub Dark Dimmed',
+    author: {
+      name: 'GitHub',
+      url: 'https://github.com/primer/github-vscode-theme',
+    },
     previewBackground:
       'linear-gradient(140deg, rgb(241 160 61), rgb(192 74 65),  rgb(115, 52, 52))',
     terminal: {

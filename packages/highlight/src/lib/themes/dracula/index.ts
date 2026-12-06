@@ -7,6 +7,7 @@ export const draculaTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Dracula',
+    author: {name: 'Zeno Rocha', url: 'https://draculatheme.com'},
     previewBackground: `linear-gradient(135deg,  rgba(171,73,222,1) 0%,rgba(73,84,222,1) 100%)`,
     terminal: {
       accent: '#FF79C6',

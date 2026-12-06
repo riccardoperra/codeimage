@@ -167,3 +167,13 @@ export const modeIcon = style({
   flex: 'none',
   color: themeVars.dynamicColors.descriptionTextColor,
 });
+
+export const author = style({
+  display: 'block',
+  fontSize: themeVars.fontSize.xs,
+  lineHeight: 1.3,
+  color: themeVars.dynamicColors.descriptionTextColor,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+});

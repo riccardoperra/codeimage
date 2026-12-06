@@ -7,6 +7,10 @@ export const vitesseDarkTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Vitesse Dark',
+    author: {
+      name: 'Anthony Fu',
+      url: 'https://github.com/antfu/vscode-theme-vitesse',
+    },
     previewBackground: `linear-gradient(0deg, #6394bf, #a1b567)`,
     terminal: {
       accent: '#4d9375',

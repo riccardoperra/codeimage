@@ -12,9 +12,19 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.fleetDarkTheme),
   },
   {
-    id: 'vsCodeDarkTheme',
+    id: 'vesper',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.vsCodeDarkTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.vesperTheme),
+  },
+  {
+    id: 'tanstackDark',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.tanstackDarkTheme),
+  },
+  {
+    id: 'tanstackLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.tanstackLightTheme),
   },
   {
     id: 'vsCodeDark2026',
@@ -147,18 +157,8 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.materialLightTheme),
   },
   {
-    id: 'vesper',
+    id: 'vsCodeDarkTheme',
     // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.vesperTheme),
-  },
-  {
-    id: 'terracottaDark',
-    // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.terracottaDarkTheme),
-  },
-  {
-    id: 'terracottaLight',
-    // prettier-ignore
-    load: () => import('@codeimage/highlight/themes').then(m => m.terracottaLightTheme),
+    load: () => import('@codeimage/highlight/themes').then(m => m.vsCodeDarkTheme),
   },
 ];

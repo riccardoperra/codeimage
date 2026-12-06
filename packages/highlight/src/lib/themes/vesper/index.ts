@@ -7,6 +7,10 @@ export const vesperTheme = createTheme({
   properties: {
     darkMode: true,
     label: 'Vesper',
+    author: {
+      name: 'Rauno Freiberg',
+      url: 'https://github.com/raunofreiberg/vesper',
+    },
     previewBackground: 'linear-gradient(135deg, #FFC799 0%, #99FFE4 100%)',
     terminal: {
       main: background,

@@ -358,13 +358,13 @@
   },
   "apps/codeimage/src/components/WhatsNew/illustrations.css.ts": {
     "codeimage(no-comments)": 52,
-    "codeimage(no-global-style)": 55,
-    "eslint(max-lines)": 1133
+    "codeimage(no-global-style)": 54,
+    "eslint(max-lines)": 1124
   },
   "apps/codeimage/src/components/WhatsNew/illustrations.tsx": {
     "codeimage(no-comments)": 3,
     "codeimage(no-static-inline-style)": 8,
-    "eslint(max-lines)": 496,
+    "eslint(max-lines)": 494,
     "eslint(max-lines-per-function)": 1
   },
   "apps/codeimage/src/components/WhatsNew/motion.ts": {
@@ -982,14 +982,11 @@
   "apps/codeimage/src/pages/UnifiedEditor/theme-styles/browser.ts": {
     "codeimage(no-comments)": 22
   },
-  "apps/codeimage/src/pages/UnifiedEditor/theme-styles/orb/orb.css.ts": {
-    "codeimage(no-comments)": 1
-  },
   "apps/codeimage/src/pages/UnifiedEditor/theme-styles/picker.css.ts": {
     "codeimage(no-comments)": 9
   },
   "apps/codeimage/src/pages/UnifiedEditor/theme-styles/style.ts": {
-    "codeimage(no-comments)": 4,
+    "codeimage(no-comments)": 2,
     "typescript(no-non-null-assertion)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/theme-styles/window/window.css.ts": {

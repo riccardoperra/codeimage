@@ -8,6 +8,10 @@ export const githubLightTheme = createTheme({
   properties: {
     darkMode: false,
     label: 'GitHub Light',
+    author: {
+      name: 'GitHub',
+      url: 'https://github.com/primer/github-vscode-theme',
+    },
     previewBackground:
       'linear-gradient(-45deg, rgba(73,84,222,1) 0%,rgba(73,221,216,1) 100%)',
     terminal: {

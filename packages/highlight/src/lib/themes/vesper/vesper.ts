@@ -1,13 +1,9 @@
-import {EditorView} from '@codemirror/view';
 import {defineEditorTheme} from '../../core';
 
 export const background = '#101010';
 export const foreground = '#FFFFFF';
 
 export const vesper = [
-  EditorView.theme({
-    '&': {backgroundColor: background},
-  }),
   defineEditorTheme({
     darkMode: true,
     selection: {
