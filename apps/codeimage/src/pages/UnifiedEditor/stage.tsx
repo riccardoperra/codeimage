@@ -201,7 +201,11 @@ export function createStage(pageState: Accessor<EditorPageState>): Stage {
       // Every placeholder sits inside FitFrame, where the frame will be. The
       // export copy renders into a portal, so its place in the tree is free.
       return (
-        <div ref={setPillHost} class={shortcutStyles.canvas}>
+        <div
+          ref={setPillHost}
+          class={shortcutStyles.canvas}
+          data-animate-open={animation.open() || undefined}
+        >
           <EditorPopupHost value={popupHost}>
             <FitFrame
               onScaleChange={setScale}
@@ -223,7 +227,11 @@ export function createStage(pageState: Accessor<EditorPageState>): Stage {
               <PreviewFrame ref={setExportRef} />
             </FitFrame>
           </EditorPopupHost>
-          <div ref={setPopupHost} class={snippetStyles.popupHost} />
+          <div
+            ref={setPopupHost}
+            class={snippetStyles.popupHost}
+            hidden={animation.playback().state !== 'editing'}
+          />
           <Show when={!compact() && pageState().kind !== 'read-only'}>
             <ShortcutHelp canvas={pillHost} editable={pageState().editable} />
           </Show>

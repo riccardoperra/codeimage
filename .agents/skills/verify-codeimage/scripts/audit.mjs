@@ -7,6 +7,7 @@ import {auditLineMarks} from './audit-line-marks.mjs';
 import {auditLineMarksNews} from './audit-line-marks-news.mjs';
 import {auditWhatsNew} from './audit-whats-new.mjs';
 import {auditExportNotifications} from './audit-export-notifications.mjs';
+import {verifyDefaultRenderer} from './export-dialog.mjs';
 import {auditEditor} from './editor-responsiveness.mjs';
 import {auditColourModes} from './appearance-modes.mjs';
 import {auditKeyboard} from './shortcut-help.mjs';
@@ -323,19 +324,15 @@ export async function audit({page, context, base, out, server}) {
       .getByRole('tab', {name: 'PNG', exact: true})
       .click();
     await closeSettings();
-    await settings('experiments');
-    const renderer = page.locator('#settings-rendering-engine');
-    if (!(await renderer.isChecked())) await renderer.press('Space');
-    await page.locator('#settings-rendering-engine:checked').waitFor({
-      state: 'attached',
+    await verifyDefaultRenderer({
+      page,
+      settings,
+      closeSettings,
+      doctor,
+      download,
     });
-    await closeSettings();
-    PNG.sync.read(await download('takumi.png'));
     page.off('console', observe);
     assert.deepEqual(fallbacks, [], 'Takumi should not fall back');
-    await settings('experiments');
-    await renderer.press('Space');
-    await closeSettings();
   });
   await feature('secrets', async () => {
     await editor().fill('const api_key = "active-r4nd0m-K7v9Qp2X";');

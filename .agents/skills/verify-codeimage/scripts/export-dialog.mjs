@@ -1,6 +1,47 @@
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {readFile} from 'node:fs/promises';
+import {PNG} from 'pngjs';
+
+export async function verifyDefaultRenderer({
+  page,
+  settings,
+  closeSettings,
+  doctor,
+  download,
+}) {
+  const renderer = page.getByRole('switch', {
+    name: 'Use Takumi rendering engine',
+  });
+  await settings('experiments');
+  assert.equal(
+    await renderer.isChecked(),
+    true,
+    'Takumi is the default renderer',
+  );
+  await closeSettings();
+  PNG.sync.read(await download('takumi.png'));
+
+  await settings('experiments');
+  await renderer.press('Space');
+  await closeSettings();
+  await doctor('/');
+  await settings('experiments');
+  assert.equal(
+    await renderer.isChecked(),
+    false,
+    'The renderer opt-out survives reload',
+  );
+  await page
+    .getByRole('button', {name: 'Restore defaults', exact: true})
+    .click();
+  assert.equal(
+    await renderer.isChecked(),
+    true,
+    'Restore defaults selects Takumi',
+  );
+  await closeSettings();
+}
 
 export async function verifyExportNotification({page, editor, download}) {
   await editor().fill('const exportNotification = true;');

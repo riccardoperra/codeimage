@@ -12,7 +12,7 @@ import {getUmami} from '@core/constants/umami';
 import {useNavigate} from '@solidjs/router';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import type {Component} from 'solid-js';
-import type {JSX} from '@solidjs/web';
+import {Dynamic, type JSX} from '@solidjs/web';
 import {
   createMemo,
   createSignal,
@@ -24,7 +24,6 @@ import {
   Switch,
 } from 'solid-js';
 import {createResource} from '@codeimage/store/plugins/create-resource';
-import {Dynamic} from '@solidjs/web';
 import {illustrations} from '../../../components/WhatsNew/illustrations';
 import {
   releaseDate,
@@ -564,12 +563,13 @@ export function createSettingSections(model: EditorControlsModel) {
         variant={'secondary'}
         ghost
         disabled={
-          !preferences.experimenting() && config.get.renderer === 'dom-export'
+          !preferences.experimenting() &&
+          config.get.renderer === config.defaultRenderer
         }
         leftIcon={<RestoreIcon size={16} />}
         onClick={() => {
           preferences.restoreDefaults();
-          config.setRenderer('dom-export');
+          config.setRenderer(config.defaultRenderer);
         }}
       >
         {t('editor.restoreDefaults')}

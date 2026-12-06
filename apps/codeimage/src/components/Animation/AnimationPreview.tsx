@@ -38,7 +38,10 @@ export function AnimationPreview(
   const style = useFrameCodeStyle();
   const owner = getOwner();
   const [t] = useI18n<AppLocaleEntries>();
-  const previewing = () => animation.playback().state !== 'editing';
+  const playbackState = () => animation.playback().state;
+  const previewing = () => playbackState() !== 'editing';
+  const moving = () =>
+    playbackState() === 'playing' || playbackState() === 'scrubbing';
   // Part of the plan's key, so a plan that failed is made again.
   const [failures, setFailures] = createSignal(0);
 
@@ -101,7 +104,7 @@ export function AnimationPreview(
   const ready = () => previewing() && planned() !== undefined;
   const [focusPreview, setFocusPreview] = createSignal(false);
   createEffect(
-    () => animation.playback().state === 'playing',
+    () => playbackState() === 'playing',
     playing => {
       setFocusPreview(playing);
     },
@@ -127,7 +130,7 @@ export function AnimationPreview(
   // into the frame store, which sizes the export frame. Opacity hides it,
   // since its background sets its own visibility.
   return (
-    <div class={styles.layers}>
+    <div class={styles.layers} data-preview-moving={moving() || undefined}>
       <div
         class={styles.layer}
         inert={ready() || undefined}
@@ -135,14 +138,14 @@ export function AnimationPreview(
       >
         {props.children}
       </div>
-      <Show when={animation.open() && props.pillHost} keyed>
+      <Show when={!moving() && animation.open() && props.pillHost} keyed>
         {host => (
           <Portal mount={host}>
             <AnimateModeBadge />
           </Portal>
         )}
       </Show>
-      <Show when={ready() && props.pillHost} keyed>
+      <Show when={!moving() && ready() && props.pillHost} keyed>
         {host => (
           <Portal mount={host}>
             <PreviewPill />
