@@ -157,6 +157,66 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     load: () => import('@codeimage/highlight/themes').then(m => m.materialLightTheme),
   },
   {
+    id: 'catppuccinMocha',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.catppuccinMochaTheme),
+  },
+  {
+    id: 'catppuccinLatte',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.catppuccinLatteTheme),
+  },
+  {
+    id: 'tokyoNight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.tokyoNightTheme),
+  },
+  {
+    id: 'tokyoNightLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.tokyoNightLightTheme),
+  },
+  {
+    id: 'rosePine',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.rosePineTheme),
+  },
+  {
+    id: 'rosePineDawn',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.rosePineDawnTheme),
+  },
+  {
+    id: 'kanagawa',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.kanagawaTheme),
+  },
+  {
+    id: 'gruvboxMaterialDark',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.gruvboxMaterialDarkTheme),
+  },
+  {
+    id: 'nord',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.nordTheme),
+  },
+  {
+    id: 'ayuMirage',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.ayuMirageTheme),
+  },
+  {
+    id: 'ayuLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.ayuLightTheme),
+  },
+  {
+    id: 'vitesseLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.vitesseLightTheme),
+  },
+  {
     id: 'vsCodeDarkTheme',
     // prettier-ignore
     load: () => import('@codeimage/highlight/themes').then(m => m.vsCodeDarkTheme),

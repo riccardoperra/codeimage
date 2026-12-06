@@ -146,6 +146,54 @@
     "./tanstackLight": {
       "types": "./dist/lib/themes/tanstackLight/index.d.ts",
       "import": "./dist/lib/themes/tanstackLight/index.js"
+    },
+    "./catppuccinMocha": {
+      "types": "./dist/lib/themes/catppuccinMocha/index.d.ts",
+      "import": "./dist/lib/themes/catppuccinMocha/index.js"
+    },
+    "./catppuccinLatte": {
+      "types": "./dist/lib/themes/catppuccinLatte/index.d.ts",
+      "import": "./dist/lib/themes/catppuccinLatte/index.js"
+    },
+    "./tokyoNight": {
+      "types": "./dist/lib/themes/tokyoNight/index.d.ts",
+      "import": "./dist/lib/themes/tokyoNight/index.js"
+    },
+    "./tokyoNightLight": {
+      "types": "./dist/lib/themes/tokyoNightLight/index.d.ts",
+      "import": "./dist/lib/themes/tokyoNightLight/index.js"
+    },
+    "./rosePine": {
+      "types": "./dist/lib/themes/rosePine/index.d.ts",
+      "import": "./dist/lib/themes/rosePine/index.js"
+    },
+    "./rosePineDawn": {
+      "types": "./dist/lib/themes/rosePineDawn/index.d.ts",
+      "import": "./dist/lib/themes/rosePineDawn/index.js"
+    },
+    "./kanagawa": {
+      "types": "./dist/lib/themes/kanagawa/index.d.ts",
+      "import": "./dist/lib/themes/kanagawa/index.js"
+    },
+    "./gruvboxMaterialDark": {
+      "types": "./dist/lib/themes/gruvboxMaterialDark/index.d.ts",
+      "import": "./dist/lib/themes/gruvboxMaterialDark/index.js"
+    },
+    "./nord": {
+      "types": "./dist/lib/themes/nord/index.d.ts",
+      "import": "./dist/lib/themes/nord/index.js"
+    },
+    "./ayuMirage": {
+      "types": "./dist/lib/themes/ayuMirage/index.d.ts",
+      "import": "./dist/lib/themes/ayuMirage/index.js"
+    },
+    "./ayuLight": {
+      "types": "./dist/lib/themes/ayuLight/index.d.ts",
+      "import": "./dist/lib/themes/ayuLight/index.js"
+    },
+    "./vitesseLight": {
+      "types": "./dist/lib/themes/vitesseLight/index.d.ts",
+      "import": "./dist/lib/themes/vitesseLight/index.js"
     }
   },
   "typesVersions": {
@@ -251,6 +299,42 @@
       ],
       "tanstackLight": [
         "./dist/lib/themes/tanstackLight/index.d.ts"
+      ],
+      "catppuccinMocha": [
+        "./dist/lib/themes/catppuccinMocha/index.d.ts"
+      ],
+      "catppuccinLatte": [
+        "./dist/lib/themes/catppuccinLatte/index.d.ts"
+      ],
+      "tokyoNight": [
+        "./dist/lib/themes/tokyoNight/index.d.ts"
+      ],
+      "tokyoNightLight": [
+        "./dist/lib/themes/tokyoNightLight/index.d.ts"
+      ],
+      "rosePine": [
+        "./dist/lib/themes/rosePine/index.d.ts"
+      ],
+      "rosePineDawn": [
+        "./dist/lib/themes/rosePineDawn/index.d.ts"
+      ],
+      "kanagawa": [
+        "./dist/lib/themes/kanagawa/index.d.ts"
+      ],
+      "gruvboxMaterialDark": [
+        "./dist/lib/themes/gruvboxMaterialDark/index.d.ts"
+      ],
+      "nord": [
+        "./dist/lib/themes/nord/index.d.ts"
+      ],
+      "ayuMirage": [
+        "./dist/lib/themes/ayuMirage/index.d.ts"
+      ],
+      "ayuLight": [
+        "./dist/lib/themes/ayuLight/index.d.ts"
+      ],
+      "vitesseLight": [
+        "./dist/lib/themes/vitesseLight/index.d.ts"
       ]
     }
   },
