@@ -17,7 +17,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it('uses dom-export by default without invoking Takumi', async () => {
+it('uses dom-export when selected without invoking Takumi', async () => {
   const {createRasterizer} = await import('./index');
   await createRasterizer('dom-export', 'blob')(document.createElement('div'), {
     format: 'png',

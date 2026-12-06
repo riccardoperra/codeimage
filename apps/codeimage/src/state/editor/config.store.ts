@@ -16,6 +16,8 @@ export interface ConfigState {
   renderer: RasterizerName;
 }
 
+const DEFAULT_RENDERER: RasterizerName = 'takumi';
+
 declare global {
   interface Window {
     toggleDevMode: () => void;
@@ -29,7 +31,7 @@ function getDefaultConfig(): ConfigState {
     fonts: [...SUPPORTED_FONTS],
     systemFonts: [],
     devMode: false,
-    renderer: 'dom-export',
+    renderer: DEFAULT_RENDERER,
   };
 }
 
@@ -107,6 +109,7 @@ export const EditorConfigStore = defineStore(() => getDefaultConfig())
     });
 
     return {
+      defaultRenderer: DEFAULT_RENDERER,
       toggleDevMode,
       setRenderer,
     };
