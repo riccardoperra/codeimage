@@ -21,8 +21,8 @@ import {Nav} from '~/sections/Nav/Nav';
 const Animate = lazy(() => import('~/sections/Animate/Animate'));
 const Looks = lazy(() => import('~/sections/Looks/Looks'));
 const Annotate = lazy(() => import('~/sections/Annotate/Annotate'));
-const Export = lazy(() => import('~/sections/Export/Export'));
 const Cli = lazy(() => import('~/sections/Cli/Cli'));
+const Export = lazy(() => import('~/sections/Export/Export'));
 const Agents = lazy(() => import('~/sections/Agents/Agents'));
 const Faq = lazy(() => import('~/sections/Faq/Faq'));
 const CodeUi = lazy(() => import('~/sections/CodeUi/CodeUi'));
@@ -98,10 +98,10 @@ function Home() {
         <Agents />
         <Looks />
         <Annotate editor={editor} commandMenu={commandMenu} />
+        <Cli />
         <NoHydration>
           <Export />
         </NoHydration>
-        <Cli />
         <Faq />
         <CodeUi />
         <NoHydration>

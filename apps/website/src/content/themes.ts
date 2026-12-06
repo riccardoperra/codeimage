@@ -3,6 +3,14 @@ import {newEditorThemes} from './newEditorThemes';
 
 export type {EditorTheme, EditorThemeId} from './editorThemeTypes';
 
+export const featuredEditorThemeIds: readonly EditorThemeId[] = [
+  'vesper',
+  'tanstackDark',
+  'tanstackLight',
+  'vsCodeDark2026',
+  'nord',
+];
+
 export const editorThemes: Readonly<Record<EditorThemeId, EditorTheme>> = {
   ...newEditorThemes,
   dracula: {
@@ -49,29 +57,6 @@ export const editorThemes: Readonly<Record<EditorThemeId, EditorTheme>> = {
       comment: '#898989',
       punctuation: '#d1d1d1',
       plain: '#d1d1d1',
-    },
-  },
-  githubLight: {
-    id: 'githubLight',
-    name: 'GitHub Light',
-    scheme: 'light',
-    background: '#ffffff',
-    foreground: '#1F2328',
-    accent: '#cf222e',
-    frame:
-      'linear-gradient(-45deg, rgba(73,84,222,1) 0%,rgba(73,221,216,1) 100%)',
-    syntax: {
-      keyword: '#cf222e',
-      string: '#0a3069',
-      number: '#0a3069',
-      function: '#6639ba',
-      type: '#0550ae',
-      tag: '#116329',
-      attribute: '#0550ae',
-      property: '#0a3069',
-      comment: '#57606a',
-      punctuation: '#bf8700',
-      plain: '#1F2328',
     },
   },
   materialOcean: {
@@ -142,29 +127,6 @@ export const editorThemes: Readonly<Record<EditorThemeId, EditorTheme>> = {
       plain: '#e4f0fb',
     },
   },
-  synthwave84: {
-    id: 'synthwave84',
-    name: 'SynthWave ’84',
-    scheme: 'dark',
-    background: '#261f3e',
-    foreground: '#ff7edb',
-    accent: '#fede5d',
-    frame:
-      'linear-gradient(to right top, #7f469d, #8242aa, #833db7, #8338c4, #8233d2, #8a35da, #9336e2, #9b38ea, #af41ee, #c24af2, #d554f7, #e65ffb)',
-    syntax: {
-      keyword: '#fede5d',
-      string: '#ff8b39',
-      number: '#ff8b39',
-      function: '#36f9f6',
-      type: '#fe4450',
-      tag: '#fe4450',
-      attribute: '#ff7edb',
-      property: '#ff7edb',
-      comment: '#848bbd',
-      punctuation: '#ff8b39',
-      plain: '#ff7edb',
-    },
-  },
   vsCodeDark2026: {
     id: 'vsCodeDark2026',
     name: 'VSCode Dark 2026',
@@ -185,28 +147,6 @@ export const editorThemes: Readonly<Record<EditorThemeId, EditorTheme>> = {
       comment: '#8b949e',
       punctuation: '#BBBEBF',
       plain: '#BBBEBF',
-    },
-  },
-  vsCodeLight2026: {
-    id: 'vsCodeLight2026',
-    name: 'VSCode Light 2026',
-    scheme: 'light',
-    background: '#FFFFFF',
-    foreground: '#202020',
-    accent: '#cf222e',
-    frame: 'linear-gradient(135deg, #0069CC 0%, #8250df 100%)',
-    syntax: {
-      keyword: '#cf222e',
-      string: '#0a3069',
-      number: '#098658',
-      function: '#8250df',
-      type: '#267f99',
-      tag: '#116329',
-      attribute: '#e50000',
-      property: '#1f2328',
-      comment: '#6e7781',
-      punctuation: '#202020',
-      plain: '#202020',
     },
   },
   xCodeLight: {

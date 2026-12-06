@@ -1,18 +1,17 @@
 import type {TokenKind} from './code';
 
 export type EditorThemeId =
+  | 'catppuccinLatte'
   | 'dracula'
   | 'fleetDark'
-  | 'githubLight'
   | 'materialOcean'
   | 'nightOwlTheme'
+  | 'nord'
   | 'poimandres'
-  | 'synthwave84'
   | 'tanstackDark'
   | 'tanstackLight'
   | 'vesper'
   | 'vsCodeDark2026'
-  | 'vsCodeLight2026'
   | 'xCodeLight';
 
 export type EditorTheme = {

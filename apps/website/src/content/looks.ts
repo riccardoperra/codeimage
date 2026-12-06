@@ -1,5 +1,5 @@
 import type {Border, Snippet, Surface, WindowStyle} from './code';
-import type {EditorThemeId} from './themes';
+import {featuredEditorThemeIds, type EditorThemeId} from './themes';
 
 export const looksCopy = {
   windows: {
@@ -39,20 +39,16 @@ export const looksCopy = {
       body: 'Save the theme, background, window and font as a preset. Apply it to the next snippet, or copy it as JSON for the CLI.',
     },
     {
-      title: 'Your snippets, saved.',
-      body: 'Sign in to keep projects and open them from any device.',
+      title: 'Coding fonts.',
+      body: 'Choose a font like Fira Code, adjust its weight and toggle ligatures.',
     },
   ],
 } as const;
 
 export const looksThemeIds: readonly EditorThemeId[] = [
-  'vesper',
-  'tanstackDark',
-  'tanstackLight',
+  ...featuredEditorThemeIds,
+  'catppuccinLatte',
   'dracula',
-  'vsCodeDark2026',
-  'githubLight',
-  'synthwave84',
   'poimandres',
 ];
 

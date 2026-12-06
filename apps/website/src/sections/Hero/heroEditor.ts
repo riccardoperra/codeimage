@@ -3,7 +3,7 @@ import {createStore, produce} from 'solid-js/store';
 import type {BackgroundId} from '~/content/backgrounds';
 import type {WindowStyle} from '~/content/code';
 import type {SocialSizeId} from '~/content/sizes';
-import type {EditorThemeId} from '~/content/themes';
+import {featuredEditorThemeIds, type EditorThemeId} from '~/content/themes';
 import {cssDuration} from '~/core/cssTokens';
 import {prefersReducedMotion} from '~/core/inputModality';
 
@@ -40,11 +40,7 @@ export type HeroEditor = {
 
 export const heroThemeIds: readonly EditorThemeId[] = [
   'fleetDark',
-  'vsCodeDark2026',
-  'vsCodeLight2026',
-  'dracula',
-  'nightOwlTheme',
-  'synthwave84',
+  ...featuredEditorThemeIds,
 ];
 
 export const heroBackgroundIds: readonly BackgroundId[] = [
