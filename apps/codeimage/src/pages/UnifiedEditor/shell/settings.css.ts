@@ -1,4 +1,5 @@
 import {themeVars, withThemeMode} from '@codeimage/ui';
+import {tokens} from '@codeui/solid/tokens';
 import {globalStyle, style} from '@vanilla-extract/css';
 
 const c = themeVars.dynamicColors;
@@ -299,6 +300,7 @@ export const island = style({
   padding: '6px 0',
   borderRadius: '16px',
   background: c.background,
+  boxShadow: `inset 0 0 0 ${tokens.border.width} ${tokens.border.island}`,
 });
 
 export const row = style({
@@ -566,96 +568,6 @@ export const empty = style({
   textAlign: 'center',
 });
 
-/* Choices with a picture: three across, stacked on a phone. */
-
-export const cards = style({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-  gap: themeVars.spacing['2'],
-  '@media': {
-    [phone]: {gridTemplateColumns: 'minmax(0, 1fr)'},
-  },
-});
-
-export const card = style({position: 'relative', display: 'flex'});
-
-// A card on the island, with no border. The selected one gets a ring, as the
-// theme cards do.
-export const cardLabel = style({
-  display: 'flex',
-  flex: 1,
-  flexDirection: 'column',
-  gap: themeVars.spacing['1'],
-  padding: themeVars.spacing['3'],
-  borderRadius: '12px',
-  background: c.input.backgroundColor,
-  cursor: 'pointer',
-  userSelect: 'none',
-  transition: `transform 160ms ${easeOut}`,
-  selectors: {
-    '&:active': {transform: 'scale(0.98)'},
-    [`${card}[data-checked] &`]: {
-      outline: `2px solid ${c.primary}`,
-      outlineOffset: '-2px',
-    },
-    'input:focus-visible + &': focusRing,
-    // The island is grey in light mode, so the card is white there.
-    ...withThemeMode({light: {background: themeVars.backgroundColor.white}}),
-  },
-  '@media': {
-    [reducedMotion]: {
-      transition: 'none',
-      selectors: {'&:active': {transform: 'none'}},
-    },
-    [phone]: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: themeVars.spacing['3'],
-    },
-  },
-});
-
-export const preview = style({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  height: '68px',
-  marginBottom: themeVars.spacing['1'],
-  borderRadius: '8px',
-  background: c.panel.background,
-  color: c.baseText,
-  selectors: {
-    ...withThemeMode({light: {background: c.background}}),
-  },
-  '@media': {
-    [phone]: {
-      flex: 'none',
-      width: '112px',
-      marginBottom: 0,
-    },
-  },
-});
-
-export const cardText = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '2px',
-  minWidth: 0,
-});
-
-export const cardName = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: themeVars.spacing['2'],
-  // As tall with the Default tag as without it.
-  minHeight: '20px',
-  fontSize: themeVars.fontSize.sm,
-  fontWeight: themeVars.fontWeight.medium,
-  selectors: {
-    [`${card}[data-checked] &`]: {fontWeight: themeVars.fontWeight.semibold},
-  },
-});
-
 /** Marks the choice that is on before any other is made. */
 export const tag = style({
   padding: '1px 6px',
@@ -665,12 +577,6 @@ export const tag = style({
   fontSize: '11px',
   fontWeight: themeVars.fontWeight.medium,
   lineHeight: '14px',
-});
-
-export const cardHint = style({
-  color: c.descriptionTextColor,
-  fontSize: themeVars.fontSize.xs,
-  lineHeight: 1.35,
 });
 
 /* The wireframes: the canvas and its frame in the text colour, the controls in the accent. */

@@ -3,6 +3,7 @@ import {getExportCanvasStore} from '@codeimage/store/canvas';
 import {getFrameState} from '@codeimage/store/editor/frame';
 import {getUiStore} from '@codeimage/store/ui';
 import type {AppLocaleEntries} from '../../../i18n';
+import {COLOUR_MODES} from '../../../theme/appearance';
 import type {Command} from '../command-menu/commands';
 import type {Component} from 'solid-js';
 import type {Exporter} from './export';
@@ -22,13 +23,7 @@ import {
   ShareIcon,
   StackIcon,
 } from './icons';
-import {
-  COLOUR_MODES,
-  LAYOUTS,
-  PANEL_NAVS,
-  preferences,
-  THEME_CARDS,
-} from './preferences';
+import {LAYOUTS, PANEL_NAVS, preferences, THEME_CARDS} from './preferences';
 import {SECTIONS, settings} from './settings-state';
 import type {SectionId} from './settings-state';
 

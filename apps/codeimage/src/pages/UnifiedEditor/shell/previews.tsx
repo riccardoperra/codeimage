@@ -1,7 +1,8 @@
 import {createId} from '@core/helpers/create-id';
 import type {JSX} from '@solidjs/web';
 import {Match, Switch} from 'solid-js';
-import type {ColourModeId, LayoutId, PanelNav, PanelSide} from './preferences';
+import type {ColourModeId} from '../../../theme/appearance';
+import type {LayoutId, PanelNav, PanelSide} from './preferences';
 import * as styles from './settings.css';
 
 function Wire(props: {children: JSX.Element}) {
@@ -182,11 +183,6 @@ export function LayoutPreview(props: {
   );
 }
 
-/**
- * One colour mode as an orb: a night sphere with a few stars, a day sphere
- * with a soft halo, and for System a sphere lit on one side and dark on the
- * other. The colours stand for the modes, so they do not follow the theme.
- */
 export function ColourModeOrb(props: {mode: ColourModeId}) {
   const id = createId();
   const url = (name: string) => `url(#${id}-${name})`;
@@ -203,6 +199,11 @@ export function ColourModeOrb(props: {mode: ColourModeId}) {
           <stop offset="0" stop-color="#5b5f86" />
           <stop offset="0.55" stop-color="#262a45" />
           <stop offset="1" stop-color="#0d0f1c" />
+        </radialGradient>
+        <radialGradient id={`${id}-obsidian`} cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stop-color="#424242" />
+          <stop offset="0.55" stop-color="#141414" />
+          <stop offset="1" stop-color="#000000" />
         </radialGradient>
         <radialGradient id={`${id}-day`} cx="0.35" cy="0.3" r="0.8">
           <stop offset="0" stop-color="#ffffff" />
@@ -233,6 +234,15 @@ export function ColourModeOrb(props: {mode: ColourModeId}) {
             <circle cx="16" cy="45" r="0.9" />
             <circle cx="77" cy="26" r="0.7" />
           </g>
+        </Match>
+        <Match when={props.mode === 'obsidian'}>
+          <circle
+            cx="52"
+            cy="30"
+            r="21"
+            fill={url('obsidian')}
+            stroke="#747474"
+          />
         </Match>
         <Match when={props.mode === 'light'}>
           <circle cx="52" cy="30" r="29" fill={url('halo')} />

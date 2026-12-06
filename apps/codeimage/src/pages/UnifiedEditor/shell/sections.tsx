@@ -9,7 +9,6 @@ import {RangeField} from '@codeimage/ui';
 import {Button} from '@codeui/solid';
 import {appEnvironment} from '@core/configuration';
 import {getUmami} from '@core/constants/umami';
-import {RadioGroup} from '@ui/RadioGroup/RadioGroup';
 import {useNavigate} from '@solidjs/router';
 import {SegmentedField} from '@ui/SegmentedField/SegmentedField';
 import type {Component} from 'solid-js';
@@ -37,8 +36,10 @@ import {CopyAltTextButton} from '../../../components/Toolbar/CopyAltTextButton';
 import {ExportExtension} from '../../../hooks/use-export-image';
 import {EXPORT_SCALES, exportFormats, JPEG_QUALITY} from './export-formats';
 import type {AppLocaleEntries} from '../../../i18n';
+import {COLOUR_MODES} from '../../../theme/appearance';
 import {SwitchField} from '../controls/fields';
 import type {EditorControlsModel} from '../model';
+import {ChoiceCards} from './ChoiceCards';
 import {
   AboutIcon,
   AppearanceIcon,
@@ -52,7 +53,6 @@ import {
   RestoreIcon,
 } from './icons';
 import {
-  COLOUR_MODES,
   PANEL_NAVS,
   DEFAULT_CARDS,
   DEFAULT_LAYOUT,
@@ -111,55 +111,6 @@ export interface SettingSection {
   /** An action for the whole section, beside the intro. */
   readonly action?: () => JSX.Element;
   readonly groups: () => readonly SettingGroup[];
-}
-
-interface CardOption<T extends string> {
-  readonly id: T;
-  readonly name: string;
-  readonly hint: string;
-}
-
-/** One choice out of a few, each with a picture of what it gives. */
-function ChoiceCards<T extends string>(props: {
-  label: string;
-  options: readonly CardOption<T>[];
-  value: string;
-  /** The option that is on before any choice, which gets a tag. */
-  default: T;
-  onChange: (value: T) => void;
-  preview: (option: CardOption<T>) => JSX.Element;
-}) {
-  const [t] = useI18n<AppLocaleEntries>();
-  return (
-    <RadioGroup
-      class={styles.cards}
-      aria-label={props.label}
-      value={props.value}
-      onChange={value => props.onChange(value as T)}
-    >
-      <For each={props.options}>
-        {option => (
-          <RadioGroup.Item value={option.id} class={styles.card}>
-            <RadioGroup.ItemInput />
-            <RadioGroup.ItemLabel class={styles.cardLabel}>
-              <span class={styles.preview} aria-hidden="true">
-                {props.preview(option)}
-              </span>
-              <span class={styles.cardText}>
-                <span class={styles.cardName}>
-                  <span>{option.name}</span>
-                  <Show when={option.id === props.default}>
-                    <span class={styles.tag}>{t('editor.default')}</span>
-                  </Show>
-                </span>
-                <span class={styles.cardHint}>{option.hint}</span>
-              </span>
-            </RadioGroup.ItemLabel>
-          </RadioGroup.Item>
-        )}
-      </For>
-    </RadioGroup>
-  );
 }
 
 /** The kit's segmented control at the kit's height, as wide as its options need. */

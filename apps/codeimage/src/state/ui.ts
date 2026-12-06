@@ -7,11 +7,12 @@ import {createPrefersDark} from '@solid-primitives/media';
 import {createMemo} from 'solid-js';
 import type {Store} from 'statebuilder';
 import {defineStore, createPlugin} from 'statebuilder';
+import type {ColourModeId} from '../theme/appearance';
 
 type Theme = 'light' | 'dark';
 
 export interface GlobalUiState {
-  themeMode: Theme | 'system';
+  themeMode: ColourModeId;
   locale: string;
 }
 
@@ -26,8 +27,9 @@ const withUiThemeModeListener = createPlugin.typed<Store<GlobalUiState>>()(
 
     return {
       currentTheme: createMemo<Theme>(() => {
-        if (store.get.themeMode !== 'system') return store.get.themeMode;
-        return dark() ? 'dark' : 'light';
+        const mode = store.get.themeMode;
+        if (mode === 'system') return dark() ? 'dark' : 'light';
+        return mode === 'light' ? 'light' : 'dark';
       }),
     };
   },
