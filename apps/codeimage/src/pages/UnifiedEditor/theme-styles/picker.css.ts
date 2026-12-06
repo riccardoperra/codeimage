@@ -189,3 +189,30 @@ export const creditLink = style({
     },
   },
 });
+
+export const wash = style({
+  flex: 'none',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: themeVars.spacing['3'],
+});
+
+export const washText = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: themeVars.spacing['1'],
+  minWidth: 0,
+});
+
+export const washLabel = style({
+  fontSize: themeVars.fontSize.sm,
+  fontWeight: themeVars.fontWeight.medium,
+  color: themeVars.dynamicColors.panel.textColor,
+});
+
+export const washHint = style({
+  fontSize: themeVars.fontSize.xs,
+  lineHeight: 1.4,
+  color: themeVars.dynamicColors.descriptionTextColor,
+});

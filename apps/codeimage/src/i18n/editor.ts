@@ -67,6 +67,8 @@ const en = {
     'How the theme picker draws each theme: a miniature window or a compact Aa row.',
   windowHint: 'A miniature of the window',
   themeCredit: '{{theme}} by {{author}}',
+  washHint:
+    'Tints the window with the theme colour. Also under {{window}} › {{surface}}.',
   aa: 'Aa list',
   aaHint: 'One compact row per theme',
   exportHint: 'What Export gives. The Export button uses these at once.',
@@ -277,6 +279,8 @@ const it = {
     'Come il selettore mostra ogni tema: una finestra in miniatura o una riga Aa compatta.',
   windowHint: 'Una miniatura della finestra',
   themeCredit: '{{theme}} di {{author}}',
+  washHint:
+    'Colora la finestra con il colore del tema. Si trova anche in {{window}} › {{surface}}.',
   aa: 'Elenco Aa',
   aaHint: 'Una riga compatta per tema',
   exportHint: 'Le impostazioni usate dal pulsante Esporta.',
@@ -490,6 +494,8 @@ const de = {
     'Wie die Themenauswahl jedes Thema zeigt: als Fensterminiatur oder als kompakte Aa-Zeile.',
   windowHint: 'Eine Miniatur des Fensters',
   themeCredit: '{{theme}} von {{author}}',
+  washHint:
+    'Färbt das Fenster in der Farbe des Themes. Auch unter {{window}} › {{surface}}.',
   aa: 'Aa-Liste',
   aaHint: 'Eine kompakte Zeile pro Thema',
   exportHint: 'Diese Einstellungen werden beim Export sofort verwendet.',
@@ -702,6 +708,8 @@ const es = {
     'Cómo muestra el selector cada tema: una ventana en miniatura o una fila Aa compacta.',
   windowHint: 'Una miniatura de la ventana',
   themeCredit: '{{theme}} de {{author}}',
+  washHint:
+    'Tiñe la ventana con el color del tema. También en {{window}} › {{surface}}.',
   aa: 'Lista Aa',
   aaHint: 'Una fila compacta por tema',
   exportHint: 'El botón Exportar usa estos ajustes directamente.',
