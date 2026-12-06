@@ -5,6 +5,7 @@ import {Button} from '~/components/Button/Button';
 import {ArrowDownIcon, GitHubIcon} from '~/components/Icon/icons';
 import {heroCopy, sectionCopy} from '~/content/copy';
 import {editorUrl, repositoryUrl} from '~/core/constants';
+import {cssDuration} from '~/core/cssTokens';
 import type {RepositoryStars} from '~/core/repositoryStats';
 import layout from '~/styles/layout.module.css';
 import {ProofStrip} from '../ProofStrip/ProofStrip';
@@ -43,11 +44,12 @@ export function Hero(props: HeroProps) {
 
   onMount(() => {
     const reveal = accent?.firstElementChild?.getAnimations()[0];
-    const delay = reveal?.effect?.getTiming().delay ?? 0;
+    const revealDelay = reveal?.effect?.getTiming().delay ?? 0;
+    const pause = cssDuration('--cui-motion-duration-normal');
     const elapsed = Number(reveal?.currentTime ?? 0);
     const timer = setTimeout(
       props.editor.release,
-      Math.max(0, delay - elapsed),
+      Math.max(0, revealDelay + pause - elapsed),
     );
     onCleanup(() => clearTimeout(timer));
   });

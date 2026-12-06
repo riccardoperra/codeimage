@@ -20,7 +20,7 @@ export const agentsCopy = {
   demo: 'An agent makes a code image',
   requests: {
     agent:
-      '/codeimage make an image of the fix I just made, in Dracula, sized for X.',
+      '$codeimage make an image of the fix I just made, in Dracula, sized for X.',
     browser: 'Make an image of the fix I just made, in Dracula, sized for X.',
   } satisfies Record<AgentMode, string>,
   you: 'You',
@@ -77,8 +77,8 @@ export const agentsCopy = {
       copy: 'Copy the install command',
       followUp: [
         'Then ask for an image or a video, or type ',
-        {code: '/codeimage'},
-        ' in Claude Code.',
+        {code: '$codeimage'},
+        ' in Codex.',
       ] satisfies RichText,
     },
     ask: {
