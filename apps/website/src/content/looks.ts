@@ -24,7 +24,7 @@ export const looksCopy = {
     >,
   },
   themes: {
-    title: '30 editor themes.',
+    title: '31 editor themes.',
     body: 'Hover a theme to preview it. The one you pick also colours the window.',
     schemes: {dark: 'Dark', light: 'Light'},
   },
@@ -46,14 +46,14 @@ export const looksCopy = {
 } as const;
 
 export const looksThemeIds: readonly EditorThemeId[] = [
+  'vesper',
+  'terracottaDark',
+  'terracottaLight',
   'dracula',
-  'nightOwlTheme',
+  'vsCodeDark2026',
   'githubLight',
   'synthwave84',
   'poimandres',
-  'vsCodeDark2026',
-  'xCodeLight',
-  'materialOcean',
 ];
 
 export const looksWindowStyles: readonly WindowStyle[] = [

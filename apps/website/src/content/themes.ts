@@ -1,29 +1,10 @@
-import type {TokenKind} from './code';
+import type {EditorTheme, EditorThemeId} from './editorThemeTypes';
+import {newEditorThemes} from './newEditorThemes';
 
-export type EditorThemeId =
-  | 'dracula'
-  | 'fleetDark'
-  | 'githubLight'
-  | 'materialOcean'
-  | 'nightOwlTheme'
-  | 'poimandres'
-  | 'synthwave84'
-  | 'vsCodeDark2026'
-  | 'vsCodeLight2026'
-  | 'xCodeLight';
-
-export type EditorTheme = {
-  readonly id: EditorThemeId;
-  readonly name: string;
-  readonly scheme: 'dark' | 'light';
-  readonly background: string;
-  readonly foreground: string;
-  readonly accent: string;
-  readonly frame: string;
-  readonly syntax: Readonly<Record<TokenKind, string>>;
-};
+export type {EditorTheme, EditorThemeId} from './editorThemeTypes';
 
 export const editorThemes: Readonly<Record<EditorThemeId, EditorTheme>> = {
+  ...newEditorThemes,
   dracula: {
     id: 'dracula',
     name: 'Dracula',

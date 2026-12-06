@@ -1,9 +1,11 @@
 import {itemInput, optionCardStyleProps} from '@codeui/styles/optioncard';
 import {textStyleProps} from '@codeui/styles/text';
-import {createUniqueId, For} from 'solid-js';
+import {createUniqueId, For, Show} from 'solid-js';
+import {Badge} from '~/components/Badge/Badge';
 import {CodeWindow} from '~/components/CodeWindow/CodeWindow';
 import {windowMetrics} from '~/components/CodeWindow/metrics';
 import {looksCopy, looksThemeIds, themeSnippet} from '~/content/looks';
+import {newEditorThemeIds} from '~/content/newEditorThemes';
 import {editorThemes, type EditorThemeId} from '~/content/themes';
 import {CardFrame, FeatureCard} from '~/components/FeatureCard/FeatureCard';
 import type {Looks} from './looksStore';
@@ -170,7 +172,14 @@ function ThemeCard(props: ThemeCardProps) {
             <i />
           </span>
         </span>
-        <span class={styles.name}>{theme().name}</span>
+        <span class={styles.foot}>
+          <span class={styles.name}>{theme().name}</span>
+          <Show when={newEditorThemeIds.includes(props.themeId)}>
+            <span data-cui-theme={theme().scheme}>
+              <Badge tone="new" size="sm" />
+            </span>
+          </Show>
+        </span>
       </label>
     </div>
   );
