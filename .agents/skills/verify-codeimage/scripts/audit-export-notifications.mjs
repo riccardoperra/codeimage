@@ -46,6 +46,18 @@ export async function auditExportNotifications({
         await page.clock.fastForward(30_000);
         await action.waitFor();
         assert.deepEqual(await events(), ['github-star-prompt-shown']);
+        const region = page.getByRole('region').filter({has: action});
+        const toast = region.getByRole('status').filter({has: action});
+        assert.equal(
+          await region.evaluate(element => getComputedStyle(element).position),
+          'fixed',
+          'The toast region overlays the editor',
+        );
+        assert.equal(
+          await toast.evaluate(element => getComputedStyle(element).display),
+          'grid',
+          'The toast uses CodeUI styling',
+        );
         await page.screenshot({
           path: resolve(out, 'github-star-prompt-visible.png'),
         });
