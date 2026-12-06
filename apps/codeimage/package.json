@@ -70,6 +70,7 @@
     "@codemirror/state": "catalog:next",
     "@codemirror/view": "catalog:next",
     "@codeui/solid": "0.6.0",
+    "@codeui/styles": "0.6.0",
     "@dnd-kit/abstract": "0.5.3",
     "@dnd-kit/dom": "0.5.3",
     "@floating-ui/core": "^1.5.0",

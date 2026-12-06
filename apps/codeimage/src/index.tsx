@@ -8,6 +8,7 @@ import {backgroundColorVar, CodeImageThemeProvider} from '@codeimage/ui';
 import '@codeimage/ui/themes/lightTheme';
 import '@codeui/solid/obsidian.css';
 import {Toaster} from '@codeui/solid/toast';
+import '@codeui/styles/toast.css';
 import {appEnvironment} from '@core/configuration';
 import {createRouter, intentPreload, useNavigate} from '@solidjs/router';
 import {render} from '@solidjs/web';

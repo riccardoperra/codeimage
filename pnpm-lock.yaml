@@ -565,6 +565,9 @@ importers:
       '@codeui/solid':
         specifier: 0.6.0
         version: 0.6.0(@solidjs/web@2.0.3(solid-js@2.0.3))(solid-js@2.0.3)
+      '@codeui/styles':
+        specifier: 0.6.0
+        version: 0.6.0
       '@dnd-kit/abstract':
         specifier: 0.5.3
         version: 0.5.3
