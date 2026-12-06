@@ -66,7 +66,7 @@ const en = {
   themeCardsHint:
     'How the theme picker draws each theme: a miniature window or a compact Aa row.',
   windowHint: 'A miniature of the window',
-  themeBy: 'by {{author}}',
+  themeCredit: '{{theme}} by {{author}}',
   aa: 'Aa list',
   aaHint: 'One compact row per theme',
   exportHint: 'What Export gives. The Export button uses these at once.',
@@ -276,7 +276,7 @@ const it = {
   themeCardsHint:
     'Come il selettore mostra ogni tema: una finestra in miniatura o una riga Aa compatta.',
   windowHint: 'Una miniatura della finestra',
-  themeBy: 'di {{author}}',
+  themeCredit: '{{theme}} di {{author}}',
   aa: 'Elenco Aa',
   aaHint: 'Una riga compatta per tema',
   exportHint: 'Le impostazioni usate dal pulsante Esporta.',
@@ -489,7 +489,7 @@ const de = {
   themeCardsHint:
     'Wie die Themenauswahl jedes Thema zeigt: als Fensterminiatur oder als kompakte Aa-Zeile.',
   windowHint: 'Eine Miniatur des Fensters',
-  themeBy: 'von {{author}}',
+  themeCredit: '{{theme}} von {{author}}',
   aa: 'Aa-Liste',
   aaHint: 'Eine kompakte Zeile pro Thema',
   exportHint: 'Diese Einstellungen werden beim Export sofort verwendet.',
@@ -701,7 +701,7 @@ const es = {
   themeCardsHint:
     'Cómo muestra el selector cada tema: una ventana en miniatura o una fila Aa compacta.',
   windowHint: 'Una miniatura de la ventana',
-  themeBy: 'de {{author}}',
+  themeCredit: '{{theme}} de {{author}}',
   aa: 'Lista Aa',
   aaHint: 'Una fila compacta por tema',
   exportHint: 'El botón Exportar usa estos ajustes directamente.',

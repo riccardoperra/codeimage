@@ -168,12 +168,24 @@ export const modeIcon = style({
   color: themeVars.dynamicColors.descriptionTextColor,
 });
 
-export const author = style({
-  display: 'block',
+export const credit = style({
+  flex: 'none',
+  margin: 0,
   fontSize: themeVars.fontSize.xs,
-  lineHeight: 1.3,
+  lineHeight: 1.4,
   color: themeVars.dynamicColors.descriptionTextColor,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
+});
+
+export const creditLink = style({
+  color: 'inherit',
+  textDecoration: 'none',
+  selectors: {
+    '&:hover': {
+      color: themeVars.dynamicColors.panel.textColor,
+      textDecoration: 'underline',
+    },
+  },
 });

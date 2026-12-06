@@ -11,6 +11,7 @@ import {AaList} from './aa-list';
 import type {ThemeBrowser} from './browser';
 import {createThemeBrowser} from './browser';
 import * as styles from './picker.css';
+import {ThemeCredit} from './ThemeCredit';
 import type {ThemeStyleId} from './style';
 import {WindowList} from './window';
 
@@ -126,6 +127,7 @@ export function ThemePicker(props: ThemePickerProps) {
           />
         </Show>
       </div>
+      <ThemeCredit model={props.model} />
     </div>
   );
 }

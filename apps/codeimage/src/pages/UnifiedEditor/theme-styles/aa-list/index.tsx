@@ -3,7 +3,6 @@ import {For} from 'solid-js';
 import {ThemeSwatch} from '../../ThemeSwatch';
 import type {ThemeListProps} from '../ThemePicker';
 import * as picker from '../picker.css';
-import {ThemeAuthor} from '../ThemeAuthor';
 import * as styles from './aa-list.css';
 
 export function AaList(props: ThemeListProps) {
@@ -16,9 +15,8 @@ export function AaList(props: ThemeListProps) {
             {theme => (
               <button class={styles.row} {...props.browser.optionProps(theme)}>
                 <ThemeSwatch theme={theme} size={28} variant="aa" />
-                <span class={styles.label}>
-                  <span class={picker.name}>{theme.name}</span>
-                  <ThemeAuthor themeId={theme.id} />
+                <span class={`${picker.name} ${styles.label}`}>
+                  {theme.name}
                 </span>
                 <icons.CheckIcon class={styles.check} />
               </button>
