@@ -1,6 +1,5 @@
 ---
 '@codeimage/highlight': minor
-'@codeimage/app': minor
 '@codeimage-app/cli': minor
 ---
 
