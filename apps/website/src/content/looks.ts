@@ -47,8 +47,8 @@ export const looksCopy = {
 
 export const looksThemeIds: readonly EditorThemeId[] = [
   'vesper',
-  'terracottaDark',
-  'terracottaLight',
+  'tanstackDark',
+  'tanstackLight',
   'dracula',
   'vsCodeDark2026',
   'githubLight',
