@@ -13,6 +13,7 @@ const KEYWORDS = new Set([
   'return',
   'async',
   'await',
+  'yield',
   'new',
   'if',
   'else',

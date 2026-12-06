@@ -14,7 +14,7 @@ export type KitTab = {
 
 export const codeUiCopy = {
   lead: [
-    'CodeUI is the component library CodeImage is built on, now open source and in beta. ',
+    'Build with the editor’s UI kit. CodeUI is open source and in beta. ',
     {code: '@codeui/solid'},
     ' has the components for Solid 2. ',
     {code: '@codeui/styles'},
