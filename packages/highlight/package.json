@@ -134,6 +134,18 @@
     "./xCodeLight": {
       "types": "./dist/lib/themes/xCodeLight/index.d.ts",
       "import": "./dist/lib/themes/xCodeLight/index.js"
+    },
+    "./vesper": {
+      "types": "./dist/lib/themes/vesper/index.d.ts",
+      "import": "./dist/lib/themes/vesper/index.js"
+    },
+    "./terracottaDark": {
+      "types": "./dist/lib/themes/terracottaDark/index.d.ts",
+      "import": "./dist/lib/themes/terracottaDark/index.js"
+    },
+    "./terracottaLight": {
+      "types": "./dist/lib/themes/terracottaLight/index.d.ts",
+      "import": "./dist/lib/themes/terracottaLight/index.js"
     }
   },
   "typesVersions": {
@@ -230,6 +242,15 @@
       ],
       "xCodeLight": [
         "./dist/lib/themes/xCodeLight/index.d.ts"
+      ],
+      "vesper": [
+        "./dist/lib/themes/vesper/index.d.ts"
+      ],
+      "terracottaDark": [
+        "./dist/lib/themes/terracottaDark/index.d.ts"
+      ],
+      "terracottaLight": [
+        "./dist/lib/themes/terracottaLight/index.d.ts"
       ]
     }
   },

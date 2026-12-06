@@ -146,4 +146,19 @@ export const THEME_REGISTRY: ReadonlyArray<ThemeRegistryEntry> = [
     // prettier-ignore
     load: () => import('@codeimage/highlight/themes').then(m => m.materialLightTheme),
   },
+  {
+    id: 'vesper',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.vesperTheme),
+  },
+  {
+    id: 'terracottaDark',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.terracottaDarkTheme),
+  },
+  {
+    id: 'terracottaLight',
+    // prettier-ignore
+    load: () => import('@codeimage/highlight/themes').then(m => m.terracottaLightTheme),
+  },
 ];
