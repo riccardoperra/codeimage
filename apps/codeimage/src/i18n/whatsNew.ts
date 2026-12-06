@@ -90,7 +90,7 @@ const en = {
     },
     'theme-cards': {
       title: 'Theme card styles',
-      body: 'Show themes in the picker as Window, Orb or Aa list cards. Choose in Settings, under Experiments.',
+      body: 'Show themes in the picker as Window or Aa list cards. Choose in Settings, under Appearance.',
     },
   } satisfies Record<ContentHighlightId, {title: string; body: string}>,
 };
@@ -176,7 +176,7 @@ const it = {
     },
     'theme-cards': {
       title: 'Stili delle schede dei temi',
-      body: 'Scegli Finestra, Sfera o Elenco Aa per il selettore temi in Impostazioni, Esperimenti.',
+      body: 'Scegli Finestra o Elenco Aa per il selettore temi in Impostazioni, Aspetto.',
     },
   },
 } satisfies WhatsNewMessages;
@@ -262,7 +262,7 @@ const de = {
     },
     'theme-cards': {
       title: 'Stile der Themenkarten',
-      body: 'Wähle Fenster, Kugel oder Aa-Liste für die Themenauswahl unter Einstellungen, Experimente.',
+      body: 'Wähle Fenster oder Aa-Liste für die Themenauswahl unter Einstellungen, Darstellung.',
     },
   },
 } satisfies WhatsNewMessages;
@@ -348,7 +348,7 @@ const es = {
     },
     'theme-cards': {
       title: 'Estilos de tarjetas de temas',
-      body: 'Elige Ventana, Esfera o Lista Aa para el selector de temas en Ajustes, Experimentos.',
+      body: 'Elige Ventana o Lista Aa para el selector de temas en Ajustes, Apariencia.',
     },
   },
 } satisfies WhatsNewMessages;

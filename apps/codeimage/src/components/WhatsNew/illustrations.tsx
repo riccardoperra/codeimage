@@ -169,7 +169,6 @@ function Thumb(props: {id: ContentHighlightId}) {
       <Match when={props.id === 'theme-cards'}>
         <div class={styles.thumbThemes}>
           <Tile />
-          <div class={styles.orb} />
           <span class={styles.aa}>Aa</span>
         </div>
       </Match>
@@ -436,8 +435,7 @@ function Drawing(props: {id: ContentHighlightId}) {
           <Tile class={cx(styles.themeTile, styles.arrive[0])}>
             <Code />
           </Tile>
-          <div class={cx(styles.orb, styles.arrive[1])} />
-          <span class={cx(styles.aa, styles.arrive[2])}>Aa</span>
+          <span class={cx(styles.aa, styles.arrive[1])}>Aa</span>
         </div>
       </Match>
       <Match when={props.id === 'animate'}>

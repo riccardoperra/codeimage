@@ -10,7 +10,6 @@ import type {Stage} from '../stage';
 import {AaList} from './aa-list';
 import type {ThemeBrowser} from './browser';
 import {createThemeBrowser} from './browser';
-import {OrbList} from './orb';
 import * as styles from './picker.css';
 import type {ThemeStyleId} from './style';
 import {WindowList} from './window';
@@ -21,7 +20,6 @@ export interface ThemeListProps {
 }
 
 const LISTS: Record<ThemeStyleId, Component<ThemeListProps>> = {
-  orb: OrbList,
   aa: AaList,
   window: WindowList,
 };

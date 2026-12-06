@@ -18,9 +18,6 @@ export function ThemeCardsPreview(props: {
           width={68}
         />
       </Match>
-      <Match when={props.style === 'orb'}>
-        <ThemeSwatch theme={props.theme} variant="syntax-orb" size={44} />
-      </Match>
       <Match when={props.style === 'aa'}>
         <span class={styles.listRow}>
           <ThemeSwatch theme={props.theme} variant="aa" size={28} />

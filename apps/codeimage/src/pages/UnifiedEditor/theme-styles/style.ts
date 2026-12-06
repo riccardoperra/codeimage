@@ -13,10 +13,6 @@ export const THEME_STYLES = [
     mark: 'window',
   },
   {
-    id: 'orb',
-    mark: 'syntax-orb',
-  },
-  {
     id: 'aa',
     mark: 'aa',
   },
@@ -24,8 +20,6 @@ export const THEME_STYLES = [
 
 export type ThemeStyleId = (typeof THEME_STYLES)[number]['id'];
 
-// Riccardo chose the Window miniature as the default; Orb and Aa list stay
-// as alternatives.
 const DEFAULT_STYLE: ThemeStyleId = 'window';
 
 export function themeStyleEntry(id: ThemeStyleId) {

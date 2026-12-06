@@ -914,14 +914,6 @@ export const themeTile = style({
     },
   },
 });
-export const orb = style({
-  width: '48px',
-  height: '48px',
-  flex: 'none',
-  borderRadius: '50%',
-  background: 'linear-gradient(135deg,#3aa0ff,#7a2ff0)',
-  '@container': {[medium]: {width: '56px', height: '56px'}},
-});
 export const aa = style({
   color: lilac,
   fontSize: '32px',
@@ -1206,7 +1198,6 @@ export const thumbThemes = style({
   gap: '5px',
 });
 globalStyle(`${thumbThemes} > ${tile}`, {width: '12px', height: '18px'});
-globalStyle(`${thumbThemes} > ${orb}`, {width: '12px', height: '12px'});
 globalStyle(`${thumbThemes} > ${aa}`, {fontSize: '13px', lineHeight: '14px'});
 export const thumbPlay = style({
   alignItems: 'center',
