@@ -135,6 +135,7 @@ export const TerminalHost: FlowComponent<TerminalHostProps> = props => {
       <Show when={props.surface === 'wash'}>
         <div class={styles.wash} />
       </Show>
+      <div class={styles.edge} />
     </div>
   );
 };
