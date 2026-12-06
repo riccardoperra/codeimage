@@ -10,6 +10,10 @@
 
 ### Minor Changes
 
+- [#828](https://github.com/riccardoperra/codeimage/pull/828) - Add Obsidian, a black color palette you can select in Appearance, the command menu, or Dashboard settings. CodeImage remembers your choice across reloads. Update the shared controls to CodeUI 0.6.0 and Kobalte 2.1.0.
+
+- [#827](https://github.com/riccardoperra/codeimage/pull/827) - Add 15 editor themes and credit the applied theme's author in the picker. New images start with the Accent wash surface. The wash now covers the active tab, and the window border stays visible on top of the tabs. Remove the Orb theme card style and move the theme card choice from Experiments to Appearance.
+
 - [#736](https://github.com/riccardoperra/codeimage/pull/736) [`8893be7`](https://github.com/riccardoperra/codeimage/commit/8893be7e73e7ff6ccbb94bfb18d0b285eb147172) Thanks [@riccardoperra](https://github.com/riccardoperra)! - Add animation editing to the unified editor, with a resizable timeline,
   per-transition easing, repeated steps, preview editing and saved header modes.
 

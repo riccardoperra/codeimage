@@ -11,7 +11,7 @@
     "lighthouse": "lhci autorun"
   },
   "dependencies": {
-    "@codeui/styles": "^0.2.0",
+    "@codeui/styles": "0.6.0",
     "@tanstack/solid-router": "1.170.43",
     "@tanstack/solid-start": "1.169.5",
     "solid-js": "catalog:next",
