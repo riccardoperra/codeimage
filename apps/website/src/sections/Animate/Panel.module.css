@@ -1,0 +1,228 @@
+@property --ci-animate-centiseconds {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ci-animate-seconds {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ci-animate-hundredths {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.panel {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  padding: var(--cui-space-2-5) var(--cui-space-3) var(--cui-space-3);
+  border-radius: var(--cui-radius-dialog);
+  background: var(--cui-surface-panel);
+  color: var(--cui-text-default);
+  font-size: var(--cui-font-size-caption);
+  line-height: var(--cui-font-line-height-snug);
+}
+
+.panel > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.animateView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-2-5);
+}
+
+.stack {
+  display: inline-grid;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.gap {
+  flex: 1;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  min-height: var(--cui-control-height-sm);
+}
+
+.playIcon {
+  width: var(--cui-space-3);
+  height: var(--cui-space-3);
+}
+
+.time {
+  font-size: var(--cui-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--cui-text-muted);
+  white-space: nowrap;
+}
+
+.now {
+  --ci-animate-seconds: calc((var(--ci-animate-centiseconds) - 50) / 100);
+  --ci-animate-hundredths: calc(
+    var(--ci-animate-centiseconds) - var(--ci-animate-seconds) * 100
+  );
+  counter-reset: seconds var(--ci-animate-seconds) hundredths
+    var(--ci-animate-hundredths);
+}
+
+.now::before {
+  content: counter(seconds) '.' counter(hundredths, decimal-leading-zero) ' s';
+  color: var(--cui-text-default);
+}
+
+.headerField {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-1-5);
+  color: var(--cui-text-muted);
+  font-size: var(--cui-font-size-xs);
+}
+
+.select {
+  flex: none;
+  justify-content: center;
+}
+
+.trigger {
+  gap: var(--cui-space-1-5);
+  font-size: var(--cui-font-size-xs);
+}
+
+.compactTrigger {
+  width: auto;
+  padding-inline: var(--cui-space-2-5) var(--cui-space-2);
+}
+
+.wideTrigger {
+  width: calc(var(--cui-space-32) + var(--cui-space-2));
+}
+
+.chevron {
+  width: var(--cui-space-3);
+  height: var(--cui-space-3);
+}
+
+.field {
+  width: calc(var(--cui-space-20) + var(--cui-space-4));
+  font-family: var(--cui-font-family-mono);
+}
+
+.fieldValue {
+  font-variant-numeric: tabular-nums;
+}
+
+.layout {
+  flex: none;
+}
+
+.layoutItem {
+  padding-inline: var(--cui-space-1-5);
+}
+
+.layoutIcon {
+  width: calc(var(--cui-space-3) + var(--cui-space-0-5));
+  height: calc(var(--cui-space-3) + var(--cui-space-0-5));
+}
+
+.strip {
+  position: relative;
+  height: var(--cui-space-8);
+  margin: 0 var(--cui-space-1);
+}
+
+.part {
+  position: absolute;
+  top: var(--cui-space-2-5);
+  height: var(--cui-space-3);
+  border-radius: var(--cui-radius-xs);
+  background: var(--cui-surface-input);
+}
+
+.part[data-transition] {
+  background: color-mix(in srgb, var(--cui-surface-input) 45%, transparent);
+}
+
+.track {
+  position: absolute;
+  inset: 0 calc(var(--cui-space-2) * -1);
+  overflow: hidden;
+}
+
+.playhead {
+  position: absolute;
+  inset: 0 var(--cui-space-2);
+}
+
+.playhead::before,
+.playhead::after {
+  content: '';
+  position: absolute;
+  background: var(--cui-action-brand-base);
+}
+
+.playhead::before {
+  top: var(--cui-space-1-5);
+  bottom: var(--cui-space-1);
+  left: calc(var(--ci-animate-playhead-width) / -2);
+  width: var(--ci-animate-playhead-width);
+  border-radius: var(--cui-radius-full);
+}
+
+.playhead::after {
+  top: var(--cui-space-1);
+  left: calc(var(--ci-animate-playhead-knob) / -2);
+  width: var(--ci-animate-playhead-knob);
+  height: var(--ci-animate-playhead-knob);
+  border-radius: var(--cui-radius-full);
+}
+
+.tool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2-5);
+  min-height: var(--cui-control-height-sm);
+  padding-left: var(--cui-space-1);
+}
+
+.toolVariant {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2-5);
+  min-width: 0;
+}
+
+.toolTitle {
+  font-weight: var(--cui-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.toolLabel {
+  font-size: var(--cui-font-size-xs);
+  color: var(--cui-text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 1259px) {
+  [data-screen] .panel {
+    border-radius: var(--cui-radius-xl);
+  }
+
+  [data-screen] .wideTrigger {
+    width: auto;
+  }
+}

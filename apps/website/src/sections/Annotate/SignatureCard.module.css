@@ -1,0 +1,89 @@
+.room {
+  padding-bottom: var(--cui-space-8);
+}
+
+.signed {
+  position: absolute;
+  right: var(--cui-space-5);
+  bottom: var(--cui-space-4);
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  color: var(--ci-signature-ink);
+  font-family: var(--cui-font-family-sans);
+  font-size: var(--cui-font-size-caption);
+  font-weight: var(--cui-font-weight-semibold);
+  line-height: var(--cui-font-line-height-compact);
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: var(--cui-space-6);
+  height: var(--cui-space-6);
+  border-radius: var(--cui-radius-full);
+  background: var(--ci-signature-avatar);
+  color: var(--ci-signature-avatar-ink);
+  font-size: var(--cui-font-size-badge);
+  font-weight: var(--cui-font-weight-semibold);
+}
+
+.mark[data-style='minimal'] {
+  text-shadow: var(--ci-signature-halo);
+}
+
+.mark[data-style='minimal'] .avatar {
+  display: none;
+}
+
+.mark[data-style='pill'] {
+  padding: var(--cui-space-1) var(--cui-space-3) var(--cui-space-1)
+    var(--cui-space-1);
+  border-radius: var(--cui-radius-full);
+  background: var(--ci-signature-pill);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.mark[data-style='card'] {
+  padding: var(--cui-space-2) var(--cui-space-3) var(--cui-space-2)
+    var(--cui-space-2);
+  border-radius: var(--cui-radius-md);
+  background: var(--ci-signature-card);
+  color: var(--ci-signature-card-ink);
+  box-shadow: var(--ci-signature-card-shadow);
+}
+
+.mark[data-style='card'] .avatar {
+  width: calc(var(--cui-space-6) + var(--cui-space-1-5));
+  height: calc(var(--cui-space-6) + var(--cui-space-1-5));
+  background: var(--ci-signature-card-ink);
+  color: var(--ci-signature-avatar);
+}
+
+.styles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cui-space-3);
+  margin-top: var(--cui-space-3);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-2);
+  min-width: 0;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  height: var(--cui-space-20);
+  border-radius: var(--cui-radius-lg);
+  background: var(--chip-background);
+  overflow: hidden;
+}

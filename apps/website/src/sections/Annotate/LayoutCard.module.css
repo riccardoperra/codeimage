@@ -1,0 +1,21 @@
+.keys {
+  vertical-align: middle;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cui-space-3) var(--cui-space-4);
+  margin-top: var(--cui-space-5);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-3);
+}
+
+.trigger {
+  margin-left: auto;
+}

@@ -1,65 +1,52 @@
-import {type JSX, type ParentProps, Show} from 'solid-js';
-import {splitProps} from 'solid-js';
+import {buttonStyleProps, type ButtonStyleOptions} from '@codeui/styles/button';
+import {iconButtonStyleProps} from '@codeui/styles/iconbutton';
+import {type JSX, splitProps} from 'solid-js';
 import {Dynamic} from 'solid-js/web';
-import styles from './Button.module.css';
 
-type ButtonTheme = 'primary' | 'primaryAlt' | 'secondary';
-type ButtonSize = 'md' | 'lg' | 'xl';
-type ButtonAs = 'button' | 'a';
-
-type ButtonProps = ParentProps<{
-  as?: ButtonAs;
-  theme?: ButtonTheme;
-  size?: ButtonSize;
-  leftIcon?: JSX.Element;
+export type ButtonProps = Omit<ButtonStyleOptions, 'class'> & {
   class?: string;
-}> &
-  Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'class'> &
-  Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'class'>;
-
-const themeClassMap: Record<ButtonTheme, string> = {
-  primary: styles.themePrimary,
-  primaryAlt: styles.themePrimaryAlt,
-  secondary: styles.themeSecondary,
-};
-
-const sizeClassMap: Record<ButtonSize, string> = {
-  md: styles.sizeMd,
-  lg: styles.sizeLg,
-  xl: styles.sizeXl,
-};
+  icon?: boolean;
+  href?: string;
+  external?: boolean;
+  children?: JSX.Element;
+} & Omit<JSX.HTMLAttributes<HTMLElement>, 'class' | 'children' | 'ref'>;
 
 export function Button(props: ButtonProps) {
-  const [local, others] = splitProps(props, [
-    'as',
-    'theme',
+  const [own, rest] = splitProps(props, [
     'size',
-    'leftIcon',
+    'variant',
+    'ghost',
+    'block',
+    'pill',
     'class',
+    'icon',
+    'href',
+    'external',
     'children',
-    'type',
   ]);
-
-  const component = () => (local.as === 'a' || others.href ? 'a' : 'button');
-  const theme = () => local.theme ?? 'primary';
-  const size = () => local.size ?? 'md';
-
-  const className = () =>
-    [styles.button, themeClassMap[theme()], sizeClassMap[size()], local.class]
-      .filter(Boolean)
-      .join(' ');
+  const appearance = () => {
+    const options = {
+      size: own.size,
+      variant: own.variant,
+      ghost: own.ghost,
+      block: own.block,
+      pill: own.pill,
+      class: own.class,
+    };
+    return own.icon ? iconButtonStyleProps(options) : buttonStyleProps(options);
+  };
 
   return (
     <Dynamic
-      component={component()}
-      class={className()}
-      type={component() === 'button' ? (local.type ?? 'button') : undefined}
-      {...others}
+      component={own.href ? 'a' : 'button'}
+      type={own.href ? undefined : 'button'}
+      href={own.href}
+      target={own.external ? '_blank' : undefined}
+      rel={own.external ? 'noopener' : undefined}
+      {...appearance()}
+      {...rest}
     >
-      <Show when={local.leftIcon}>
-        {leftIcon => <span class={styles.icon}>{leftIcon()}</span>}
-      </Show>
-      <span class={styles.label}>{local.children}</span>
+      {own.children}
     </Dynamic>
   );
 }

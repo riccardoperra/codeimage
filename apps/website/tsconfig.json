@@ -1,10 +1,5 @@
 {
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": [
-    "**/*.css.ts",
-    "src/theme/responsive.ts",
-    "src/theme/supportLch.ts"
-  ],
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "preserve",

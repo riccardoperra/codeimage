@@ -1,0 +1,43 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--cui-space-4);
+}
+
+.wide {
+  grid-column: span 7;
+}
+
+.narrow {
+  grid-column: span 5;
+}
+
+.notes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cui-space-4) var(--cui-space-8);
+  padding: var(--cui-space-6) var(--cui-space-2) 0;
+}
+
+.noteTitle {
+  font-size: var(--cui-font-size-md);
+  line-height: var(--cui-font-line-height-snug);
+  font-weight: var(--cui-font-weight-semibold);
+}
+
+.noteBody {
+  margin-top: var(--cui-space-1);
+  max-width: 32ch;
+}
+
+@media (max-width: 1023px) {
+  .wide,
+  .narrow {
+    grid-column: 1 / -1;
+  }
+
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

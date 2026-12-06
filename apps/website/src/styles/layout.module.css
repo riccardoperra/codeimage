@@ -1,0 +1,12 @@
+.wrap {
+  width: 100%;
+  max-width: var(--ci-page-width);
+  margin-inline: auto;
+  padding-inline: var(--cui-space-6);
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-inline: var(--cui-space-4);
+  }
+}

@@ -1,0 +1,16 @@
+/manifest.json                                 /manifest.webmanifest  301
+/logo192.png                                   /icon-192.png          301
+/logo512.png                                   /icon-512.png          301
+/favicon-192x192.png                           /icon-192.png          301
+/favicon-512x512.png                           /icon-512.png          301
+/brand/codeimage-logo-blue-svg-v1.svg          /favicon.svg           301
+/brand/codeimage_logo_final.png                /icon-512.png          301
+/example-codeimage.png                         /og.png                301
+/img.png                                       /og.png                301
+/projects-showcase.png                         /og.png                301
+/projects-showcase.webp                        /og.png                301
+/landing/codeimage_preview.png                 /og.png                301
+/landing/codeimage_preview_lite.png            /og.png                301
+/landing/codeimage_preview_desktop.webp        /og.png                301
+/landing/codeimage_preview_mobile.webp         /og.png                301
+/landing/codeimage_preview_mobile_ultra.webp   /og.png                301

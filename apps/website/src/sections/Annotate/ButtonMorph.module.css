@@ -1,0 +1,22 @@
+.morph {
+  display: inline-grid;
+}
+
+.morph > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cui-space-2);
+  transition: opacity var(--cui-motion-duration-normal)
+    var(--cui-motion-ease-out);
+}
+
+.morph > span:last-child,
+.morph[data-done] > span:first-child {
+  opacity: 0;
+}
+
+.morph[data-done] > span:last-child {
+  opacity: 1;
+}
