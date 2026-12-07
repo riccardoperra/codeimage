@@ -4,8 +4,9 @@ import {
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {IconButton} from '@codeui/solid';
+import {createDropdownFocus} from '../../../../hooks/create-dropdown-focus';
 
 export interface ProjectActionsMenuProps {
   renameLabel: string;
@@ -17,10 +18,12 @@ export interface ProjectActionsMenuProps {
 }
 
 export function ProjectActionsMenu(props: ProjectActionsMenuProps) {
+  const focus = createDropdownFocus();
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false} onOpenChange={focus.onOpenChange}>
       <DropdownMenuTrigger
         as={IconButton}
+        ref={focus.setTrigger}
         variant="secondary"
         size="xs"
         aria-label="Menu"
@@ -38,7 +41,7 @@ export function ProjectActionsMenu(props: ProjectActionsMenuProps) {
         </svg>
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
-        <DropdownMenuContent>
+        <DropdownMenuContent ref={focus.setPanel}>
           <DropdownMenuItem onSelect={() => props.onRename()}>
             {props.renameLabel}
           </DropdownMenuItem>

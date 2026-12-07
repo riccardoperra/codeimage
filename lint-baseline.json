@@ -739,7 +739,7 @@
     "codeimage(no-document-query)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/controls/saved-signatures.css.ts": {
-    "codeimage(no-comments)": 3
+    "codeimage(no-comments)": 2
   },
   "apps/codeimage/src/pages/UnifiedEditor/controls/shortcuts.ts": {
     "codeimage(no-comments)": 1,
@@ -835,8 +835,7 @@
     "codeimage(no-static-inline-style)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/localized/PresetSwitcher.tsx": {
-    "codeimage(no-comments)": 1,
-    "eslint(max-lines-per-function)": 1
+    "codeimage(no-comments)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/model.tsx": {
     "codeimage(no-comments)": 23,

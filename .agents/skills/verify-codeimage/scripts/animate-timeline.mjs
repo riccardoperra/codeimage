@@ -153,10 +153,55 @@ function scriptJourney(journey) {
       await addStep();
       await count(3);
       const lastId = await holds().last().getAttribute('data-step-id');
-      await holds().nth(1).click();
-      await page.locator('[data-step-menu]').click();
+      const step = holds().nth(1);
+      await step.click();
+      const anchor = await step.evaluate(element => {
+        const {left, top, width, height} = element.getBoundingClientRect();
+        return {x: left + width / 2, y: top + height / 2};
+      });
+      await page.mouse.click(anchor.x, anchor.y, {button: 'right'});
+      const menu = page.getByRole('menu', {
+        name: 'More step actions',
+        exact: true,
+      });
+      await menu.waitFor();
+      await page.waitForFunction(({x, y}) => {
+        const rect = document
+          .querySelector('[data-animation-steps-menu]')
+          ?.getBoundingClientRect();
+        return (
+          rect &&
+          Math.abs(rect.right - x) < 3 &&
+          Math.abs(rect.bottom + 6 - y) < 3
+        );
+      }, anchor);
       await screenshot('menu');
-      await page.locator('[data-script-remove]').click();
+      assert.notEqual(
+        await menu.evaluate(
+          element => getComputedStyle(element).backgroundColor,
+        ),
+        'rgba(0, 0, 0, 0)',
+        'The step menu uses the CodeUI surface background',
+      );
+      await page.keyboard.press('Escape');
+      await menu.waitFor({state: 'hidden'});
+      const trigger = page.getByRole('button', {name: 'More step actions'});
+      const focused = page.locator(':focus');
+      await step.and(focused).waitFor();
+      await trigger.press('ArrowUp');
+      await menu
+        .getByRole('menuitem', {name: 'Add a tab at the end', exact: true})
+        .and(focused)
+        .waitFor();
+      await page.keyboard.press('Escape');
+      await menu.waitFor({state: 'hidden'});
+      await trigger.and(focused).waitFor();
+      await page.keyboard.press('ArrowDown');
+      await menu
+        .getByRole('menuitem', {name: 'Remove step', exact: true})
+        .and(focused)
+        .waitFor();
+      await page.keyboard.press('Enter');
       await count(2);
       assert.deepEqual(
         await holds().evaluateAll(items =>

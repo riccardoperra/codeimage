@@ -7,7 +7,7 @@ import {CopyCliConfigMenuItem} from './CopyCliConfigMenuItem';
 import {toCliConfig} from './cliConfig';
 
 const menu = vi.hoisted(() => ({
-  click: async () => {},
+  select: async () => {},
   show: vi.fn(),
 }));
 vi.mock('@codeimage/locale', () => ({
@@ -16,12 +16,12 @@ vi.mock('@codeimage/locale', () => ({
 vi.mock('@ui/notifications', () => ({
   editorNotifications: {show: menu.show},
 }));
-vi.mock('@ui/DropdownMenu', () => ({
+vi.mock('@codeui/solid/dropdown-menu', () => ({
   DropdownMenuItem: (props: {
-    onClick: () => Promise<void>;
+    onSelect: () => Promise<void>;
     children: string;
   }) => {
-    menu.click = props.onClick;
+    menu.select = props.onSelect;
     return props.children;
   },
 }));
@@ -71,7 +71,7 @@ it('copies exactly toCliConfig output from the menu action shared by both editor
     createComponent(CopyCliConfigMenuItem, {data}),
   );
   expect(html).toContain('cliConfig.copy');
-  await menu.click();
+  await menu.select();
   expect(writeText).toHaveBeenCalledExactlyOnceWith(toCliConfig(data));
   expect(menu.show).toHaveBeenCalledExactlyOnceWith({
     description: 'cliConfig.copied',
@@ -86,7 +86,7 @@ it('reports a clipboard failure without success feedback', async () => {
     clipboard: {writeText: vi.fn().mockRejectedValue(new Error('Denied'))},
   });
   renderToString(() => createComponent(CopyCliConfigMenuItem, {data}));
-  await menu.click();
+  await menu.select();
   expect(menu.show).toHaveBeenCalledExactlyOnceWith({
     description: 'cliConfig.copyError',
     tone: 'danger',

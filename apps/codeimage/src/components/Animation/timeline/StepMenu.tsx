@@ -5,9 +5,11 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuPortal,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {Show} from 'solid-js';
+import {createDropdownFocus} from '../../../hooks/create-dropdown-focus';
 import type {AppLocaleEntries} from '../../../i18n';
 import {
   ArrowLeftIcon,
@@ -30,61 +32,55 @@ import * as styles from './toolbar.css';
 export function StepMenu(props: {step: TimelineStep; model: TimelineModel}) {
   const [t] = useI18n<AppLocaleEntries>();
   const inputRef = createTimelineInputRef();
+  const focus = createDropdownFocus();
   const actions = timelineActions();
   const tab = () => props.model.tabOf(props.step.editorId);
   const tabIndex = () => props.step.tab - 1;
-  let focusLast = false;
   const change = (open: boolean) => {
-    if (!open) setMenuAnchor(null);
+    if (open) {
+      setMenuAnchor(null);
+    } else {
+      const point = menuAnchor();
+      focus.restore(point?.opener);
+      if (point?.opener) setMenuAnchor({...point, opener: undefined});
+    }
     setMenuOpen(open);
   };
-  const anchorRect = () => {
+  const anchorRect = (trigger?: HTMLElement) => {
     const point = menuAnchor();
-    if (point) return () => new DOMRect(point.x, point.y);
-  };
-  const autofocus = (event: Event) => {
-    if (!focusLast || !(event.currentTarget instanceof HTMLElement)) return;
-    const last = [
-      ...event.currentTarget.querySelectorAll<HTMLElement>(
-        '[role=menuitem]:enabled',
-      ),
-    ].at(-1);
-    if (!last) return;
-    event.preventDefault();
-    last.focus({preventScroll: true});
+    return point
+      ? new DOMRect(point.x, point.y)
+      : trigger?.getBoundingClientRect();
   };
   return (
     <DropdownMenu
       open={menuOpen()}
       onOpenChange={change}
       placement="top-end"
-      getAnchorRect={anchorRect()}
-      exitDuration={120}
+      getAnchorRect={anchorRect}
+      modal={false}
     >
       <DropdownMenuTrigger
         as={IconButton}
+        ref={focus.setTrigger}
         class={styles.button}
         size="xs"
         theme="secondary"
         variant="link"
         aria-label={t('animation.timeline.more')}
         data-step-menu
-        onClick={() => {
-          focusLast = false;
-        }}
-        onKeyDown={event => {
-          focusLast = event.key === 'ArrowUp';
-        }}
       >
         •••
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent
           class={styles.menu}
-          ref={inputRef}
+          ref={element => {
+            focus.setPanel(element);
+            inputRef(element);
+          }}
           data-animation-steps-menu
           aria-label={t('animation.timeline.more')}
-          onOpenAutoFocus={autofocus}
         >
           <Show when={props.step.source.kind === 'script'}>
             <div class={styles.menuLabel} aria-hidden="true">
@@ -101,7 +97,7 @@ export function StepMenu(props: {step: TimelineStep; model: TimelineModel}) {
               <MinusSquareIcon class={styles.menuIcon} />
               {t('animation.remove')}
             </DropdownMenuItem>
-            <hr role="separator" class={styles.menuSeparator} />
+            <DropdownMenuSeparator class={styles.menuSeparator} />
           </Show>
           <div class={styles.menuLabel} aria-hidden="true">
             {t('animation.timeline.tabNumber', {n: String(props.step.tab)})} ·{' '}

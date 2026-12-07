@@ -115,7 +115,6 @@ export const chipPopover = style({
 });
 
 export const menu = style({
-  ...surface,
   minWidth: 220,
   padding: 6,
   rowGap: 1,
@@ -190,11 +189,11 @@ export const menuItem = style({
   color: 'inherit',
   '@media': {[phone]: {minHeight: 40}},
   selectors: {
-    '&:hover:not(:disabled), &:focus-visible': {
+    '&:not([data-disabled]):hover, &:focus-visible': {
       background: c.button.base.hoverColor,
       outline: 'none',
     },
-    '&:disabled': {opacity: 0.45},
+    '&[data-disabled]': {opacity: 0.45},
   },
 });
 export const menuIcon = style({

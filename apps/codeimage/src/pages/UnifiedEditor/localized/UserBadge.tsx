@@ -8,14 +8,16 @@ import {
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {GitHubLoginButton} from './GitHubLoginButton';
 import {Show} from 'solid-js';
+import {createDropdownFocus} from '../../../hooks/create-dropdown-focus';
 import * as styles from '../../../components/UserBadge/UserBadge.css';
 
 export function UserBadge() {
   const [t] = useI18n<AppLocaleEntries>();
   const {loggedIn, user, signOut} = getAuth0State();
+  const focus = createDropdownFocus();
   const profileImage = () => user()?.picture;
 
   const initials = () => {
@@ -30,9 +32,10 @@ export function UserBadge() {
 
   return (
     <Show fallback={<GitHubLoginButton />} when={loggedIn()}>
-      <DropdownMenu>
+      <DropdownMenu modal={false} onOpenChange={focus.onOpenChange}>
         <DropdownMenuTrigger
           as={Badge}
+          ref={focus.setTrigger}
           theme={styles.badge}
           size={'md'}
           role="button"
@@ -45,8 +48,8 @@ export function UserBadge() {
         </DropdownMenuTrigger>
 
         <DropdownMenuPortal>
-          <DropdownMenuContent>
-            <DropdownMenuItem onClick={() => signOut()}>
+          <DropdownMenuContent ref={focus.setPanel}>
+            <DropdownMenuItem onSelect={() => signOut()}>
               {t('editor.logout')}
             </DropdownMenuItem>
           </DropdownMenuContent>
