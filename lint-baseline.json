@@ -27,7 +27,7 @@
   },
   ".agents/skills/verify-codeimage/scripts/audit.mjs": {
     "codeimage(no-comments)": 2,
-    "eslint(max-lines)": 874,
+    "eslint(max-lines)": 841,
     "eslint(max-lines-per-function)": 2,
     "eslint(no-param-reassign)": 4
   },
@@ -715,10 +715,10 @@
     "codeimage(no-comments)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/controls/WindowStyleTiles.tsx": {
-    "codeimage(no-comments)": 3
+    "codeimage(no-comments)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/controls/controls.css.ts": {
-    "codeimage(no-comments)": 8,
+    "codeimage(no-comments)": 5,
     "codeimage(no-global-style)": 2
   },
   "apps/codeimage/src/pages/UnifiedEditor/controls/fields.tsx": {

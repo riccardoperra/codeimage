@@ -1,10 +1,67 @@
 import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {PNG} from 'pngjs';
 import {verifyWatermark} from './watermark.mjs';
 
 export async function auditWindowRegressions(
   feature,
-  {page, out, download, section, windowStyle, editor},
+  {page, out, download, section, windowStyle, editor, shot},
 ) {
+  await feature('appearance', async () => {
+    await section('themes');
+    await page
+      .getByRole('textbox', {name: 'Search themes', exact: true})
+      .fill('Dracula');
+    const option = page.getByRole('option', {
+      name: 'Dracula Dark theme',
+      exact: true,
+    });
+    await option.click();
+    assert.equal(await option.getAttribute('aria-selected'), 'true');
+    await editor().fill('const dracula = true;');
+    PNG.sync.read(await download('dracula.png'));
+    await section('window');
+    const surfaceTiles = page.locator('[data-control="window.surface"]');
+    const wash = surfaceTiles.getByRole('radio', {
+      name: 'Accent wash',
+      exact: true,
+    });
+    await surfaceTiles
+      .getByRole('radio', {name: 'Solid', exact: true})
+      .press('ArrowRight');
+    assert.ok(await wash.isChecked(), 'Accent wash surface tile checked');
+    const surface = page
+      .locator('.cm-editor')
+      .first()
+      .locator('xpath=ancestor::*[@data-surface][1]');
+    assert.equal(await surface.getAttribute('data-surface'), 'wash');
+    await surface.screenshot({path: resolve(out, 'appearance-wash.png')});
+    PNG.sync.read(await download('wash.png'));
+    await page
+      .locator('[data-control="window.style"]')
+      .getByRole('button')
+      .click();
+    const picker = page.getByRole('dialog', {name: 'Window', exact: true});
+    const styles = picker.getByRole('radiogroup', {
+      name: 'Window style',
+      exact: true,
+    });
+    assert.equal(await styles.getByRole('radio').count(), 7);
+    await styles.getByText('Windows', {exact: true}).click();
+    const windows = styles.getByRole('radio', {name: 'Windows', exact: true});
+    assert.ok(await windows.isChecked());
+    assert.equal(
+      await windows.evaluate(input => {
+        const label = input.labels?.item(0);
+        return label && getComputedStyle(label).display;
+      }),
+      'flex',
+      'Window tiles use the CodeUI card stylesheet',
+    );
+    await shot('appearance-window-styles');
+    await picker.getByRole('button', {name: 'Close', exact: true}).click();
+  });
+
   await feature('watermark', async () => {
     await verifyWatermark({page, out, download, section, windowStyle});
   });
