@@ -1,9 +1,10 @@
 import {useI18n} from '@codeimage/locale';
 import {getRootEditorStore} from '@codeimage/store/editor';
 import {icons} from '@ui/kit-icons';
-import {Button} from '@codeui/solid';
+import {Button, IconButton} from '@codeui/solid';
+import * as Popover from '@codeui/solid/popover/parts';
 import {Dialog, Content as DialogContent} from '@ui/Dialog/parts';
-import {placePopover} from '@ui/Popover/placement';
+import type {JSX} from '@solidjs/web';
 import type {Accessor} from 'solid-js';
 import {
   createEffect,
@@ -30,7 +31,7 @@ export function ShortcutHelp(props: {
 }) {
   const [t] = useI18n<AppLocaleEntries>();
   const [trigger, setTrigger] = createSignal<HTMLButtonElement>();
-  const [panel, setPanel] = createSignal<HTMLDivElement>();
+  let panel: HTMLDivElement | undefined;
   const [clear, setClear] = createSignal(true);
   let opener: HTMLElement | undefined;
   const close = () => setOpen(false);
@@ -75,23 +76,6 @@ export function ShortcutHelp(props: {
       observer.observe(anchor);
       measure();
       return () => observer.disconnect();
-    },
-  );
-  createEffect(
-    () => [open(), props.canvas?.(), trigger(), panel()] as const,
-    ([showing, canvas, anchor, element]) => {
-      if (!showing || !canvas || !anchor || !element) return;
-      let positioned = false;
-      return placePopover(
-        anchor,
-        element,
-        {placement: 'bottom-start', gutter: 8, overflowPadding: 12},
-        () => {
-          if (positioned) return;
-          positioned = true;
-          element.focus({preventScroll: true});
-        },
-      );
     },
   );
   onSettled(() => {
@@ -139,47 +123,95 @@ export function ShortcutHelp(props: {
           <kbd class={styles.key}>{shortcutHelpKey}</kbd>
         </Show>
       </Button>
-      <Dialog open={open()} onOpenChange={setOpen} modal={!props.canvas}>
-        <Dialog.Portal>
-          <Show when={!props.canvas}>
-            <Dialog.Overlay class={styles.backdrop} />
-          </Show>
-          <DialogContent
-            class={props.canvas ? styles.anchoredContent : styles.content}
-            data-shortcut-overlay
-            ref={element => setPanel(element)}
-            onOpenAutoFocus={event => {
-              if (props.canvas) event.preventDefault();
-            }}
-            onCloseAutoFocus={restoreFocus}
-          >
-            <div class={styles.header}>
-              <Dialog.Title>{t('shortcut.buttonAction')}</Dialog.Title>
-              <Dialog.CloseButton
-                size="sm"
-                ghost
-                aria-label={t('common.close')}
+      <Show
+        when={props.canvas}
+        fallback={
+          <Dialog open={open()} onOpenChange={setOpen} modal>
+            <Dialog.Portal>
+              <Dialog.Overlay class={styles.backdrop} />
+              <DialogContent
+                class={styles.content}
+                data-shortcut-overlay
+                onCloseAutoFocus={restoreFocus}
               >
-                <icons.CloseIcon />
-              </Dialog.CloseButton>
-            </div>
-            <dl class={styles.list}>
-              <For each={shortcuts}>
-                {shortcut => (
-                  <>
-                    <dt class={styles.keyLabel}>{t(shortcut.label)}</dt>
-                    <dd class={styles.keys}>
-                      <For each={shortcut.key}>
-                        {key => <kbd class={styles.key}>{key}</kbd>}
-                      </For>
-                    </dd>
-                  </>
-                )}
-              </For>
-            </dl>
-          </DialogContent>
-        </Dialog.Portal>
-      </Dialog>
+                <ShortcutList
+                  close={close}
+                  title={
+                    <Dialog.Title>{t('shortcut.buttonAction')}</Dialog.Title>
+                  }
+                />
+              </DialogContent>
+            </Dialog.Portal>
+          </Dialog>
+        }
+      >
+        <Popover.Root
+          open={open()}
+          onOpenChange={setOpen}
+          anchorRef={trigger}
+          placement="bottom-start"
+          gutter={8}
+          overflowPadding={12}
+        >
+          <Popover.Portal>
+            <Popover.Content
+              class={styles.anchoredContent}
+              data-shortcut-overlay
+              ref={element => {
+                panel = element;
+              }}
+              onOpenAutoFocus={event => {
+                event.preventDefault();
+                panel?.focus({preventScroll: true});
+              }}
+              onCloseAutoFocus={restoreFocus}
+            >
+              <ShortcutList
+                close={close}
+                title={
+                  <Popover.Title class={styles.title}>
+                    {t('shortcut.buttonAction')}
+                  </Popover.Title>
+                }
+              />
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+      </Show>
     </span>
+  );
+}
+
+function ShortcutList(props: {title: JSX.Element; close: () => void}) {
+  const [t] = useI18n<AppLocaleEntries>();
+  return (
+    <>
+      <div class={styles.header}>
+        {props.title}
+        <IconButton
+          size="sm"
+          variant="secondary"
+          ghost
+          aria-label={t('common.close')}
+          onClick={props.close}
+        >
+          <icons.CloseIcon />
+        </IconButton>
+      </div>
+      <dl class={styles.list}>
+        <For each={shortcuts}>
+          {shortcut => (
+            <>
+              <dt class={styles.keyLabel}>{t(shortcut.label)}</dt>
+              <dd class={styles.keys}>
+                <For each={shortcut.key}>
+                  {key => <kbd class={styles.key}>{key}</kbd>}
+                </For>
+              </dd>
+            </>
+          )}
+        </For>
+      </dl>
+    </>
   );
 }

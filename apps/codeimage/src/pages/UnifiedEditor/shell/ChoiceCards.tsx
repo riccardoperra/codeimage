@@ -1,10 +1,9 @@
 import {useI18n} from '@codeimage/locale';
+import {OptionCardGroup} from '@codeui/solid/option-card';
 import type {JSX} from '@solidjs/web';
-import {RadioGroup} from '@ui/RadioGroup/RadioGroup';
-import {For, Show} from 'solid-js';
+import {createMemo} from 'solid-js';
 import type {AppLocaleEntries} from '../../../i18n';
 import * as styles from './choice-cards.css';
-import {tag} from './settings.css';
 
 interface CardOption<T extends string> {
   readonly id: T;
@@ -15,41 +14,34 @@ interface CardOption<T extends string> {
 export function ChoiceCards<T extends string>(props: {
   label: string;
   options: readonly CardOption<T>[];
-  value: string;
+  value: T;
   default: T;
   onChange: (value: T) => void;
   preview: (option: CardOption<T>) => JSX.Element;
 }) {
   const [t] = useI18n<AppLocaleEntries>();
+  const items = createMemo(() =>
+    props.options.map(option => ({
+      value: option.id,
+      label: option.name,
+      description: option.hint,
+      get badge() {
+        return option.id === props.default ? t('editor.default') : undefined;
+      },
+      get preview() {
+        return props.preview(option);
+      },
+    })),
+  );
   return (
-    <RadioGroup
+    <OptionCardGroup
+      items={items()}
       class={styles.cards}
+      classes={{itemLabel: styles.cardLabel, preview: styles.preview}}
       data-count={props.options.length}
       aria-label={props.label}
       value={props.value}
-      onChange={value => props.onChange(value as T)}
-    >
-      <For each={props.options}>
-        {option => (
-          <RadioGroup.Item value={option.id} class={styles.card}>
-            <RadioGroup.ItemInput />
-            <RadioGroup.ItemLabel class={styles.cardLabel}>
-              <span class={styles.preview} aria-hidden="true">
-                {props.preview(option)}
-              </span>
-              <span class={styles.cardText}>
-                <span class={styles.cardName}>
-                  <span>{option.name}</span>
-                  <Show when={option.id === props.default}>
-                    <span class={tag}>{t('editor.default')}</span>
-                  </Show>
-                </span>
-                <span class={styles.cardHint}>{option.hint}</span>
-              </span>
-            </RadioGroup.ItemLabel>
-          </RadioGroup.Item>
-        )}
-      </For>
-    </RadioGroup>
+      onChange={props.onChange}
+    />
   );
 }

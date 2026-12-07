@@ -97,6 +97,13 @@ function focusNext(event: KeyboardEvent, panel: HTMLElement) {
   }
 }
 
+function ownsNestedEscape(event: KeyboardEvent, panel: HTMLElement) {
+  if (event.key !== 'Escape' || !(event.target instanceof Element))
+    return false;
+  const dialog = event.target.closest('[role="dialog"], [role="alertdialog"]');
+  return dialog !== null && dialog !== panel;
+}
+
 export function activateDialog(layer: Layer) {
   const {panel} = layer;
   const doc = panel.ownerDocument;
@@ -127,6 +134,7 @@ export function activateDialog(layer: Layer) {
     'keydown',
     event => {
       if (layers.at(-1) !== layer || event.defaultPrevented) return;
+      if (ownsNestedEscape(event, panel)) return;
       layer.onKeyDown?.(event);
       if (event.defaultPrevented) return;
       if (event.key === 'Tab' && layer.modal) focusNext(event, panel);

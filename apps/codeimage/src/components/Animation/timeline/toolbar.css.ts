@@ -1,5 +1,5 @@
 import {themeVars} from '@codeimage/ui';
-import {keyframes, style} from '@vanilla-extract/css';
+import {style} from '@vanilla-extract/css';
 import {curve} from '../../WhatsNew/motion';
 
 const c = themeVars.dynamicColors;
@@ -81,41 +81,13 @@ export const segment = style([
   },
 ]);
 
-const grow = keyframes({
-  from: {opacity: 0, transform: 'scale(0.96)'},
-  to: {opacity: 1, transform: 'scale(1)'},
-});
-const shrink = keyframes({
-  from: {opacity: 1, transform: 'scale(1)'},
-  to: {opacity: 0, transform: 'scale(0.96)'},
-});
-const reducedFade = keyframes({from: {opacity: 0}, to: {opacity: 1}});
-const surface = {
-  transformOrigin: 'var(--kb-popover-content-transform-origin)',
-  animation: `${shrink} 120ms ${curve.out} forwards`,
-  selectors: {
-    '&[data-expanded]': {animation: `${grow} 180ms ${curve.out}`},
-    '[data-animate-input="keyboard"] &': {animation: 'none'},
-    '[data-animate-input="keyboard"] &[data-expanded]': {animation: 'none'},
-  },
-  '@media': {
-    '(prefers-reduced-motion: reduce)': {
-      animation: `${reducedFade} 120ms linear reverse forwards`,
-      selectors: {
-        '&[data-expanded]': {animation: `${reducedFade} 120ms linear`},
-      },
-    },
-  },
-} as const;
 export const chipPopover = style({
-  ...surface,
   width: 300,
   padding: 12,
   fontSize: 13,
 });
 
 export const menu = style({
-  ...surface,
   minWidth: 220,
   padding: 6,
   rowGap: 1,
@@ -190,11 +162,11 @@ export const menuItem = style({
   color: 'inherit',
   '@media': {[phone]: {minHeight: 40}},
   selectors: {
-    '&:hover:not(:disabled), &:focus-visible': {
+    '&:not([data-disabled]):hover, &:focus-visible': {
       background: c.button.base.hoverColor,
       outline: 'none',
     },
-    '&:disabled': {opacity: 0.45},
+    '&[data-disabled]': {opacity: 0.45},
   },
 });
 export const menuIcon = style({

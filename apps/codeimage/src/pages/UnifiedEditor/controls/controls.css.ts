@@ -90,64 +90,42 @@ export const segmented = style({
   },
 });
 
-// Window style tiles: each style drawn small, the way the frame will show it.
-
 export const windowGrid = style({
-  display: 'grid',
   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
   gap: '10px',
   width: '100%',
   selectors: {'&[data-compact]': {gap: '8px'}},
 });
 
-// A compact tile fits a row's value column: its art sits in its own box and
-// the caption below it, where a long label can wrap.
-const compactTile = '[data-compact] > &';
+const compactTile = `${windowGrid}[data-compact] &`;
 
 export const windowTile = style({
   position: 'relative',
   height: '84px',
+  padding: '6px 12px',
+  justifyContent: 'flex-end',
   overflow: 'hidden',
-  borderRadius: '14px',
-  background: c.input.backgroundColor,
-  cursor: 'pointer',
   selectors: {
-    '&[data-checked]': {boxShadow: `inset 0 0 0 2px ${c.primary}`},
-    '&:has(input:focus-visible)': focusRing,
     [compactTile]: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '6px',
       height: 'auto',
-      overflow: 'visible',
-      borderRadius: '12px',
-      background: 'none',
-      boxShadow: 'none',
+      justifyContent: 'flex-start',
+      padding: '4px',
     },
   },
-});
-
-export const windowTileLabel = style({
-  position: 'absolute',
-  inset: 0,
-  cursor: 'pointer',
-  zIndex: 1,
 });
 
 export const windowTileArt = style({
   position: 'absolute',
   inset: 0,
-  pointerEvents: 'none',
+  height: 'auto',
+  marginBottom: 0,
+  background: 'transparent',
   selectors: {
-    [`[data-compact] > * > &`]: {
+    [compactTile]: {
       position: 'relative',
+      inset: 'auto',
       height: '52px',
-      overflow: 'hidden',
-      borderRadius: '12px',
-      background: c.input.backgroundColor,
-    },
-    [`[data-compact] > [data-checked] > &`]: {
-      boxShadow: `inset 0 0 0 2px ${c.primary}`,
+      background: c.panel.background,
     },
   },
 });
@@ -159,7 +137,7 @@ export const windowTilePreview = style({
   width: '230px',
   zoom: 0.5,
   selectors: {
-    [`[data-compact] ${windowTileArt} > &`]: {
+    [compactTile]: {
       top: '16px',
       left: '16px',
       width: '400px',
@@ -185,21 +163,8 @@ globalStyle(`${codeLines} > span`, {
 globalStyle(`${codeLines} > span + span`, {width: '35%'});
 
 export const windowTileCaption = style({
-  position: 'absolute',
-  left: '12px',
-  bottom: '8px',
+  position: 'relative',
   fontSize: themeVars.fontSize.xs,
-  fontWeight: 500,
-  color: c.descriptionTextColor,
-  pointerEvents: 'none',
-  selectors: {
-    [`${windowTile}[data-checked] &`]: {color: c.baseText},
-    [`[data-compact] ${windowTile} &`]: {
-      position: 'static',
-      paddingInline: '2px',
-      lineHeight: 1.3,
-    },
-  },
 });
 
 export const visuallyHidden = style({

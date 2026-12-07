@@ -2,7 +2,7 @@ import {useI18n} from '@codeimage/locale';
 import {icons} from '@ui/kit-icons';
 import {Button, IconButton} from '@codeui/solid';
 import {onCleanup} from 'solid-js';
-import {Popover} from '@ui/Popover';
+import * as Popover from '@codeui/solid/popover/parts';
 import type {AppLocaleEntries} from '../../../../i18n';
 import {DownloadIcon} from '../../../../components/Icons/Download';
 import type {ExportControlProps} from '../ExportControl';
@@ -12,7 +12,13 @@ import * as styles from '../export.css';
 export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
   const [t] = useI18n<AppLocaleEntries>();
   const animation = () => props.exporter.animation;
-  const open = () => props.exporter.exportAnimation();
+  let main: HTMLButtonElement | undefined;
+  let content: HTMLElement | undefined;
+  let opener: HTMLButtonElement | undefined;
+  const open = (from?: HTMLButtonElement) => {
+    opener = from;
+    props.exporter.exportAnimation();
+  };
   const start = () => props.exporter.startAnimation();
   const toggle = (value: boolean) => {
     if (value) open();
@@ -21,6 +27,15 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
   const interactOutside = (event: Event) => {
     if (animation().busy() || props.exporter.confirming())
       event.preventDefault();
+  };
+  const restoreOpener = (event: Event) => {
+    const target = opener;
+    opener = undefined;
+    if (!target) return;
+    const {activeElement, body} = target.ownerDocument;
+    if (activeElement !== body && !content?.contains(activeElement)) return;
+    event.preventDefault();
+    target.focus({preventScroll: true});
   };
   onCleanup(() => animation().close());
   const disabled = () => !props.exporter.ready() || !animation().available();
@@ -32,17 +47,20 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
       data-export
     >
       <Button
+        ref={element => {
+          main = element;
+        }}
         class={styles.main}
         variant="primary"
         size={props.size}
         leftIcon={<DownloadIcon />}
         disabled={disabled()}
-        onClick={open}
+        onClick={() => open(main)}
         data-export-video
       >
         {t('animation.export.video')}
       </Button>
-      <Popover
+      <Popover.Root
         open={animation().open()}
         onOpenChange={toggle}
         placement="bottom-end"
@@ -62,7 +80,11 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
         <Popover.Portal>
           <Popover.Content
             class={styles.videoPopover}
+            ref={element => {
+              content = element;
+            }}
             onInteractOutside={interactOutside}
+            onCloseAutoFocus={restoreOpener}
           >
             <Popover.Title>{t('animation.export.title')}</Popover.Title>
             <AnimationExportContent
@@ -72,7 +94,7 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
             />
           </Popover.Content>
         </Popover.Portal>
-      </Popover>
+      </Popover.Root>
     </div>
   );
 }

@@ -11,10 +11,11 @@ import {
   DropdownMenuPortal,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {TextField} from '@codeui/solid';
 import type {JSX} from '@solidjs/web';
 import {createSignal, For, Match, Show, Switch} from 'solid-js';
+import {createDropdownFocus} from '../../../hooks/create-dropdown-focus';
 import type {AppLocaleEntries} from '../../../i18n';
 import * as styles from './saved-signatures.css';
 
@@ -28,6 +29,7 @@ export function SavedSignaturesField(props: {id?: string}) {
     {mode: 'new'} | {mode: 'rename'; signature: SavedSignature} | null
   >(null);
   const [name, setName] = createSignal('');
+  const focus = createDropdownFocus();
   let trigger: HTMLButtonElement | undefined;
 
   const current = () => frame.store.signature;
@@ -85,10 +87,16 @@ export function SavedSignaturesField(props: {id?: string}) {
       <Show
         when={naming()}
         fallback={
-          <DropdownMenu gutter={6} placement="bottom-end">
+          <DropdownMenu
+            placement="bottom-end"
+            modal={false}
+            onOpenChange={focus.onOpenChange}
+          >
             <DropdownMenuTrigger
+              as="button"
               ref={element => {
                 trigger = element;
+                focus.setTrigger(element);
               }}
               id={props.id}
               class={styles.trigger}
@@ -133,7 +141,7 @@ export function SavedSignaturesField(props: {id?: string}) {
               </svg>
             </DropdownMenuTrigger>
             <DropdownMenuPortal>
-              <DropdownMenuContent class={styles.menu}>
+              <DropdownMenuContent class={styles.menu} ref={focus.setPanel}>
                 <Show
                   when={store.list().length}
                   fallback={

@@ -239,8 +239,6 @@ export const filledAnchor = style({});
 globalStyle(`${filledAnchor} > ${dotAnchor} ${dot}::after`, {
   boxShadow: `0 0 0 2px ${c.background}`,
 });
-// Kobalte keeps a closing popover mounted until its animation ends, so the
-// exit is a keyframe while the entry is a transition.
 const shrink = keyframes({to: {opacity: 0, transform: 'scale(.96)'}});
 const fadeOut = keyframes({to: {opacity: 0}});
 export const coachmark = style([
@@ -252,7 +250,7 @@ export const coachmark = style([
     maxWidth: 'calc(100vw - 24px)',
     padding: '10px 10px 12px',
     zIndex: 1000,
-    outline: 'none',
+    animation: 'none',
     transformOrigin: 'var(--kb-popover-content-transform-origin)',
     '@starting-style': {opacity: 0, transform: 'scale(.96)'},
     selectors: {

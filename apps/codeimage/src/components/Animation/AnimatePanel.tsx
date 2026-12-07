@@ -4,6 +4,7 @@ import {Show, untrack} from 'solid-js';
 import type {AppLocaleEntries} from '../../i18n';
 import {TransportBar, transportInBar} from './TransportBar';
 import {HeaderField} from './HeaderField';
+import {menuOpen} from './timeline/actions';
 import {curve, reduced, timelineFor, toggledByPointer} from './timeline/motion';
 import {Timeline} from './timeline/Timeline';
 import * as styles from './AnimatePanel.css';
@@ -29,7 +30,13 @@ export function AnimatePanel(props: {compact: boolean}) {
   const [t] = useI18n<AppLocaleEntries>();
   let island!: HTMLElement;
   const keyDown = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape') return;
+    if (
+      event.key !== 'Escape' ||
+      event.defaultPrevented ||
+      menuOpen() ||
+      !event.composedPath().includes(island)
+    )
+      return;
     event.stopPropagation();
     event.preventDefault();
     const selected = animation.selection();

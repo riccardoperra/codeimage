@@ -3,7 +3,7 @@ import {useI18n} from '@codeimage/locale';
 import {getEditorStore} from '@codeimage/store/editor';
 import {EASINGS, transitionOf} from '@codeimage/store/editor/animationSettings';
 import {Button, TextField} from '@codeimage/ui';
-import {Popover} from '@ui/Popover';
+import * as Popover from '@codeui/solid/popover/parts';
 import {
   curveOf,
   easingOf,
@@ -29,6 +29,7 @@ export function EasingField(props: {
 }) {
   const {animation} = getEditorStore();
   const inputRef = createTimelineInputRef();
+  let content: HTMLDivElement | undefined;
   const [t] = useI18n<AppLocaleEntries>();
   const value = createTransitionEasing(() => props.stepId);
   const preset = () => easingPreset(value());
@@ -40,11 +41,18 @@ export function EasingField(props: {
   const [ownOpen, setOwnOpen] = createSignal(false);
   const open = () => props.open ?? ownOpen();
   const setOpen = (value: boolean) => {
+    const anchor = untrack(() => props.anchor);
     setOwnOpen(value);
     props.onOpenChange?.(value);
     if (value) {
       setChoice(preset());
       setInvalid(false);
+    } else if (anchor) {
+      queueMicrotask(() => {
+        const {activeElement, body} = anchor.ownerDocument;
+        if (activeElement === body || content?.contains(activeElement))
+          anchor.focus({preventScroll: true});
+      });
     }
   };
   createEffect(value, current => {
@@ -74,15 +82,14 @@ export function EasingField(props: {
   const progress = createTransitionProgress(() => props.stepId);
   const close = () => setOpen(false);
   return (
-    <Popover
+    <Popover.Root
       open={open()}
       onOpenChange={setOpen}
       modal={props.modal}
       placement={props.anchor ? 'top' : 'top-end'}
-      anchor={props.anchor}
+      anchorRef={() => props.anchor}
       gutter={8}
       overflowPadding={12}
-      exitDuration={120}
     >
       <Show when={!props.anchor}>
         <Popover.Trigger
@@ -105,8 +112,11 @@ export function EasingField(props: {
           aria-label={t('animation.easing.label')}
           aria-modal={props.modal ? 'true' : undefined}
           class={styles.content + ' ' + (props.class ?? '')}
-          ref={inputRef}
-          onOpenAutoFocus={focusEasingChoice}
+          ref={element => {
+            content = element;
+            inputRef(element);
+          }}
+          onOpenAutoFocus={event => focusEasingChoice(event, content)}
         >
           <Show when={!props.anchor}>
             <div class={styles.popoverTitle}>{t('animation.easing.label')}</div>
@@ -149,13 +159,12 @@ export function EasingField(props: {
           </div>
         </Popover.Content>
       </Popover.Portal>
-    </Popover>
+    </Popover.Root>
   );
 }
 
-function focusEasingChoice(event: Event) {
-  if (!(event.currentTarget instanceof HTMLElement)) return;
-  const selected = event.currentTarget.querySelector<HTMLElement>(
+function focusEasingChoice(event: Event, content: HTMLElement | undefined) {
+  const selected = content?.querySelector<HTMLElement>(
     '[role=tab][aria-selected=true]',
   );
   if (selected) {

@@ -41,7 +41,17 @@ export const content = style({
   padding: themeVars.spacing['4'],
   boxShadow: themeVars.dynamicColors.dialog.panelShadow,
 });
-export const anchoredContent = style([content, {transform: 'none'}]);
+export const anchoredContent = style([
+  content,
+  {
+    top: 'auto',
+    left: 'auto',
+    maxWidth: 'none',
+    transform: 'none',
+    animation: 'none',
+  },
+]);
+export const title = style({margin: 0});
 export const header = style({
   display: 'flex',
   alignItems: 'center',

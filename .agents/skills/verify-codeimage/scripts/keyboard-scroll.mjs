@@ -252,7 +252,7 @@ export async function verifyKeyboardScroll({fresh, out}) {
             .getByRole('button', {name: 'Add preset', exact: true})
             .first()
             .click();
-          const add = page.getByRole('alertdialog', {
+          const add = page.getByRole('dialog', {
             name: 'Add a new preset',
             exact: true,
           });

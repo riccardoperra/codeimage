@@ -27,6 +27,7 @@ export function AspectRatioPicker(props: AspectRatioPickerProps) {
 
   return (
     <SidebarPopover
+      label={t('frame.aspectRatio')}
       contentClass={styles.aspectRatioPopover}
       input={triggerProps => (
         <button

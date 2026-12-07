@@ -22,6 +22,7 @@ const KEY_OWNERS = [
   'textarea',
   'select',
   '[contenteditable]:not([contenteditable="false"])',
+  '[role=menu]',
   '[role=dialog]',
   '[role=alertdialog]',
 ].join(', ');

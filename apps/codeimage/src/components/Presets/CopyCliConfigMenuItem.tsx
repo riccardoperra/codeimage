@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import type {PresetData} from '@codeimage/store/presets/types';
 import {editorNotifications} from '@ui/notifications';
-import {DropdownMenuItem} from '@ui/DropdownMenu';
+import {DropdownMenuItem} from '@codeui/solid/dropdown-menu';
 import type {AppLocaleEntries} from '../../i18n';
 import {toCliConfig} from './cliConfig';
 
@@ -28,7 +28,7 @@ export function CopyCliConfigMenuItem(props: {data: PresetData}) {
   }
 
   return (
-    <DropdownMenuItem onClick={copyCliConfig}>
+    <DropdownMenuItem onSelect={copyCliConfig}>
       {t('cliConfig.copy')}
     </DropdownMenuItem>
   );

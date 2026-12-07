@@ -8,11 +8,12 @@ import {
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {IconButton} from '@codeui/solid';
 import {createControlledDialog} from '@core/hooks/createControlledDialog';
 import {useNavigate} from '@solidjs/router';
 import {Show} from 'solid-js';
+import {createDropdownFocus} from '../../hooks/create-dropdown-focus';
 import {MenuAlt2Icon} from '../Icons/DotVertical';
 import {ExternalLinkIcon} from '../Icons/ExternalLink';
 import {SettingsDialog} from './SettingsDialog';
@@ -21,12 +22,14 @@ export function ToolbarSettingsButton() {
   const [t] = useI18n<AppLocaleEntries>();
   const navigate = useNavigate();
   const openDialog = createControlledDialog();
+  const focus = createDropdownFocus();
   const {signOut, loggedIn} = getAuth0State();
 
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false} onOpenChange={focus.onOpenChange}>
       <DropdownMenuTrigger
         as={IconButton}
+        ref={focus.setTrigger}
         pill={true}
         size={'xs'}
         variant={'secondary'}
@@ -35,9 +38,9 @@ export function ToolbarSettingsButton() {
         <MenuAlt2Icon size={'sm'} />
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
-        <DropdownMenuContent>
+        <DropdownMenuContent ref={focus.setPanel}>
           <DropdownMenuItem
-            onClick={() => openDialog(SettingsDialog, () => ({}))}
+            onSelect={() => openDialog(SettingsDialog, () => ({}))}
           >
             Settings
           </DropdownMenuItem>
@@ -63,7 +66,7 @@ export function ToolbarSettingsButton() {
 
           <Show when={loggedIn()}>
             <DropdownMenuItem
-              onClick={() => signOut().then(() => navigate('/'))}
+              onSelect={() => signOut().then(() => navigate('/'))}
             >
               Logout
             </DropdownMenuItem>

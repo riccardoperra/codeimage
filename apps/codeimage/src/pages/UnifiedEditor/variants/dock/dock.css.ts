@@ -27,9 +27,6 @@ export const safe = createVar('dock-safe');
 /** The width of one theme card in the popover's row. */
 const card = createVar('dock-card');
 
-const popoverIn = keyframes({
-  from: {opacity: 0, transform: 'translateY(6px) scale(0.98)'},
-});
 const fadeIn = keyframes({from: {opacity: 0}});
 const sheetIn = keyframes({from: {transform: 'translateY(100%)'}});
 const sheetOut = keyframes({to: {transform: 'translateY(100%)'}});
@@ -350,6 +347,7 @@ export const popover = style({
   boxShadow: c.dialog.panelShadow,
   boxSizing: 'border-box',
   width: '364px',
+  padding: 0,
   maxWidth: 'calc(100vw - 16px)',
   maxHeight: 'var(--kb-popper-content-available-height)',
   overflow: 'auto',
@@ -357,15 +355,8 @@ export const popover = style({
   outline: 'none',
   // Over the dock, the header and the harness pills, as the kit's popovers are.
   zIndex: 40,
-  transformOrigin: 'var(--kb-popover-content-transform-origin)',
-  animation: `${popoverIn} 160ms ${easeOut}`,
   selectors: {
-    // Opened from the keyboard, so it appears at once.
-    '&[data-instant]': {animation: 'none'},
     "&[data-panel='background']": {width: '392px'},
-  },
-  '@media': {
-    [reducedMotion]: {animation: `${fadeIn} 160ms ease`},
   },
 });
 

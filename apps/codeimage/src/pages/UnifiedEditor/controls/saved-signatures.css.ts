@@ -1,5 +1,5 @@
 import {themeVars} from '@codeimage/ui';
-import {keyframes, style} from '@vanilla-extract/css';
+import {style} from '@vanilla-extract/css';
 
 const c = themeVars.dynamicColors;
 const reducedMotion = '(prefers-reduced-motion: reduce)';
@@ -68,28 +68,9 @@ export const chevron = style({
   '@media': {[reducedMotion]: {transition: 'none'}},
 });
 
-// The menu grows from its trigger, quickly, and leaves faster than it came.
-const menuIn = keyframes({
-  from: {opacity: 0, transform: 'scale(0.96)'},
-  to: {opacity: 1, transform: 'scale(1)'},
-});
-const menuOut = keyframes({
-  from: {opacity: 1, transform: 'scale(1)'},
-  to: {opacity: 0, transform: 'scale(0.98)'},
-});
-
 export const menu = style({
   minWidth: '240px',
   maxWidth: '300px',
-  transformOrigin: 'var(--kb-menu-content-transform-origin)',
-  animation: `${menuOut} 120ms ${easeOut}`,
-  selectors: {'&[data-expanded]': {animation: `${menuIn} 160ms ${easeOut}`}},
-  '@media': {
-    [reducedMotion]: {
-      animation: 'none',
-      selectors: {'&[data-expanded]': {animation: 'none'}},
-    },
-  },
 });
 
 export const item = style({

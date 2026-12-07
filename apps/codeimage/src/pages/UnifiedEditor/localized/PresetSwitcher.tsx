@@ -3,7 +3,7 @@ import {getRootEditorStore} from '@codeimage/store/editor';
 import {getFrameState} from '@codeimage/store/editor/frame';
 import {getTerminalState} from '@codeimage/store/editor/terminal';
 import {getPresetsStore} from '@codeimage/store/presets/presets';
-import type {PresetData} from '@codeimage/store/presets/types';
+import type {Preset, PresetData} from '@codeimage/store/presets/types';
 import {getUiStore} from '@codeimage/store/ui';
 import {Box, Text} from '@codeimage/ui';
 import {editorNotifications} from '@ui/notifications';
@@ -13,7 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {Button, IconButton, Tooltip} from '@codeui/solid';
 import {getUmami} from '@core/constants/umami';
 import {formatDistanceToNow} from '@core/helpers/date';
@@ -23,6 +23,7 @@ import {RenameContentDialog} from '@ui/ConfirmDialog/RenameContentDialog';
 import clsx from 'clsx';
 import type {ParentComponent} from 'solid-js';
 import {Errored, For, Show, Loading} from 'solid-js';
+import {createDropdownFocus} from '../../../hooks/create-dropdown-focus';
 import type {AppLocaleEntries} from '../../../i18n';
 import {CloudIcon} from '../../../components/Icons/CloudIcon';
 import {DotHorizontalIcon} from '../../../components/Icons/DotVertical';
@@ -74,14 +75,18 @@ export const PresetSwitcher: ParentComponent<ThemeSwitcherVariant> = props => {
             <Button
               size={'xs'}
               variant={'primary'}
-              onClick={() => {
-                openDialog(RenameContentDialog, {
-                  title: t('presets.addPreset.confirmTitle'),
-                  message: t('presets.addPreset.confirmMessage'),
-                  onConfirm: async name => {
-                    presetsStore.actions.addNewPreset({name});
+              onClick={event => {
+                openDialog(
+                  RenameContentDialog,
+                  {
+                    title: t('presets.addPreset.confirmTitle'),
+                    message: t('presets.addPreset.confirmMessage'),
+                    onConfirm: async name => {
+                      presetsStore.actions.addNewPreset({name});
+                    },
                   },
-                });
+                  event.currentTarget,
+                );
               }}
               disabled={presetsStore.bridge.reachPresetLimit()}
             >
@@ -105,18 +110,6 @@ export const PresetSwitcher: ParentComponent<ThemeSwitcherVariant> = props => {
             fallback={<EmptyPresetFallback />}
           >
             {theme => {
-              function openUpdateDialog() {
-                openDialog(PresetUpdateDialog, {
-                  currentPreset: theme.data,
-                  presetToCompare: presetsStore.bridge.getPresetDataFromState(),
-                  onConfirm: async () => {
-                    presetsStore.actions.updatePresetWithCurrentState({
-                      preset: theme,
-                    });
-                  },
-                });
-              }
-
               return (
                 <Loading fallback={<ThemeBoxSkeleton />}>
                   <div>
@@ -154,80 +147,10 @@ export const PresetSwitcher: ParentComponent<ThemeSwitcherVariant> = props => {
                           </Box>
                         </div>
                         <div>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger
-                              as={IconButton}
-                              aria-label={t('editor.presetMenu')}
-                              variant={'secondary'}
-                              size={'xs'}
-                            >
-                              <DotHorizontalIcon size={'md'} />
-                            </DropdownMenuTrigger>
-                            <DropdownMenuPortal>
-                              <DropdownMenuContent>
-                                <DropdownMenuItem
-                                  onClick={() => openUpdateDialog()}
-                                >
-                                  {t('presets.updatePreset.label')}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onClick={() => {
-                                    openDialog(RenameContentDialog, {
-                                      title: t(
-                                        'presets.renamePreset.confirmTitle',
-                                      ),
-                                      message: t(
-                                        'presets.renamePreset.confirmMessage',
-                                      ),
-                                      initialValue: theme.name,
-                                      onConfirm: async newName => {
-                                        presetsStore.actions.updatePresetName({
-                                          preset: theme,
-                                          newName,
-                                        });
-                                      },
-                                    });
-                                  }}
-                                >
-                                  {t('presets.renamePreset.label')}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onClick={() => {
-                                    presetsStore.actions.copyLink(theme);
-                                    editorNotifications.show({
-                                      tone: 'success',
-                                      description: t('presets.share.confirm'),
-                                      theme: 'page',
-                                      duration: 2000,
-                                    });
-                                  }}
-                                >
-                                  {t('presets.share.label')}
-                                </DropdownMenuItem>
-                                <CopyCliConfigMenuItem data={theme.data} />
-                                <DropdownMenuItem
-                                  onClick={() => {
-                                    openDialog(ConfirmDialog, {
-                                      title: t(
-                                        'presets.deletePreset.confirmTitle',
-                                      ),
-                                      message: t(
-                                        'presets.deletePreset.confirmMessage',
-                                      ),
-                                      onConfirm: () => {
-                                        presetsStore.actions.deletePreset(
-                                          theme,
-                                        );
-                                      },
-                                      actionType: 'danger' as const,
-                                    });
-                                  }}
-                                >
-                                  {t('presets.deletePreset.label')}
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenuPortal>
-                          </DropdownMenu>
+                          <PresetActionsMenu
+                            preset={theme}
+                            openDialog={openDialog}
+                          />
                         </div>
                       </Box>
                       <Show when={presetsStore.bridge.canSyncPreset(theme)}>
@@ -262,3 +185,99 @@ export const PresetSwitcher: ParentComponent<ThemeSwitcherVariant> = props => {
     </Box>
   );
 };
+
+function PresetActionsMenu(props: {
+  preset: Preset;
+  openDialog: ReturnType<typeof createControlledDialog>;
+}) {
+  const [t] = useI18n<AppLocaleEntries>();
+  const presetsStore = getPresetsStore();
+  const focus = createDropdownFocus();
+
+  return (
+    <DropdownMenu modal={false} onOpenChange={focus.onOpenChange}>
+      <DropdownMenuTrigger
+        as={IconButton}
+        ref={focus.setTrigger}
+        aria-label={t('editor.presetMenu')}
+        variant="secondary"
+        size="xs"
+      >
+        <DotHorizontalIcon size="md" />
+      </DropdownMenuTrigger>
+      <DropdownMenuPortal>
+        <DropdownMenuContent ref={focus.setPanel}>
+          <DropdownMenuItem
+            onSelect={() => {
+              const preset = props.preset;
+              props.openDialog(
+                PresetUpdateDialog,
+                {
+                  currentPreset: preset.data,
+                  presetToCompare: presetsStore.bridge.getPresetDataFromState(),
+                  onConfirm: async () => {
+                    presetsStore.actions.updatePresetWithCurrentState({preset});
+                  },
+                },
+                focus.getTrigger(),
+              );
+            }}
+          >
+            {t('presets.updatePreset.label')}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() => {
+              const preset = props.preset;
+              props.openDialog(
+                RenameContentDialog,
+                {
+                  title: t('presets.renamePreset.confirmTitle'),
+                  message: t('presets.renamePreset.confirmMessage'),
+                  initialValue: preset.name,
+                  onConfirm: async newName => {
+                    presetsStore.actions.updatePresetName({preset, newName});
+                  },
+                },
+                focus.getTrigger(),
+              );
+            }}
+          >
+            {t('presets.renamePreset.label')}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() => {
+              presetsStore.actions.copyLink(props.preset);
+              editorNotifications.show({
+                tone: 'success',
+                description: t('presets.share.confirm'),
+                theme: 'page',
+                duration: 2000,
+              });
+            }}
+          >
+            {t('presets.share.label')}
+          </DropdownMenuItem>
+          <CopyCliConfigMenuItem data={props.preset.data} />
+          <DropdownMenuItem
+            onSelect={() => {
+              const preset = props.preset;
+              props.openDialog(
+                ConfirmDialog,
+                {
+                  title: t('presets.deletePreset.confirmTitle'),
+                  message: t('presets.deletePreset.confirmMessage'),
+                  onConfirm: () => {
+                    presetsStore.actions.deletePreset(preset);
+                  },
+                },
+                focus.getTrigger(),
+              );
+            }}
+          >
+            {t('presets.deletePreset.label')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenuPortal>
+    </DropdownMenu>
+  );
+}

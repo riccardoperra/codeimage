@@ -2,9 +2,7 @@ import {themeVars} from '@codeimage/ui';
 import {globalStyle, style} from '@vanilla-extract/css';
 const c = themeVars.dynamicColors;
 export const content = style({
-  position: 'fixed',
   zIndex: 60,
-  visibility: 'hidden',
   pointerEvents: 'auto',
   display: 'grid',
   borderRadius: themeVars.borderRadius.xl,

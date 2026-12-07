@@ -24,6 +24,11 @@ export async function auditColourModes({
     try {
       await page.emulateMedia({colorScheme: 'light'});
       await settings('appearance');
+      assert.equal(
+        await mode.evaluate(element => getComputedStyle(element).display),
+        'grid',
+        'Settings use the CodeUI card stylesheet',
+      );
       await obsidian.press('Space');
       await palette.waitFor({state: 'attached'});
       assert.equal(

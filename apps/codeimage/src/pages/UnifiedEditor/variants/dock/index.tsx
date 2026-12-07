@@ -5,7 +5,7 @@ import {useI18n} from '@codeimage/locale';
 import {createMediaQuery} from '@solid-primitives/media';
 import {signatureEditor} from '@codeimage/store/frame/signatureEditor';
 import {Button} from '@codeui/solid';
-import {Popover} from '@ui/Popover';
+import * as Popover from '@codeui/solid/popover/parts';
 import {assignInlineVars} from '@vanilla-extract/dynamic';
 import {
   createEffect,
@@ -32,7 +32,7 @@ import {ShortcutHelp} from '../../controls/ShortcutHelp';
 import type {ControlId} from '../../model';
 import {themeStyle} from '../../theme-styles/style';
 import {ThemeSwatch} from '../../ThemeSwatch';
-import {closeOnEscape, DockContext, isKeyboardClick} from './context';
+import {DockContext} from './context';
 import type {DockApi} from './context';
 import * as styles from './dock.css';
 import {PLACES, createFields} from './fields';
@@ -80,7 +80,7 @@ interface DockItemHost {
 
 function DockItem(props: DockItemProps & {host: DockItemHost}) {
   const [t] = useI18n<AppLocaleEntries>();
-  const [instant, setInstant] = createSignal(false);
+  let popoverContent: HTMLDivElement | undefined;
   const isOpen = () => props.host.open(props.panel);
   const text = () =>
     props.host.compact() || props.quiet
@@ -135,7 +135,7 @@ function DockItem(props: DockItemProps & {host: DockItemHost}) {
         </Button>
       }
     >
-      <Popover
+      <Popover.Root
         open={isOpen()}
         onOpenChange={open => props.host.onOpenChange(props.panel, open)}
         placement="top"
@@ -143,12 +143,7 @@ function DockItem(props: DockItemProps & {host: DockItemHost}) {
         overflowPadding={8}
         getAnchorRect={trigger => props.host.anchor(props.panel, trigger)}
       >
-        <Popover.Trigger
-          as={Button}
-          {...button}
-          // Opened from the keyboard, so it appears without motion.
-          onClick={(event: MouseEvent) => setInstant(isKeyboardClick(event))}
-        >
+        <Popover.Trigger as={Button} {...button}>
           <ItemText />
         </Popover.Trigger>
         <Popover.Portal mount={props.host.mount()}>
@@ -157,7 +152,9 @@ function DockItem(props: DockItemProps & {host: DockItemHost}) {
             aria-label={t(PANELS[props.panel].title)}
             data-control-panel
             data-panel={props.panel}
-            data-instant={instant() ? '' : undefined}
+            ref={element => {
+              popoverContent = element;
+            }}
             style={{
               width: props.host.width(props.panel)
                 ? `${props.host.width(props.panel)}px`
@@ -166,22 +163,23 @@ function DockItem(props: DockItemProps & {host: DockItemHost}) {
             onOpenAutoFocus={event => {
               // The theme picker focuses the applied theme itself.
               event.preventDefault();
-              const content = event.currentTarget as HTMLElement;
+              const content = popoverContent;
               queueMicrotask(() => {
-                if (content.contains(document.activeElement)) return;
+                if (
+                  !content?.isConnected ||
+                  content.contains(document.activeElement)
+                )
+                  return;
                 (
                   content.querySelector<HTMLElement>(FOCUSABLE) ?? content
                 ).focus();
               });
             }}
-            onKeyDown={closeOnEscape(() =>
-              props.host.onOpenChange(props.panel, false),
-            )}
           >
             <Dynamic component={PANELS[props.panel].Body} />
           </Popover.Content>
         </Popover.Portal>
-      </Popover>
+      </Popover.Root>
     </Show>
   );
 }

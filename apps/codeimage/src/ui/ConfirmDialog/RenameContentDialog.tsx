@@ -1,10 +1,15 @@
 import {useI18n} from '@codeimage/locale';
-import {FieldLabel, FlexField, HStack} from '@codeimage/ui';
+import {HStack} from '@codeimage/ui';
 import {Button, TextField} from '@codeui/solid';
-import {Dialog, DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
+import {
+  Dialog,
+  DialogPanelContent,
+  DialogPanelFooter,
+} from '@codeui/solid/dialog';
 import type {ControlledDialogProps} from '@core/hooks/createControlledDialog';
+import {useModality} from '@core/hooks/isMobile';
 import type {Element as JSXElement, VoidProps} from 'solid-js';
-import {createSignal, merge} from 'solid-js';
+import {createSignal} from 'solid-js';
 import type {AppLocaleEntries} from '../../i18n';
 
 export interface RenameContentDialogProps extends ControlledDialogProps {
@@ -19,28 +24,32 @@ export function RenameContentDialog(
 ): JSXElement {
   const [t] = useI18n<AppLocaleEntries>();
   const [name, setName] = createSignal(props.initialValue ?? '');
+  const modality = useModality();
 
-  const propsWithDefault = merge({actionType: 'primary'} as const, props);
+  let input: HTMLInputElement | undefined;
   return (
     <Dialog
-      size={'xs'}
-      title={propsWithDefault.title}
+      size="xs"
+      title={props.title}
+      closeLabel={t('common.close')}
       onOpenChange={props.onOpenChange}
       open={props.isOpen}
+      onCloseAutoFocus={props.onCloseAutoFocus}
+      onOpenAutoFocus={event => {
+        const target = modality === 'mobile' ? event.currentTarget : input;
+        if (target instanceof HTMLElement) {
+          event.preventDefault();
+          target.focus({preventScroll: true});
+        }
+      }}
     >
       <DialogPanelContent>
-        <FlexField size={'lg'}>
-          {/*// TODO: add support for weight*/}
-          <FieldLabel size={'sm'}>{propsWithDefault.message}</FieldLabel>
-          <TextField
-            ref={el => {
-              el.autofocus = true;
-              setTimeout(() => el?.focus(), 0);
-            }}
-            onChange={setName}
-            value={name()}
-          />
-        </FlexField>
+        <TextField
+          ref={el => (input = el)}
+          label={props.message}
+          onChange={setName}
+          value={name()}
+        />
       </DialogPanelContent>
       <DialogPanelFooter>
         <HStack spacing={'2'} justifyContent={'flexEnd'}>
@@ -49,7 +58,7 @@ export function RenameContentDialog(
             size={'md'}
             type="button"
             variant={'secondary'}
-            onClick={() => props.onOpenChange?.(false)}
+            onClick={() => props.onOpenChange(false)}
           >
             {t('common.close')}
           </Button>
@@ -57,11 +66,11 @@ export function RenameContentDialog(
           <Button
             block
             size={'md'}
-            type="submit"
+            type="button"
             variant={'primary'}
             onClick={() => {
-              propsWithDefault.onConfirm(name());
-              propsWithDefault.onOpenChange(false);
+              props.onConfirm(name());
+              props.onOpenChange(false);
             }}
           >
             {t('common.confirm')}

@@ -28,7 +28,7 @@ export function ProjectItem(props: VoidProps<ProjectItemProps>) {
   const uiStore = getUiStore();
   const locale = () => uiStore.get.locale;
   const openDialog = createControlledDialog();
-  const highlightName = createHighlight(dashboard.search);
+  const highlightName = createHighlight(dashboard.search, () => props.item.name);
   const navigate = useNavigate();
   const [t] = useI18n<AppLocaleEntries>();
 
@@ -99,26 +99,35 @@ export function ProjectItem(props: VoidProps<ProjectItemProps>) {
     }
   }
 
-  function onRename() {
-    openDialog(RenameContentDialog, () => ({
-      title: t('dashboard.renameProject.confirmTitle'),
-      message: t('dashboard.renameProject.confirmMessage'),
-      initialValue: props.item.name,
-      onConfirm: async name => {
-        await dashboard.updateSnippetName(props.item.id, props.item.name, name);
+  function onRename(opener: HTMLElement | undefined) {
+    openDialog(
+      RenameContentDialog,
+      {
+        title: t('dashboard.renameProject.confirmTitle'),
+        message: t('dashboard.renameProject.confirmMessage'),
+        initialValue: props.item.name,
+        onConfirm: async name => {
+          await dashboard.updateSnippetName(
+            props.item.id,
+            props.item.name,
+            name,
+          );
+        },
       },
-    }));
+      opener,
+    );
   }
 
-  function onDelete() {
-    openDialog(ConfirmDialog, {
-      title: t('dashboard.deleteProject.confirmTitle'),
-      message: t('dashboard.deleteProject.confirmMessage'),
-      onConfirm: () => {
-        deleteConfirm();
+  function onDelete(opener: HTMLElement | undefined) {
+    openDialog(
+      ConfirmDialog,
+      {
+        title: t('dashboard.deleteProject.confirmTitle'),
+        message: t('dashboard.deleteProject.confirmMessage'),
+        onConfirm: deleteConfirm,
       },
-      actionType: 'danger' as const,
-    });
+      opener,
+    );
   }
 
   return (

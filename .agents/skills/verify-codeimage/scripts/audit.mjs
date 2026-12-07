@@ -111,30 +111,6 @@ export async function audit({page, context, base, out, server}) {
     assert.ok(await radio.isChecked(), `Window style ${name} selected`);
     await close.click();
   }
-  async function storedPresets() {
-    return page.evaluate(
-      () =>
-        new Promise((resolve, reject) => {
-          const request = indexedDB.open('keyval-store');
-          request.onerror = () => reject(request.error);
-          request.onsuccess = () => {
-            const database = request.result;
-            const read = database
-              .transaction('keyval')
-              .objectStore('keyval')
-              .get('presets');
-            read.onsuccess = () => {
-              database.close();
-              resolve(read.result);
-            };
-            read.onerror = () => {
-              database.close();
-              reject(read.error);
-            };
-          };
-        }),
-    );
-  }
   async function fresh({name, layout, viewport, initialize, hasTouch}, run) {
     const previous = {page, context};
     context = await createMockContext(context.browser(), base, {
@@ -229,35 +205,7 @@ export async function audit({page, context, base, out, server}) {
     ),
   );
   await auditEditor({feature, fresh, doctor, editor, page});
-  await feature('appearance', async () => {
-    await section('themes');
-    await page
-      .getByRole('textbox', {name: 'Search themes', exact: true})
-      .fill('Dracula');
-    const option = page.getByRole('option', {
-      name: 'Dracula Dark theme',
-      exact: true,
-    });
-    await option.click();
-    assert.equal(await option.getAttribute('aria-selected'), 'true');
-    await editor().fill('const dracula = true;');
-    PNG.sync.read(await download('dracula.png'));
-    await section('window');
-    const wash = page
-      .locator('[data-control="window.surface"]')
-      .getByRole('radio', {name: 'Accent wash', exact: true});
-    await wash.focus();
-    await page.keyboard.press('Space');
-    assert.ok(await wash.isChecked(), 'Accent wash surface tile checked');
-    const surface = page
-      .locator('.cm-editor')
-      .first()
-      .locator('xpath=ancestor::*[@data-surface][1]');
-    assert.equal(await surface.getAttribute('data-surface'), 'wash');
-    await surface.screenshot({path: resolve(out, 'appearance-wash.png')});
-    PNG.sync.read(await download('wash.png'));
-  });
-  const checks = {page, out, download, section, windowStyle, editor};
+  const checks = {page, out, download, section, windowStyle, editor, shot};
   const {auditWindowRegressions} = await import('./window-regressions.mjs');
   await auditWindowRegressions(feature, checks);
 
@@ -434,40 +382,37 @@ export async function audit({page, context, base, out, server}) {
     }
   });
   await feature('settings-persistence', async () => {
+    const layout = page.locator('[data-setting="layout"]');
+    const themeCards = page.locator('[data-setting="theme-cards"]');
+    const dock = layout.getByRole('radio', {name: /^Dock\b/});
+    const list = themeCards.getByRole('radio', {name: /^Aa list\b/});
+    const windowCard = themeCards.getByRole('radio', {name: /^Window\b/});
+    const restore = page.getByRole('button', {
+      name: 'Restore defaults',
+      exact: true,
+    });
+    const selectSection = section =>
+      page.locator(`[data-settings-section="${section}"]`).click();
     try {
       await settings('experiments');
-      await page.getByRole('radio', {name: /^Dock /}).focus();
-      await page.keyboard.press('Space');
-      await page.getByRole('radio', {name: /^Orb /}).focus();
-      await page.keyboard.press('Space');
+      await dock.press('Space');
+      await selectSection('appearance');
+      await list.press('Space');
       await closeSettings();
       await doctor('/');
+      await page.locator('.unified-editor[data-layout="dock"]').waitFor();
       await settings('experiments');
-      assert.equal(
-        await page.getByRole('radio', {name: /^Dock /}).isChecked(),
-        true,
+      assert.ok(await dock.isChecked());
+      await selectSection('appearance');
+      assert.ok(await list.isChecked());
+      await selectSection('experiments');
+      await restore.click();
+      assert.ok(
+        await layout.getByRole('radio', {name: /^Sidebar\b/}).isChecked(),
       );
-      assert.equal(
-        await page.getByRole('radio', {name: /^Orb /}).isChecked(),
-        true,
-      );
-      await page
-        .getByRole('button', {name: 'Restore defaults', exact: true})
-        .click();
-      assert.equal(
-        await page.getByRole('radio', {name: /^Sidebar /}).isChecked(),
-        true,
-      );
-      assert.equal(
-        await page.getByRole('radio', {name: /^Window /}).isChecked(),
-        true,
-      );
-      assert.equal(
-        await page
-          .getByRole('button', {name: 'Restore defaults', exact: true})
-          .isDisabled(),
-        true,
-      );
+      assert.ok(await restore.isDisabled());
+      await selectSection('appearance');
+      assert.ok(await list.isChecked());
       const search = page.getByRole('textbox', {
         name: 'Search settings',
         exact: true,
@@ -481,11 +426,9 @@ export async function audit({page, context, base, out, server}) {
     } finally {
       await doctor('/', 'editor', 'inspector');
       await settings('experiments');
-      const restore = page.getByRole('button', {
-        name: 'Restore defaults',
-        exact: true,
-      });
       if (await restore.isEnabled()) await restore.click();
+      await selectSection('appearance');
+      await windowCard.press('Space');
       await closeSettings();
     }
   });
@@ -568,60 +511,6 @@ export async function audit({page, context, base, out, server}) {
         ?.textContent.includes('const value ='),
     );
     assert.match(await editor().innerText(), /const value = \{.*answer: 42/);
-  });
-  await feature('preset-management', async () => {
-    await doctor('/', 'editor', 'studio');
-    await page.getByRole('button', {name: 'Presets', exact: true}).click();
-    await page
-      .getByRole('button', {name: 'Add preset', exact: true})
-      .first()
-      .click();
-    const add = page.getByRole('alertdialog', {
-      name: 'Add a new preset',
-      exact: true,
-    });
-    await add.getByRole('textbox').fill('Managed preset');
-    await add.getByRole('button', {name: 'Confirm', exact: true}).click();
-    const item = name => page.locator('li').filter({hasText: name});
-    await item('Managed preset')
-      .getByRole('button', {name: 'Preset menu', exact: true})
-      .click();
-    await page.getByRole('menuitem', {name: 'Rename', exact: true}).click();
-    const rename = page.getByRole('alertdialog', {
-      name: 'Rename preset',
-      exact: true,
-    });
-    await rename.getByRole('textbox').fill('Renamed preset');
-    await rename.getByRole('button', {name: 'Confirm', exact: true}).click();
-    await item('Renamed preset').waitFor();
-    await item('Managed preset').waitFor({state: 'hidden'});
-    let savedPreset;
-    for (let i = 0; i < 50; i++) {
-      savedPreset = (await storedPresets())?.find(
-        preset => preset.name === 'Renamed preset',
-      );
-      if (savedPreset) break;
-      await page.waitForTimeout(100);
-    }
-    assert.ok(savedPreset, 'renamed preset persisted');
-    await item('Renamed preset')
-      .getByRole('button', {name: 'Preset menu', exact: true})
-      .click();
-    await page.getByRole('menuitem', {name: 'Delete', exact: true}).click();
-    await page
-      .getByRole('alertdialog', {name: 'Delete preset', exact: true})
-      .getByRole('button', {name: 'Confirm', exact: true})
-      .click();
-    await item('Renamed preset').waitFor({state: 'hidden'});
-    const deleted = async () =>
-      !(await storedPresets())?.some(preset => preset.id === savedPreset.id);
-    for (let i = 0; i < 50 && !(await deleted()); i++)
-      await page.waitForTimeout(100);
-    assert.ok(await deleted(), 'preset deletion persisted before reload');
-    await page.reload();
-    await editor().waitFor();
-    await page.getByRole('button', {name: 'Presets', exact: true}).click();
-    assert.equal(await item('Renamed preset').count(), 0);
   });
   const mp4 = animationMp4Cases({
     page,
@@ -773,7 +662,7 @@ export async function audit({page, context, base, out, server}) {
       .getByRole('button', {name: 'Menu', exact: true})
       .click();
     await page.getByRole('menuitem', {name: 'Rename', exact: true}).click();
-    const rename = page.getByRole('alertdialog', {
+    const rename = page.getByRole('dialog', {
       name: 'Rename project',
       exact: true,
     });

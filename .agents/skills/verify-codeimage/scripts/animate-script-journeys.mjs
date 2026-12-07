@@ -91,10 +91,16 @@ export function exportScriptJourney(journey, out) {
           return post.call(this, message, ...options);
         };
       });
+      const video = page.locator('[data-export-video]');
+      const dialog = page.locator('[data-animation-export]');
+      await video.press('Enter');
+      await dialog.waitFor();
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state: 'hidden'});
+      await video.and(page.locator(':focus')).waitFor();
       await page.locator('[data-export-menu]').click();
       const action = page.locator('[data-export-action="animation"]');
       if (await action.isVisible()) await action.click();
-      const dialog = page.locator('[data-animation-export]');
       await dialog.waitFor();
       await dialog
         .getByRole('radio', {name: 'GIF', exact: true})

@@ -4,7 +4,7 @@ Configure layout and discover actions without leaving the editor.
 
 ## Sub-features
 
-Sidebar/Dock layouts; the Sidebar's Accordion/Rail navigation and side; Window/Orb/Aa list cards; color mode; four languages (Italian, English, German, Spanish); search reset; Restore defaults; command preview/apply; keyboard shortcut help.
+Sidebar/Dock layouts; the Sidebar's Accordion/Rail navigation and side; Window/Aa list cards; color mode; four languages (Italian, English, German, Spanish); search reset; Restore defaults; command preview/apply; keyboard shortcut help.
 
 ## How to get to it (user POV)
 
@@ -12,11 +12,11 @@ Click Settings in the header or press Cmd+K (Ctrl+K off Apple) for commands. Pre
 
 ## Driving it with Playwright
 
-Audit changes `[data-setting="panel-side"]` to Left, checks inspector geometry, restores Right, searches Settings then closes/reopens to assert search reset. It also selects Italian while Settings stays open, checks the translated Lingua title, and restores English via Inglese. Opens palette combobox Search themes and options and applies Dracula. Settings sections use `[data-settings-section="general|appearance|experiments|export|whats-new|about"]`. Layout/card radio values are sidebar/dock and window/orb/aa. Appearance holds `[data-setting="panel-nav"]` (Accordion, Rail) and `[data-setting="panel-side"]`. Click associated visible labels if radio input is hidden. Reload after layout/card selection and check radios before Restore defaults.
+Audit changes `[data-setting="panel-side"]` to Left, checks inspector geometry, restores Right, searches Settings then closes/reopens to assert search reset. It also selects Italian while Settings stays open, checks the translated Lingua title, and restores English via Inglese. Opens palette combobox Search themes and options and applies Dracula. Settings sections use `[data-settings-section="general|appearance|experiments|export|whats-new|about"]`. Layout radio values are sidebar/dock in Experiments. Theme card radio values are window/aa in Appearance. Appearance holds `[data-setting="panel-nav"]` (Accordion, Rail) and `[data-setting="panel-side"]`. Click associated visible labels if radio input is hidden. Reload after layout/card selection and check radios before Restore defaults.
 
 Source: `pages/UnifiedEditor/shell/SettingsDialog.tsx`, `shell/sections.tsx`, `shell/preferences.ts`, `command-menu/CommandMenu.tsx`, `controls/ShortcutHelp.tsx`.
 
-Run `settings-persistence` for Dock and Orb persisted across navigation to `/` without query overrides. It checks checked radios after reload, Restore defaults and the visible no-results message. Restore defaults resets layout and theme cards and switches the rendering engine back off Takumi; it leaves panel side unchanged.
+Run `settings-persistence` to verify that Dock and Aa list survive a reload. The journey checks that Restore defaults returns the editor to Sidebar and preserves the theme card choice. It also checks the no-results message in Settings search.
 
 Run `settings-search` at desktop and phone widths. It uses `/` to focus the search input, finds Export scale, clears the query with Escape, moves focus to the sections with ArrowDown, and checks that closing the dialog restores focus to the opener. It also loads both Inter font families and checks that the Settings and Close icons keep their width.
 

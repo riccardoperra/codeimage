@@ -42,13 +42,22 @@ export function timelineActions() {
   };
 }
 
-export type MenuAnchor = {x: number; y: number} | null;
+type MenuAnchor = {
+  x: number;
+  y: number;
+  opener: HTMLElement | undefined;
+} | null;
 export const [menuAnchor, setMenuAnchor] = createSignal<MenuAnchor>(null);
 export const [menuOpen, setMenuOpen] = createSignal(false);
 
 export function openStepMenu(event: MouseEvent, select: () => void) {
   event.preventDefault();
+  const opener = event.currentTarget;
   select();
-  setMenuAnchor({x: event.clientX, y: event.clientY});
+  setMenuAnchor({
+    x: event.clientX,
+    y: event.clientY,
+    opener: opener instanceof HTMLElement ? opener : undefined,
+  });
   setMenuOpen(true);
 }

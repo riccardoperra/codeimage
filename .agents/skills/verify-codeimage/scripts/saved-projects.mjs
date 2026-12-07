@@ -25,6 +25,16 @@ async function auditProjectMenu({page}) {
       .getByRole('button', {name: 'Sign in with GitHub', exact: true})
       .click();
     const create = page.getByRole('button', {name: 'New', exact: true}).first();
+    await create.waitFor();
+    const toolbarMenu = page.getByRole('button', {name: 'Menu', exact: true});
+    const focused = page.locator(':focus');
+    await toolbarMenu.press('ArrowDown');
+    await page
+      .getByRole('menuitem', {name: 'Settings', exact: true})
+      .and(focused)
+      .waitFor();
+    await page.keyboard.press('Escape');
+    await toolbarMenu.and(focused).waitFor();
     const created = page.waitForResponse(
       response =>
         response.request().method() === 'POST' &&
@@ -49,7 +59,6 @@ async function auditProjectMenu({page}) {
     });
     const rename = menu.getByRole('menuitem', {name: 'Rename', exact: true});
     const projectName = 'Renamed verification project';
-    const focused = page.locator(':focus');
     await trigger.press('ArrowDown');
     await rename.and(focused).waitFor();
     assert.equal(await menu.evaluate(element => !element.closest('li')), true);
@@ -60,7 +69,8 @@ async function auditProjectMenu({page}) {
     await trigger.press('ArrowDown');
     await rename.and(focused).waitFor();
     await page.keyboard.press('Enter');
-    const dialog = page.getByRole('alertdialog', {name: 'Rename project'});
+    const dialog = page.getByRole('dialog', {name: 'Rename project'});
+    await dialog.getByRole('textbox').and(focused).waitFor();
     await dialog.getByRole('textbox').fill(projectName);
     await menu.waitFor({state: 'detached'});
     const body = page.locator('body');
@@ -77,6 +87,7 @@ async function auditProjectMenu({page}) {
     await dialog.getByRole('button', {name: 'Confirm', exact: true}).click();
     assert.ok((await renamed).ok());
     await dialog.waitFor({state: 'detached'});
+    await trigger.and(focused).waitFor();
     assert.notEqual(
       await body.evaluate(element => element.style.pointerEvents),
       'none',

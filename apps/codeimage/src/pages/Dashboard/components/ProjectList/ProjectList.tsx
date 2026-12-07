@@ -42,8 +42,8 @@ export function ProjectList() {
             fallback={<ProjectEmptyListMessage />}
           >
             <ul class={styles.gridList}>
-              <For each={dashboard.pagedData()}>
-                {item => <ProjectItem item={item} />}
+              <For each={dashboard.pagedData()} keyed={item => item.id}>
+                {item => <ProjectItem item={item()} />}
               </For>
             </ul>
             <Box display={'flex'} justifyContent={'center'}>

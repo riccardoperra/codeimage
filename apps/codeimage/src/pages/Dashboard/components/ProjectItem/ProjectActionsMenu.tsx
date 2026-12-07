@@ -4,23 +4,26 @@ import {
   DropdownMenuItem,
   DropdownMenuPortal,
   DropdownMenuTrigger,
-} from '@ui/DropdownMenu';
+} from '@codeui/solid/dropdown-menu';
 import {IconButton} from '@codeui/solid';
+import {createDropdownFocus} from '../../../../hooks/create-dropdown-focus';
 
 export interface ProjectActionsMenuProps {
   renameLabel: string;
   duplicateLabel: string;
   deleteLabel: string;
-  onRename(): void;
+  onRename(opener: HTMLElement | undefined): void;
   onDuplicate(): void;
-  onDelete(): void;
+  onDelete(opener: HTMLElement | undefined): void;
 }
 
 export function ProjectActionsMenu(props: ProjectActionsMenuProps) {
+  const focus = createDropdownFocus();
   return (
-    <DropdownMenu>
+    <DropdownMenu modal={false} onOpenChange={focus.onOpenChange}>
       <DropdownMenuTrigger
         as={IconButton}
+        ref={focus.setTrigger}
         variant="secondary"
         size="xs"
         aria-label="Menu"
@@ -38,14 +41,14 @@ export function ProjectActionsMenu(props: ProjectActionsMenuProps) {
         </svg>
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
-        <DropdownMenuContent>
-          <DropdownMenuItem onSelect={() => props.onRename()}>
+        <DropdownMenuContent ref={focus.setPanel}>
+          <DropdownMenuItem onSelect={() => props.onRename(focus.getTrigger())}>
             {props.renameLabel}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => props.onDuplicate()}>
             {props.duplicateLabel}
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => props.onDelete()}>
+          <DropdownMenuItem onSelect={() => props.onDelete(focus.getTrigger())}>
             {props.deleteLabel}
           </DropdownMenuItem>
         </DropdownMenuContent>
