@@ -65,7 +65,18 @@ export function animateTimelineCases({fresh, out}) {
         await chip.press(key);
         const popover = page.getByRole('dialog', {name: 'Easing', exact: true});
         await popover.waitFor();
+        assert.ok(
+          await popover.evaluate(element =>
+            getComputedStyle(element)
+              .getPropertyValue('--cui-popover-content-background')
+              .trim(),
+          ),
+        );
         await screenshot(key.toLowerCase());
+        await popover.locator('input').first().focus();
+        await page.keyboard.press('Escape');
+        assert.ok(await popover.isVisible());
+        await popover.getByRole('button', {name: 'Play transition'}).focus();
         await page.keyboard.press('Escape');
         await popover.waitFor({state: 'hidden'});
         await page.waitForFunction(() =>
@@ -97,27 +108,7 @@ export function animateTimelineCases({fresh, out}) {
     return {done: true, escape: true};
   });
   const reload = reloadJourney(journey, out);
-  const phone = journey(
-    'animate-phone-timeline',
-    async ({page, holds, count, screenshot}) => {
-      await page.locator('[data-timeline="outline"]').waitFor();
-      await count(1);
-      assert.equal(
-        await page.locator('[data-timeline="filmstrip"]').count(),
-        0,
-      );
-      await holds().first().click();
-      const sheet = page.locator('[data-animation-step-sheet]');
-      await sheet.waitFor();
-      await screenshot('sheet');
-      await sheet
-        .getByRole('button', {name: 'Close step settings', exact: true})
-        .click();
-      await sheet.waitFor({state: 'hidden'});
-      return {layout: 'outline', sheet: true};
-    },
-    {width: 390, height: 844},
-  );
+  const phone = phoneJourney(journey);
   const exportScript = exportScriptJourney(journey, out);
   return [
     ['animate-tabs-timeline', tabs],
@@ -134,6 +125,44 @@ export function animateTimelineCases({fresh, out}) {
     ['animate-geometry', tabs],
     ['animate-followups', script],
   ];
+}
+
+function phoneJourney(journey) {
+  return journey(
+    'animate-phone-timeline',
+    async ({page, holds, chips, addStep, count, screenshot}) => {
+      await page.locator('[data-timeline="outline"]').waitFor();
+      await count(1);
+      assert.equal(
+        await page.locator('[data-timeline="filmstrip"]').count(),
+        0,
+      );
+      await holds().first().click();
+      const sheet = page.locator('[data-animation-step-sheet]');
+      await sheet.waitFor();
+      await screenshot('sheet');
+      await sheet
+        .getByRole('button', {name: 'Close step settings', exact: true})
+        .click();
+      await sheet.waitFor({state: 'hidden'});
+      await addStep();
+      await sheet
+        .getByRole('button', {name: 'Close step settings', exact: true})
+        .click();
+      await sheet.waitFor({state: 'hidden'});
+      const chip = chips().first();
+      await chip.click();
+      const popover = page.getByRole('dialog', {name: 'Easing', exact: true});
+      await popover.waitFor();
+      assert.equal(await popover.getAttribute('aria-modal'), 'true');
+      await screenshot('easing');
+      await page.keyboard.press('Escape');
+      await popover.waitFor({state: 'hidden'});
+      await chip.and(page.locator(':focus')).waitFor();
+      return {layout: 'outline', sheet: true, modalEasing: true};
+    },
+    {width: 390, height: 844},
+  );
 }
 
 function scriptJourney(journey) {

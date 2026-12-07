@@ -1,55 +1,16 @@
 import {themeVars} from '@codeimage/ui';
-import {keyframes, style} from '@vanilla-extract/css';
+import {style} from '@vanilla-extract/css';
 
 const c = themeVars.dynamicColors;
 const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const reducedMotion = '(prefers-reduced-motion: reduce)';
 const hover = '(hover: hover) and (pointer: fine)';
-
-const surfaceIn = keyframes({
-  from: {opacity: 0, transform: 'scale(0.96)'},
-  to: {opacity: 1, transform: 'scale(1)'},
-});
-const surfaceOut = keyframes({
-  from: {opacity: 1, transform: 'scale(1)'},
-  to: {opacity: 0, transform: 'scale(0.98)'},
-});
-const fadeIn = keyframes({from: {opacity: 0}, to: {opacity: 1}});
-const fadeOut = keyframes({from: {opacity: 1}, to: {opacity: 0}});
-
-/**
- * A popover or menu of export: it grows from its trigger and leaves faster
- * than it came. Opened from the keyboard (`data-instant`), it appears at once.
- * Doubled, to win over the kit's own menu surface.
- */
 export const surface = style({
-  selectors: {
-    '&&': {
-      boxSizing: 'border-box',
-      padding: '8px',
-      border: 'none',
-      borderRadius: '18px',
-      background: c.dialog.panelBackgroundColor,
-      boxShadow: c.dialog.panelShadow,
-      color: c.baseText,
-      outline: 'none',
-      zIndex: 40,
-      transformOrigin:
-        'var(--kb-popover-content-transform-origin, var(--kb-menu-content-transform-origin))',
-      animation: `${surfaceOut} 120ms ${easeOut}`,
-    },
-    '&&[data-expanded]': {animation: `${surfaceIn} 180ms ${easeOut}`},
-    '&&[data-instant]': {animation: 'none'},
-  },
-  '@media': {
-    [reducedMotion]: {
-      selectors: {
-        '&&': {animation: `${fadeOut} 120ms ease`},
-        '&&[data-expanded]': {animation: `${fadeIn} 160ms ease`},
-        '&&[data-instant]': {animation: 'none'},
-      },
-    },
-  },
+  boxSizing: 'border-box',
+  borderRadius: '18px',
+  background: c.dialog.panelBackgroundColor,
+  boxShadow: c.dialog.panelShadow,
+  color: c.baseText,
+  zIndex: 40,
 });
 
 /** A row of the export actions: an icon on a tile, a title, one line. */
@@ -236,6 +197,7 @@ export const videoPopover = style([
     selectors: {
       '&&': {
         width: 'min(448px, calc(100vw - 32px))',
+        maxWidth: 'none',
         maxHeight: 'calc(100dvh - 80px)',
         overflowY: 'auto',
         padding: themeVars.spacing['4'],

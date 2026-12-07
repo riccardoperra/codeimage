@@ -55,16 +55,17 @@ export function FontPicker(props: FontPickerProps) {
 
   return (
     <SidebarPopover
+      label={t('frame.font')}
       open={open()}
       onOpenChange={setOpen}
       contentClass={styles.fontPickerPopover}
       input={triggerProps => (
-        <div class={styles.input} {...triggerProps}>
+        <button type="button" class={styles.input} {...triggerProps}>
           <span class={styles.inputValue}>
             {selectedFont()?.name ?? t('editor.noFont')}
           </span>
           <icons.SelectorIcon class={styles.inputIcon} />
-        </div>
+        </button>
       )}
     >
       <SidebarPopoverTitle

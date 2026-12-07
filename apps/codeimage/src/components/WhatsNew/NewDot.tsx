@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import type {AppLocaleEntries} from '../../i18n';
 import {Button} from '@codeui/solid';
-import {Popover} from '@ui/Popover';
+import * as Popover from '@codeui/solid/popover/parts';
 import type {JSX} from '@solidjs/web';
 import {
   createSignal,
@@ -134,12 +134,12 @@ function Dot(props: {at: Where}) {
           class={styles.dotAnchor}
           data-news-dot={current()}
         >
-          <Popover
+          <Popover.Root
             open={open()}
             onOpenChange={toggle}
             placement="bottom-start"
             gutter={10}
-            exitDuration={instant() ? 0 : duration.coachmarkOut}
+            forceMount={!open() && !!pinned() && !instant()}
           >
             <Popover.Trigger
               class={styles.dot}
@@ -161,11 +161,12 @@ function Dot(props: {at: Where}) {
             >
               <Popover.Content
                 ref={content}
+                inert={!open()}
                 class={styles.coachmark}
                 data-instant={instant() ? '' : undefined}
                 onEscapeKeyDown={() => animateInstantly(true)}
                 onPointerDownOutside={() => animateInstantly(false)}
-                onKeyDown={(event: KeyboardEvent) =>
+                on:keydown={(event: KeyboardEvent) =>
                   handleCoachmarkKey(event, closeFromKeyboard)
                 }
                 onCloseAutoFocus={event => {
@@ -200,7 +201,7 @@ function Dot(props: {at: Where}) {
                 </div>
               </Popover.Content>
             </Popover.Portal>
-          </Popover>
+          </Popover.Root>
         </span>
       )}
     </Show>

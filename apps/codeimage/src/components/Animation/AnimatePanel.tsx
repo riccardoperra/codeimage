@@ -30,7 +30,13 @@ export function AnimatePanel(props: {compact: boolean}) {
   const [t] = useI18n<AppLocaleEntries>();
   let island!: HTMLElement;
   const keyDown = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape' || event.defaultPrevented || menuOpen()) return;
+    if (
+      event.key !== 'Escape' ||
+      event.defaultPrevented ||
+      menuOpen() ||
+      !event.composedPath().includes(island)
+    )
+      return;
     event.stopPropagation();
     event.preventDefault();
     const selected = animation.selection();

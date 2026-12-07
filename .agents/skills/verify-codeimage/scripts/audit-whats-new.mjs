@@ -3,6 +3,30 @@ import {resolve} from 'node:path';
 import {verifyShowcaseAction} from './audit-line-marks-news.mjs';
 
 export async function auditWhatsNew({base, out, feature, fresh}) {
+  await feature('whats-new-coachmark', () =>
+    fresh(
+      {name: 'whats-new-coachmark', layout: 'inspector'},
+      async ({page, doctor}) => {
+        page.setDefaultTimeout(10000);
+        await doctor();
+        await page.locator('[data-settings-trigger]').click();
+        await page.locator('[data-settings-section="experiments"]').click();
+        const settings = page.getByRole('alertdialog', {
+          name: /^Settings\b/,
+        });
+        await settings
+          .locator('[data-news-dot="layouts"] button')
+          .press('Enter');
+        const coachmark = settings.getByRole('dialog').filter({
+          has: page.getByRole('button', {name: 'Got it', exact: true}),
+        });
+        await coachmark.and(page.locator(':focus-within')).waitFor();
+        await page.keyboard.press('Escape');
+        await coachmark.waitFor({state: 'hidden'});
+        await settings.and(page.locator(':focus-within')).waitFor();
+      },
+    ),
+  );
   await feature('whats-new-tooltip-escape', () =>
     fresh(
       {

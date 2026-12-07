@@ -373,7 +373,7 @@
     "codeimage(no-comments)": 2
   },
   "apps/codeimage/src/components/WhatsNew/whats-new.css.ts": {
-    "codeimage(no-comments)": 23,
+    "codeimage(no-comments)": 21,
     "codeimage(no-global-style)": 14,
     "eslint(max-lines)": 384
   },
@@ -914,7 +914,7 @@
     "typescript(no-non-null-assertion)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/shell/export.css.ts": {
-    "codeimage(no-comments)": 4
+    "codeimage(no-comments)": 3
   },
   "apps/codeimage/src/pages/UnifiedEditor/shell/export.tsx": {
     "codeimage(no-comments)": 12,
@@ -997,20 +997,20 @@
     "codeimage(no-comments)": 7
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/dock/context.ts": {
-    "codeimage(no-comments)": 5
+    "codeimage(no-comments)": 4
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/dock/dock.css.ts": {
-    "codeimage(no-comments)": 38,
+    "codeimage(no-comments)": 37,
     "codeimage(no-global-style)": 14,
-    "eslint(max-lines)": 456
+    "eslint(max-lines)": 448
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/dock/fields.ts": {
     "codeimage(no-comments)": 5
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/dock/index.tsx": {
-    "codeimage(no-comments)": 25,
+    "codeimage(no-comments)": 24,
     "codeimage(no-document-query)": 1,
-    "eslint(max-lines)": 474,
+    "eslint(max-lines)": 473,
     "eslint(max-lines-per-function)": 1
   },
   "apps/codeimage/src/pages/UnifiedEditor/variants/dock/panels.tsx": {

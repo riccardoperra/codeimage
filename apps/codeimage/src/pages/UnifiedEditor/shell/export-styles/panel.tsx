@@ -1,7 +1,7 @@
 import {useI18n} from '@codeimage/locale';
 import {icons} from '@ui/kit-icons';
 import {Button, IconButton} from '@codeui/solid';
-import {Popover} from '@ui/Popover';
+import * as Popover from '@codeui/solid/popover/parts';
 import {createSignal, For, Show} from 'solid-js';
 import {DownloadIcon} from '../../../../components/Icons/Download';
 import {NewDot} from '../../../../components/WhatsNew/NewDot';
@@ -33,6 +33,7 @@ export function PanelExport(props: ExportControlProps) {
   const [t] = useI18n<AppLocaleEntries>();
   const [open, setOpen] = createSignal(false);
   const [instant, setInstant] = createSignal(false);
+  let content: HTMLDivElement | undefined;
   const [choice, setChoice] = createSignal<ExportChoice>(savedExportChoice());
   const actions = createExportActions(props, choice).filter(
     action => action.id !== 'image',
@@ -76,7 +77,7 @@ export function PanelExport(props: ExportControlProps) {
       >
         {t('toolbar.export')}
       </Button>
-      <Popover
+      <Popover.Root
         open={open()}
         onOpenChange={toggle}
         placement="bottom-end"
@@ -98,12 +99,14 @@ export function PanelExport(props: ExportControlProps) {
         <Popover.Portal>
           <Popover.Content
             class={`${shared.surface} ${styles.panel}`}
-            data-instant={instant() || undefined}
+            ref={element => {
+              content = element;
+            }}
             onOpenAutoFocus={(event: Event) => {
               // A click lands on the panel, without a ring on its first control.
               if (instant()) return;
               event.preventDefault();
-              (event.currentTarget as HTMLElement).focus();
+              content?.focus({preventScroll: true});
             }}
           >
             <div class={styles.choose}>
@@ -166,7 +169,7 @@ export function PanelExport(props: ExportControlProps) {
             </div>
           </Popover.Content>
         </Popover.Portal>
-      </Popover>
+      </Popover.Root>
     </div>
   );
 }
