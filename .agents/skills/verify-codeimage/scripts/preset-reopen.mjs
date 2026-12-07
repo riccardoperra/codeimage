@@ -5,7 +5,7 @@ export async function auditPresets({page, doctor, editor, shot}) {
     .getByRole('button', {name: 'Add preset', exact: true})
     .first()
     .click();
-  const dialog = page.getByRole('alertdialog', {
+  const dialog = page.getByRole('dialog', {
     name: 'Add a new preset',
     exact: true,
   });

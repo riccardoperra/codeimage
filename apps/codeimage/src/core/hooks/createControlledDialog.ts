@@ -12,6 +12,7 @@ import {
 export interface ControlledDialogProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
+  onCloseAutoFocus: (event: Event) => void;
 }
 
 export function createControlledDialog() {
@@ -28,6 +29,7 @@ export function createControlledDialog() {
           setter: (open: boolean) => void,
         ) => Omit<T, keyof ControlledDialogProps>)
       | Omit<T, keyof ControlledDialogProps>,
+    opener = document.activeElement,
   ) => {
     if (!owner) return;
     const [isOpen, setOpen] = createSignal(true);
@@ -51,6 +53,18 @@ export function createControlledDialog() {
         return isOpen();
       },
       onOpenChange,
+      onCloseAutoFocus(event: Event) {
+        if (!(opener instanceof HTMLElement) || !opener.isConnected) return;
+        event.preventDefault();
+        const {activeElement, body} = opener.ownerDocument;
+        if (
+          activeElement !== body &&
+          event.currentTarget instanceof Element &&
+          !event.currentTarget.contains(activeElement)
+        )
+          return;
+        opener.focus({preventScroll: true});
+      },
     });
     disposeRender = mountOwnedView(owner, document.createElement('div'), () =>
       createComponent(dialogEl, mergedProps as T),

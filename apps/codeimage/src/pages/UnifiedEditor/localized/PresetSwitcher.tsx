@@ -75,14 +75,18 @@ export const PresetSwitcher: ParentComponent<ThemeSwitcherVariant> = props => {
             <Button
               size={'xs'}
               variant={'primary'}
-              onClick={() => {
-                openDialog(RenameContentDialog, {
-                  title: t('presets.addPreset.confirmTitle'),
-                  message: t('presets.addPreset.confirmMessage'),
-                  onConfirm: async name => {
-                    presetsStore.actions.addNewPreset({name});
+              onClick={event => {
+                openDialog(
+                  RenameContentDialog,
+                  {
+                    title: t('presets.addPreset.confirmTitle'),
+                    message: t('presets.addPreset.confirmMessage'),
+                    onConfirm: async name => {
+                      presetsStore.actions.addNewPreset({name});
+                    },
                   },
-                });
+                  event.currentTarget,
+                );
               }}
               disabled={presetsStore.bridge.reachPresetLimit()}
             >
@@ -206,13 +210,17 @@ function PresetActionsMenu(props: {
           <DropdownMenuItem
             onSelect={() => {
               const preset = props.preset;
-              props.openDialog(PresetUpdateDialog, {
-                currentPreset: preset.data,
-                presetToCompare: presetsStore.bridge.getPresetDataFromState(),
-                onConfirm: async () => {
-                  presetsStore.actions.updatePresetWithCurrentState({preset});
+              props.openDialog(
+                PresetUpdateDialog,
+                {
+                  currentPreset: preset.data,
+                  presetToCompare: presetsStore.bridge.getPresetDataFromState(),
+                  onConfirm: async () => {
+                    presetsStore.actions.updatePresetWithCurrentState({preset});
+                  },
                 },
-              });
+                focus.getTrigger(),
+              );
             }}
           >
             {t('presets.updatePreset.label')}
@@ -220,14 +228,18 @@ function PresetActionsMenu(props: {
           <DropdownMenuItem
             onSelect={() => {
               const preset = props.preset;
-              props.openDialog(RenameContentDialog, {
-                title: t('presets.renamePreset.confirmTitle'),
-                message: t('presets.renamePreset.confirmMessage'),
-                initialValue: preset.name,
-                onConfirm: async newName => {
-                  presetsStore.actions.updatePresetName({preset, newName});
+              props.openDialog(
+                RenameContentDialog,
+                {
+                  title: t('presets.renamePreset.confirmTitle'),
+                  message: t('presets.renamePreset.confirmMessage'),
+                  initialValue: preset.name,
+                  onConfirm: async newName => {
+                    presetsStore.actions.updatePresetName({preset, newName});
+                  },
                 },
-              });
+                focus.getTrigger(),
+              );
             }}
           >
             {t('presets.renamePreset.label')}
@@ -249,14 +261,17 @@ function PresetActionsMenu(props: {
           <DropdownMenuItem
             onSelect={() => {
               const preset = props.preset;
-              props.openDialog(ConfirmDialog, {
-                title: t('presets.deletePreset.confirmTitle'),
-                message: t('presets.deletePreset.confirmMessage'),
-                onConfirm: () => {
-                  presetsStore.actions.deletePreset(preset);
+              props.openDialog(
+                ConfirmDialog,
+                {
+                  title: t('presets.deletePreset.confirmTitle'),
+                  message: t('presets.deletePreset.confirmMessage'),
+                  onConfirm: () => {
+                    presetsStore.actions.deletePreset(preset);
+                  },
                 },
-                actionType: 'danger' as const,
-              });
+                focus.getTrigger(),
+              );
             }}
           >
             {t('presets.deletePreset.label')}

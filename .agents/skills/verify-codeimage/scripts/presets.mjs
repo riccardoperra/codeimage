@@ -3,10 +3,14 @@ import {resolve} from 'node:path';
 import {writeFile} from 'node:fs/promises';
 import {isDeepStrictEqual} from 'node:util';
 import {auditCodeMirrorPreview} from './codemirror-preview.mjs';
+import {auditPresetManagement} from './preset-management.mjs';
 import {auditPresets} from './preset-reopen.mjs';
 
 export async function auditPresetCases({feature, fresh, ...context}) {
   await feature('presets', () => auditPresets(context));
+  await feature('preset-management', () =>
+    auditPresetManagement(context, stored),
+  );
   const name = 'codemirror-preview';
   await feature(name, () =>
     fresh(
@@ -120,7 +124,7 @@ async function createPreset({page, section}) {
     .getByRole('button', {name: 'Add preset', exact: true})
     .first()
     .click();
-  const dialog = page.getByRole('alertdialog', {
+  const dialog = page.getByRole('dialog', {
     name: 'Add a new preset',
     exact: true,
   });

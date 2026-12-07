@@ -111,30 +111,6 @@ export async function audit({page, context, base, out, server}) {
     assert.ok(await radio.isChecked(), `Window style ${name} selected`);
     await close.click();
   }
-  async function storedPresets() {
-    return page.evaluate(
-      () =>
-        new Promise((resolve, reject) => {
-          const request = indexedDB.open('keyval-store');
-          request.onerror = () => reject(request.error);
-          request.onsuccess = () => {
-            const database = request.result;
-            const read = database
-              .transaction('keyval')
-              .objectStore('keyval')
-              .get('presets');
-            read.onsuccess = () => {
-              database.close();
-              resolve(read.result);
-            };
-            read.onerror = () => {
-              database.close();
-              reject(read.error);
-            };
-          };
-        }),
-    );
-  }
   async function fresh({name, layout, viewport, initialize, hasTouch}, run) {
     const previous = {page, context};
     context = await createMockContext(context.browser(), base, {
@@ -536,60 +512,6 @@ export async function audit({page, context, base, out, server}) {
     );
     assert.match(await editor().innerText(), /const value = \{.*answer: 42/);
   });
-  await feature('preset-management', async () => {
-    await doctor('/', 'editor', 'studio');
-    await page.getByRole('button', {name: 'Presets', exact: true}).click();
-    await page
-      .getByRole('button', {name: 'Add preset', exact: true})
-      .first()
-      .click();
-    const add = page.getByRole('alertdialog', {
-      name: 'Add a new preset',
-      exact: true,
-    });
-    await add.getByRole('textbox').fill('Managed preset');
-    await add.getByRole('button', {name: 'Confirm', exact: true}).click();
-    const item = name => page.locator('li').filter({hasText: name});
-    await item('Managed preset')
-      .getByRole('button', {name: 'Preset menu', exact: true})
-      .click();
-    await page.getByRole('menuitem', {name: 'Rename', exact: true}).click();
-    const rename = page.getByRole('alertdialog', {
-      name: 'Rename preset',
-      exact: true,
-    });
-    await rename.getByRole('textbox').fill('Renamed preset');
-    await rename.getByRole('button', {name: 'Confirm', exact: true}).click();
-    await item('Renamed preset').waitFor();
-    await item('Managed preset').waitFor({state: 'hidden'});
-    let savedPreset;
-    for (let i = 0; i < 50; i++) {
-      savedPreset = (await storedPresets())?.find(
-        preset => preset.name === 'Renamed preset',
-      );
-      if (savedPreset) break;
-      await page.waitForTimeout(100);
-    }
-    assert.ok(savedPreset, 'renamed preset persisted');
-    await item('Renamed preset')
-      .getByRole('button', {name: 'Preset menu', exact: true})
-      .click();
-    await page.getByRole('menuitem', {name: 'Delete', exact: true}).click();
-    await page
-      .getByRole('alertdialog', {name: 'Delete preset', exact: true})
-      .getByRole('button', {name: 'Confirm', exact: true})
-      .click();
-    await item('Renamed preset').waitFor({state: 'hidden'});
-    const deleted = async () =>
-      !(await storedPresets())?.some(preset => preset.id === savedPreset.id);
-    for (let i = 0; i < 50 && !(await deleted()); i++)
-      await page.waitForTimeout(100);
-    assert.ok(await deleted(), 'preset deletion persisted before reload');
-    await page.reload();
-    await editor().waitFor();
-    await page.getByRole('button', {name: 'Presets', exact: true}).click();
-    assert.equal(await item('Renamed preset').count(), 0);
-  });
   const mp4 = animationMp4Cases({
     page,
     context,
@@ -740,7 +662,7 @@ export async function audit({page, context, base, out, server}) {
       .getByRole('button', {name: 'Menu', exact: true})
       .click();
     await page.getByRole('menuitem', {name: 'Rename', exact: true}).click();
-    const rename = page.getByRole('alertdialog', {
+    const rename = page.getByRole('dialog', {
       name: 'Rename project',
       exact: true,
     });

@@ -2,10 +2,13 @@ import {useI18n} from '@codeimage/locale';
 import type {Preset} from '@codeimage/store/presets/types';
 import {Box, HStack, SvgIcon, Text} from '@codeimage/ui';
 import {Button} from '@codeui/solid';
-import {Dialog, DialogPanelContent, DialogPanelFooter} from '@ui/Dialog';
+import {
+  Dialog,
+  DialogPanelContent,
+  DialogPanelFooter,
+} from '@codeui/solid/dialog';
 import type {ControlledDialogProps} from '@core/hooks/createControlledDialog';
 import type {Element as JSXElement, VoidProps} from 'solid-js';
-import {merge} from 'solid-js';
 import type {AppLocaleEntries} from '../../i18n';
 import {PresetPreview} from './PresetPreview/PresetPreview';
 import * as styles from './PresetSwitcher/PresetSwitcher.css';
@@ -20,7 +23,6 @@ export function PresetUpdateDialog(
   props: VoidProps<PresetUpdateDialogProps>,
 ): JSXElement {
   const [t] = useI18n<AppLocaleEntries>();
-  const propsWithDefault = merge({actionType: 'primary'} as const, props);
 
   const exampleCode = 'function Code() {\n' + ' console.log()\n' + '}';
 
@@ -28,8 +30,10 @@ export function PresetUpdateDialog(
     <Dialog
       open={props.isOpen}
       onOpenChange={props.onOpenChange}
-      size={'md'}
+      onCloseAutoFocus={props.onCloseAutoFocus}
+      size="md"
       title={t('presets.updatePreset.dialogTitle')}
+      closeLabel={t('common.close')}
     >
       <DialogPanelContent>
         <Text>{t('presets.updatePreset.dialogMessage')}</Text>
@@ -76,7 +80,7 @@ export function PresetUpdateDialog(
             size={'sm'}
             type="button"
             variant={'secondary'}
-            onClick={() => propsWithDefault.onOpenChange(false)}
+            onClick={() => props.onOpenChange(false)}
           >
             {t('common.close')}
           </Button>
@@ -84,11 +88,11 @@ export function PresetUpdateDialog(
           <Button
             block
             size={'sm'}
-            type="submit"
-            variant={propsWithDefault.actionType}
+            type="button"
+            variant="primary"
             onClick={() => {
-              propsWithDefault.onConfirm();
-              propsWithDefault.onOpenChange(false);
+              props.onConfirm();
+              props.onOpenChange(false);
             }}
           >
             {t('common.confirm')}

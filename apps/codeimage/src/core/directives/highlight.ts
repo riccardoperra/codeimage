@@ -43,7 +43,7 @@ function paintHighlight(
   }
 }
 
-export function createHighlight(text: () => string) {
+export function createHighlight(text: () => string, content: () => string) {
   const [element, setElement] = createSignal<HTMLElement>();
   const marker = document.createElement('div');
   marker.style.position = 'absolute';
@@ -51,7 +51,7 @@ export function createHighlight(text: () => string) {
   marker.style.backgroundColor = 'var(--highlight-color)';
 
   createEffect(
-    () => [element(), text()] as const,
+    () => [element(), text(), content()] as const,
     ([target, query]) => {
       if (!target) return;
       if (marker.parentElement !== target) {

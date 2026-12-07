@@ -21,5 +21,6 @@ export function createDropdownFocus() {
     if (!open) restore();
   };
 
-  return {setTrigger, setPanel, restore, onOpenChange};
+  const getTrigger = () => trigger;
+  return {setTrigger, setPanel, getTrigger, restore, onOpenChange};
 }

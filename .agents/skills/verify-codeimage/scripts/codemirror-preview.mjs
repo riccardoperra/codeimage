@@ -2,10 +2,7 @@ import assert from 'node:assert/strict';
 
 export async function auditCodeMirrorPreview(page, section, editor) {
   const name = 'CodeMirror preview preset';
-  const getDialog = name =>
-    page
-      .getByRole('dialog', {name, exact: true})
-      .or(page.getByRole('alertdialog', {name, exact: true}));
+  const getDialog = name => page.getByRole('dialog', {name, exact: true});
   await section('presets');
   await page
     .getByRole('button', {name: 'Add preset', exact: true})
@@ -77,6 +74,7 @@ export async function auditCodeMirrorPreview(page, section, editor) {
       .last()
       .click();
     await dialog.waitFor({state: 'hidden'});
+    await menu.and(page.locator(':focus')).waitFor();
   }
 
   assert.equal(await editor().innerText(), initialDocument);

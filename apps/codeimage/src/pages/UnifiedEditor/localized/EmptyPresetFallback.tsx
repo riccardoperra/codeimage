@@ -33,14 +33,18 @@ export function EmptyPresetFallback() {
                 <PlusIcon />
               )
             }
-            onClick={() => {
-              openDialog(RenameContentDialog, {
-                title: t('presets.addPreset.confirmTitle'),
-                message: t('presets.addPreset.confirmMessage'),
-                onConfirm: async name => {
-                  presetsStore.actions.addNewPreset({name});
+            onClick={event => {
+              openDialog(
+                RenameContentDialog,
+                {
+                  title: t('presets.addPreset.confirmTitle'),
+                  message: t('presets.addPreset.confirmMessage'),
+                  onConfirm: async name => {
+                    presetsStore.actions.addNewPreset({name});
+                  },
                 },
-              });
+                event.currentTarget,
+              );
             }}
           >
             {t('presets.addPreset.label')}

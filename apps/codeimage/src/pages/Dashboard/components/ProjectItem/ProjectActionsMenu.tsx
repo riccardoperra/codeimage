@@ -12,9 +12,9 @@ export interface ProjectActionsMenuProps {
   renameLabel: string;
   duplicateLabel: string;
   deleteLabel: string;
-  onRename(): void;
+  onRename(opener: HTMLElement | undefined): void;
   onDuplicate(): void;
-  onDelete(): void;
+  onDelete(opener: HTMLElement | undefined): void;
 }
 
 export function ProjectActionsMenu(props: ProjectActionsMenuProps) {
@@ -42,13 +42,13 @@ export function ProjectActionsMenu(props: ProjectActionsMenuProps) {
       </DropdownMenuTrigger>
       <DropdownMenuPortal>
         <DropdownMenuContent ref={focus.setPanel}>
-          <DropdownMenuItem onSelect={() => props.onRename()}>
+          <DropdownMenuItem onSelect={() => props.onRename(focus.getTrigger())}>
             {props.renameLabel}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => props.onDuplicate()}>
             {props.duplicateLabel}
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => props.onDelete()}>
+          <DropdownMenuItem onSelect={() => props.onDelete(focus.getTrigger())}>
             {props.deleteLabel}
           </DropdownMenuItem>
         </DropdownMenuContent>

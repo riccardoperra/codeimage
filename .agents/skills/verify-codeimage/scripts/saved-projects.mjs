@@ -69,7 +69,8 @@ async function auditProjectMenu({page}) {
     await trigger.press('ArrowDown');
     await rename.and(focused).waitFor();
     await page.keyboard.press('Enter');
-    const dialog = page.getByRole('alertdialog', {name: 'Rename project'});
+    const dialog = page.getByRole('dialog', {name: 'Rename project'});
+    await dialog.getByRole('textbox').and(focused).waitFor();
     await dialog.getByRole('textbox').fill(projectName);
     await menu.waitFor({state: 'detached'});
     const body = page.locator('body');
@@ -86,6 +87,7 @@ async function auditProjectMenu({page}) {
     await dialog.getByRole('button', {name: 'Confirm', exact: true}).click();
     assert.ok((await renamed).ok());
     await dialog.waitFor({state: 'detached'});
+    await trigger.and(focused).waitFor();
     assert.notEqual(
       await body.evaluate(element => element.style.pointerEvents),
       'none',

@@ -27,7 +27,7 @@
   },
   ".agents/skills/verify-codeimage/scripts/audit.mjs": {
     "codeimage(no-comments)": 2,
-    "eslint(max-lines)": 841,
+    "eslint(max-lines)": 763,
     "eslint(max-lines-per-function)": 2,
     "eslint(no-param-reassign)": 4
   },
@@ -587,9 +587,6 @@
   },
   "apps/codeimage/src/mocks/signatureMockHandlers.ts": {
     "codeimage(no-comments)": 1
-  },
-  "apps/codeimage/src/pages/Dashboard/components/ProjectItem/ProjectItem.tsx": {
-    "solid(reactivity)": 1
   },
   "apps/codeimage/src/pages/Dashboard/components/ProjectList/ProjectEmptyListMessage.tsx": {
     "codeimage(disable-directive-format)": 2
@@ -1196,9 +1193,6 @@
     "codeimage(no-comments)": 5
   },
   "apps/codeimage/src/theme/global.css.ts": {
-    "codeimage(no-comments)": 1
-  },
-  "apps/codeimage/src/ui/ConfirmDialog/RenameContentDialog.tsx": {
     "codeimage(no-comments)": 1
   },
   "apps/codeimage/src/umami.d.ts": {
