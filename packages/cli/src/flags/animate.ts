@@ -201,18 +201,17 @@ export const animate: Flag = {
   args: {
     animate: {
       type: 'boolean',
-      description:
-        'Write one animation that morphs each tab into the next, as .webp, .gif, .apng, or .png',
+      description: 'Morph the input steps into one animation',
     },
     hold: {
       type: 'string',
       valueHint: 'ms',
-      description: `Time each step stays still (default: ${holdMs})`,
+      description: `Time each step stays still, ${LIMITS.hold.min} to ${LIMITS.hold.max} ms (default: ${holdMs})`,
     },
     transition: {
       type: 'string',
       valueHint: 'ms',
-      description: `Time of each morph (default: ${transitionMs})`,
+      description: `Time of each morph, ${LIMITS.transition.min} to ${LIMITS.transition.max} ms (default: ${transitionMs})`,
     },
     easing: {
       type: 'string',

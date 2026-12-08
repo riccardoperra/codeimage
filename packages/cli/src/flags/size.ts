@@ -44,7 +44,7 @@ export const size: Flag = {
     size: {
       type: 'string',
       valueHint: 'target',
-      description: `Export at an exact social size: ${SIZE_LIST}`,
+      description: `Export at an exact social size: ${SIZE_LIST} (${SIZE_TARGETS.og} is an alias for og)`,
     },
     signature: {
       type: 'string',
@@ -54,7 +54,8 @@ export const size: Flag = {
     'signature-position': {
       type: 'string',
       valueHint: 'corner',
-      description: 'bottom-left or bottom-right (default: bottom-right)',
+      description:
+        'bottom-left or bottom-right (default: preset position if set, otherwise bottom-right)',
     },
   },
   validate(values) {

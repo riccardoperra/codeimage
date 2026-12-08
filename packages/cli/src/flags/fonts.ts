@@ -25,7 +25,8 @@ export const fonts: Flag = {
     },
     offline: {
       type: 'boolean',
-      description: 'Use bundled and cached fonts; never access the network',
+      description:
+        'Render with bundled or cached fonts and without network images',
     },
     quiet: {
       type: 'boolean',

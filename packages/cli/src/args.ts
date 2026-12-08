@@ -20,13 +20,13 @@ const CORE_ARGS = {
     alias: 'o',
     valueHint: 'path',
     description:
-      'Output file, or - for stdout (default: stdout when redirected, else codeimage.png)',
+      'Output file, or - for stdout. Defaults to stdout when redirected or to codeimage with the selected format extension',
   },
   format: {
     type: 'string',
     valueHint: 'type',
     description:
-      'png, jpeg, webp, or svg (default: from -o, else png). With --animate: mp4, webp, gif, or apng',
+      'Stills use png, jpeg (or jpg), webp, or svg. Animations use webp, gif, apng (or png), or mp4. Defaults to the -o extension, else png for stills or webp for animations',
   },
   ffmpeg: {
     type: 'string',
@@ -57,7 +57,7 @@ const CORE_ARGS = {
   scale: {
     type: 'string',
     valueHint: 'n',
-    description: `Pixel ratio, at most 3 (default: ${DEFAULT_SCALE})`,
+    description: `Pixel ratio above 0 and at most 3 (default: ${DEFAULT_SCALE})`,
   },
   help: {type: 'boolean', alias: 'h', description: 'Show this help'},
 } as const;

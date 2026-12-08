@@ -65,6 +65,7 @@ Nothing fails when these are skipped. Each one has been corrected more than once
 - Do not commit `pnpm-lock.yaml` or formatter changes unrelated to the task (e6855b25, f3ad0ea3). Call binaries in `node_modules/.bin` directly, because `pnpm exec` can rewrite the lockfile.
 - Give every icon button and field an accessible name (73d467c6, f9926590, 2656aedd).
 - Format only the files you touch with `oxfmt`. The repository does not use Prettier.
+- Keep explicit Node version selection out of the bundled CLI skill's default invocation.
 - Change the CodeMirror editor through decorations, gutter markers, tooltips and CodeMirror event handlers, never by editing, querying or listening on its DOM. See "The code editor" in `DESIGN.md`.
 - Every visible string goes through the locale files, in English, Italian, German and Spanish.
 - A new API field must be named in its TypeBox schema, because fast-json-stringify drops unnamed fields, and accepted by the parser in `apps/api/src/modules/project/project.model.ts`.
