@@ -5,7 +5,7 @@ description: Render code screenshots, animated diffs, and short videos that show
 
 # CodeImage CLI
 
-Use `codeimage` with Node.js 24 or later. If it is unavailable on PATH, use `pnpm dlx @codeimage-app/cli` or `npx @codeimage-app/cli` in its place.
+Run `codeimage` from PATH, or use `pnpm dlx @codeimage-app/cli` or `npx @codeimage-app/cli`.
 
 ## Render the requested file
 
