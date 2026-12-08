@@ -79,11 +79,52 @@ test('an in-flight save blocks later writes for that project only', async () => 
   assert.deepEqual(saved.at(-1), ['project-1', 'second']);
 });
 
-test('disposal cancels pending timers', async () => {
-  const {writes, saved, pending} = fixture();
-  writes.schedule('edited');
-  writes.dispose();
-  await vi.advanceTimersByTimeAsync(5000);
-  assert.deepEqual(saved, []);
-  assert.deepEqual(pending, []);
-});
+test.each([
+  {idle: 0, rejected: false},
+  {idle: 150, rejected: false},
+  {idle: 3150, rejected: false},
+  {idle: 0, rejected: true},
+  {idle: 150, rejected: true},
+  {idle: 3150, rejected: true},
+])(
+  'disposal orders the final save across remounts ($idle ms, rejected=$rejected)',
+  async ({idle, rejected}) => {
+    const first = Promise.withResolvers<void>();
+    const started: string[] = [];
+    let persisted: string | undefined;
+    const mount = () =>
+      createRemoteSaves<string>(
+        {id: () => 'project-1', loggedIn: () => true, readOnly: () => false},
+        async (_id, state) => {
+          started.push(state);
+          if (state === 'first') await first.promise;
+          persisted = state;
+        },
+        () => {},
+      );
+
+    const before = mount();
+    before.schedule('first');
+    await vi.advanceTimersByTimeAsync(3150);
+    before.schedule('last before leaving');
+    await vi.advanceTimersByTimeAsync(idle);
+    before.dispose();
+
+    const after = mount();
+    after.schedule('first after returning');
+    await vi.advanceTimersByTimeAsync(3150);
+    const startedBeforeSettlement = [...started];
+    if (rejected) first.reject(new Error('save failed'));
+    else first.resolve();
+    await vi.advanceTimersByTimeAsync(3150);
+    after.dispose();
+
+    assert.deepEqual(startedBeforeSettlement, ['first']);
+    assert.deepEqual(started, [
+      'first',
+      'last before leaving',
+      'first after returning',
+    ]);
+    assert.equal(persisted, 'first after returning');
+  },
+);
