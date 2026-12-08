@@ -3,7 +3,8 @@ import {EditorView} from '@codemirror/view';
 export const baseEditorTheme = EditorView.theme({
   '&': {
     textAlign: 'left',
-    background: 'transparent !important',
+    backgroundColor: 'transparent !important',
+    backgroundImage: 'none !important',
   },
   '.cm-content': {
     textAlign: 'left',

@@ -3,6 +3,59 @@ import {resolve} from 'node:path';
 import {PNG} from 'pngjs';
 import {verifyWatermark} from './watermark.mjs';
 
+async function verifyAccentWash({
+  page,
+  download,
+  section,
+  windowStyle,
+  editor,
+}) {
+  await section('themes');
+  await page
+    .getByRole('textbox', {name: 'Search themes', exact: true})
+    .fill('Fleet Dark');
+  const theme = page.getByRole('option', {name: /^Fleet Dark/});
+  await theme.click();
+  assert.equal(await theme.getAttribute('aria-selected'), 'true');
+  await editor().fill(
+    '\nfunction Counter() {\n  const [count, setCount] = createSignal(0);\n\n  return <div>{count()}</div>;\n}\n\n',
+  );
+  await windowStyle('macOS');
+
+  const frame = page.locator('[data-fit-scale] [data-watermark-frame]');
+  const code = frame.locator('.cm-editor');
+  const controls = page.locator('[data-control="window.surface"]');
+  const samples = [];
+  for (const [label, surface] of [
+    ['Solid', 'solid'],
+    ['Accent wash', 'wash'],
+  ]) {
+    await controls.getByText(label, {exact: true}).click();
+    assert.equal(
+      await frame.locator('[data-surface]').getAttribute('data-surface'),
+      surface,
+    );
+    const bounds = await frame.boundingBox();
+    const codeBounds = await code.boundingBox();
+    assert.ok(bounds && codeBounds);
+    const image = PNG.sync.read(await download(`fleet-dark-${surface}.png`));
+    const x = Math.floor(
+      ((codeBounds.x + 12 - bounds.x) / bounds.width) * image.width,
+    );
+    const y = Math.floor(
+      ((codeBounds.y + 8 - bounds.y) / bounds.height) * image.height,
+    );
+    const start = (y * image.width + x) * 4;
+    samples.push([...image.data.subarray(start, start + 3)]);
+  }
+  const [solid, wash] = samples;
+  assert.ok(
+    wash[1] > solid[1] + 8,
+    `Fleet Dark's cyan wash reaches the code background (solid ${solid}, wash ${wash})`,
+  );
+  return {solid, wash};
+}
+
 export async function auditWindowRegressions(
   feature,
   {page, out, download, section, windowStyle, editor, shot},
@@ -61,6 +114,10 @@ export async function auditWindowRegressions(
     await shot('appearance-window-styles');
     await picker.getByRole('button', {name: 'Close', exact: true}).click();
   });
+
+  await feature('export-accent-wash', () =>
+    verifyAccentWash({page, download, section, windowStyle, editor}),
+  );
 
   await feature('watermark', async () => {
     await verifyWatermark({page, out, download, section, windowStyle});
