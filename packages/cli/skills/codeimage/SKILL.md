@@ -1,111 +1,56 @@
 ---
 name: codeimage
-description: Render source code, a diff or a code change as a PNG, JPEG, WebP or SVG image, or as an animated GIF, WebP or MP4 that walks through code changing step by step, with the CodeImage CLI. Use it when the user asks for an image, screenshot, GIF or video of code for a README, docs, a social post or a pull request.
+description: Render code screenshots, animated diffs, and short videos that show code changing step by step. Use when the user asks for an image, GIF, or video of source code for a README, docs, a social post, or a pull request.
 ---
 
 # CodeImage CLI
 
-`codeimage` turns files, stdin or a unified diff into an image of a code window, with the themes and fonts of the CodeImage web app. It runs in Node.js 24 or later with no browser. Run it with `pnpm dlx @codeimage-app/cli` or `npx @codeimage-app/cli` when it is not installed, in place of `codeimage` below.
+Use `codeimage` with Node.js 24 or later. If it is unavailable on PATH, use `pnpm dlx @codeimage-app/cli` or `npx @codeimage-app/cli` in its place.
 
-## When to use it
+## Render the requested file
 
-- The user wants a picture of code: a file, a range of lines, a snippet or a diff.
-- The user wants an animation or video that shows code changing from one version to the next: a refactor, a bug fix, a feature built up step by step, or a tutorial.
-- The image is for a README, documentation, a blog post, a social post or a pull request.
+Choose the relevant code and render directly when the request is clear. Use `-o` with a descriptive file path. The extension sets the format unless `--format` is supplied. Inspect the result and return the file.
 
-## Workflow
+- For a still, use the requested snippet or line range. Pass `--lang` for stdin when the language is known. Use `--highlight` or `--focus` when specific lines matter.
+- For a patch, pass a unified diff with `--diff`. `git diff | codeimage --diff -o changes.png` works for unstaged changes. Choose the diff the user asked to show.
+- For styling and social sizes, see the [options and preset JSON reference](references/options.md). Use `--preset` for window styles, Accent wash, borders, frame styling, or a full signature.
 
-1. Pick the input. Each file becomes a tab. Pipe a snippet through stdin with `--lang`, or pipe `git diff` with `--diff`. Write a snippet that only exists in the conversation to a temporary file first.
-2. Pick the flags. `--lines` crops long files, `--highlight` and `--focus` point at lines, `--theme` and `--font` change the look, `--size` gives a fixed social size. Every flag and value is in `references/options.md`.
-3. Always pass `-o` with a file path. The extension picks the format.
-4. Run the command and read the result. On success stdout holds only the written paths, one per line, and the exit code is 0. Progress, warnings and errors go to stderr.
-5. Report the paths to the user, or attach the image.
+## Make a short code video
 
-## Examples
+Default to MP4 for a video. Show the code change in a few readable states. Use two states for a simple before and after, or add an intermediate state for each meaningful change. Pull states from the supplied files or diff when available. For a walkthrough, write only the intermediate steps that help explain the change.
 
-A range of lines with a theme, at twice the pixel density for a README:
+Use the project's formatter when it helps make authored snippets readable. Prettier is a good choice for supported languages when it is already available. Format temporary render inputs consistently so unchanged lines stay identical. Preserve source excerpts when their exact wording or formatting matters.
+
+Aim for about 4 to 8 seconds for a small change. Start with about a second to read each state, a half-second transition, and a longer final hold. Give denser code more reading time. Use `--animate` for ready-made before and after files. Use `--timeline` for authored steps or per-step timing.
 
 ```sh
-codeimage src/server.ts --lines 10-40 --theme dracula --scale 2 -o docs/server.png
-```
-
-The current change for a pull request, one tab per changed file:
-
-```sh
-git diff | codeimage --diff -o changes.png
-```
-
-A snippet from stdin with highlighted lines and an alt text file next to the image:
-
-```sh
-printf 'const answer = 42;\nconsole.log(answer);\n' | codeimage --lang javascript --highlight 2 --alt -o snippet.png
-```
-
-An Open Graph card with a signature for a social post:
-
-```sh
-codeimage src/index.ts --lines 1-20 --size og --signature @me -o card.png
-```
-
-An animation that morphs one version of a file into the next:
-
-```sh
-codeimage before.ts after.ts --animate --hold 1200 -o change.gif
-```
-
-The same animation as MP4, which needs ffmpeg:
-
-```sh
-codeimage before.ts after.ts --animate -o change.mp4
-```
-
-## Animations with a timeline
-
-To animate code you write yourself, describe every step in one timeline and pass it with `--timeline`. The CLI holds each step, then morphs it into the next: tokens both steps keep slide to their new place, removed tokens fade out and new tokens fade in. `--timeline` implies `--animate` and takes no input files.
-
-Pass the timeline on stdin with a quoted heredoc, so the code needs no shell escaping:
-
-```sh
-codeimage --timeline - -o refactor.mp4 <<'JSON'
+codeimage --timeline - -o search.mp4 <<'JSON'
 {
-  "hold": 1000,
+  "hold": 900,
+  "transition": 500,
   "steps": [
-    {"name": "sum.ts", "code": "function sum(a, b) {\n  return a + b;\n}"},
-    {"code": "const sum = (a, b) => a + b;", "transition": 600, "easing": "snappy"},
-    {"code": "const sum = (a: number, b: number): number => a + b;", "hold": 2000}
+    {"name": "search.ts", "code": "function matches(name: string, query: string) {\n  return name.includes(query);\n}"},
+    {"code": "function matches(name: string, query: string) {\n  return name.toLowerCase().includes(query.toLowerCase());\n}"},
+    {"code": "function matches(name: string, query: string) {\n  return name.toLowerCase().includes(query.trim().toLowerCase());\n}", "hold": 1600}
   ]
 }
 JSON
 ```
 
-`--timeline` also takes a path to a JSON file, whose `file` steps are read relative to it, or inline JSON that starts with `{`.
+A timeline takes two or more steps and supplies the inputs itself. Use `code` or `file` in each step. File paths are relative to the timeline JSON file, or to the working directory for inline JSON or stdin. A step can set `name`, `language`, `hold`, `transition`, or `easing`. Keep the tab name stable for a single-file change. Timing values are in milliseconds. Use `header.mode` of `tab`, `tabs`, or `title` to control the header. Set `header.title` for title mode. The [options reference](references/options.md#render-options) lists timing ranges and FPS values. `--hold`, `--transition`, `--easing`, and `--fps` override the timeline settings.
 
-Timeline fields, all optional except `steps`:
+Verify the video file itself. Use `ffprobe` when available to check that it has a video stream and the intended duration. Play the clip when pacing or layout needs a visual check. Extract a frame only for a specific visual issue that requires it or when the user asks for a still. Deliver the requested video.
 
-- `steps`: two or more steps, in order.
-- `hold`: milliseconds each step stays still, 0 to 10000. Default 800.
-- `transition`: milliseconds of each morph, 100 to 5000. Default 700.
-- `easing`: `smooth`, `snappy`, `strong`, `linear` or `cubic-bezier(x1, y1, x2, y2)`. Default `smooth`.
-- `fps`: 24, 30, 50 or 60. Default 30.
-- `header`: `{"mode": "tab"}` shows the step's tab, `{"mode": "tabs"}` every tab, `{"mode": "title", "title": "..."}` a fixed title.
+## Remember a theme
 
-Step fields:
+Read `preferences.json` next to the installed `SKILL.md` for a saved `theme` ID. Pass it with `--theme` when the request leaves the theme open. An explicit theme or preset for this render takes precedence. A saved web project animation uses its own settings.
 
-- `code` or `file`: the code of the step, inline or read from a file. Give exactly one.
-- `name`: the tab name, such as `sum.ts`. A step without one keeps the previous name, so the animation reads as one file changing.
-- `language`: a language id from `references/options.md`. Default: from `name`, then `--lang`.
-- `hold`, `transition`, `easing`: override the timeline values for this step. `transition` and `easing` describe the morph into this step.
+After a successful render with an explicitly chosen theme, create or update `preferences.json` in that installed skill folder with the theme ID, such as `{"theme":"dracula"}`. Preserve other keys. Save only a theme the user chose, and skip the write for a one-off request. The skill supplies the saved theme on future runs. When using `codeimage skills` from a package cache, save preferences only if a persistent installed skill folder is available.
 
-Plan the story before writing steps. Change a few lines per step so each morph is easy to follow, keep unchanged lines identical so they slide instead of fading, and hold longer on the last step. `--hold`, `--transition`, `--easing` and `--fps` override every step. `--theme`, `--font`, `--size`, `--signature` and the other look flags work as usual.
+## CLI constraints
 
-## Rules
-
-- Secrets are redacted by default. Each one is masked in the image and listed on stderr. Pass `--no-redact` only when the user asks to show them.
-- `--offline` never touches the network. Bundled fonts work offline. Another `--font` must already be cached with `codeimage fonts install <id>`.
-- `--size` exports at an exact size, so it cannot be combined with `--scale`.
-- MP4 needs ffmpeg with libx264 on PATH, in `CODEIMAGE_FFMPEG` or given with `--ffmpeg <path>`. Without it the command exits with 2. GIF, WebP and APNG need nothing else.
-- `--split-tabs` and `--alt` need a file output and do not combine with `--animate` or `--timeline`.
-- A timeline with an unknown field, a value out of range or a single step exits with 2, and stderr names the field, such as `steps.1.hold`.
-- Exit codes: 0 on success, 1 when rendering or writing fails, 2 for invalid flags, inputs or presets. Read stderr for the reason and fix the command.
-- stdout holds only the written image or video paths. With `-o -` it holds the image bytes instead, so never print it to the terminal.
-- Use only the flags and values in `references/options.md`. An unknown theme, language, font or size exits with 2 and lists the valid values.
+- Secrets are redacted by default. Use `--no-redact` only when the user asks to show them.
+- `--size` fixes the output dimensions and cannot be combined with `--scale`. `--split-tabs` and `--alt` require a file output and are for stills.
+- MP4 needs ffmpeg with libx264. Use `--ffmpeg` or `CODEIMAGE_FFMPEG` to specify its path. GIF, WebP, and APNG animations render without it.
+- `--offline` uses bundled or cached fonts, skips profile avatar downloads, and rejects remote frame backgrounds.
+- On error, read stderr for the bad flag or field. `-o -` writes the media to stdout.

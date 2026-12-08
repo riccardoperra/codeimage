@@ -88,12 +88,18 @@ follows the content.
 
 In the web app, open a saved preset's menu and choose **Copy as CLI config**.
 Save the JSON to a file and pass it to `--preset`. It holds the preset's
-`frame`, `terminal`, and `editor` sections. Flags override the preset, and
-`--theme` also replaces the preset's background and terminal colors.
+`frame`, `terminal`, and `editor` sections. Use `terminal.surface` set to
+`wash` for Accent wash, `terminal.type` for the window style, and
+`terminal.borderType` for the border. `--theme` replaces the preset's theme,
+frame background, window background, and window text color.
 
 ```sh
 codeimage src/example.ts --preset preset.json -o preset.png
 ```
+
+The [preset JSON reference](skills/codeimage/references/options.md#preset-json)
+lists the fields and includes a Card preset with Accent wash and a Hairline
+border.
 
 ### Diffs, highlights, and focus
 
@@ -262,7 +268,7 @@ JSON
 | ------------------------------ | ------------------------------------------------------------------------------------------------ |
 | `code` or `file`               | The code of the step, inline or from a file. Give exactly one                                    |
 | `name`                         | The tab name. Defaults to the file name, else to the previous step's name                        |
-| `language`                     | A language id. Defaults to one inferred from `name`, then to `--lang`                            |
+| `language`                     | A language ID. Defaults to `--lang`, then the language inferred from the tab name, then plain text |
 | `hold`, `transition`, `easing` | Override the timeline values for this step. `transition` and `easing` describe the morph into it |
 
 A `file` is read relative to the timeline file, or to the working directory
@@ -351,10 +357,9 @@ codeimage skills
 codeimage skills --path
 ```
 
-`skills` prints the skill and a reference of every flag, theme, language,
-size, and code font to stdout. `skills --path` prints the folder that holds
-them, to copy into `.claude/skills/` or `.agents/skills/` so the agent always
-has it.
+`skills` prints the skill and the options and preset JSON reference to
+stdout. `skills --path` prints the folder that holds them. Copy that folder
+into `.claude/skills/` or `.agents/skills/` to keep the skill available.
 
 To install it with the [`skills`](https://github.com/vercel-labs/skills) CLI:
 
@@ -423,10 +428,9 @@ Running with no files from a terminal prints usage and exits with 2.
 
 ## Options reference
 
-`codeimage --help` lists every option. The
-[options reference](https://github.com/riccardoperra/codeimage/blob/main/packages/cli/skills/codeimage/references/options.md)
-also lists every theme, language, size, and code font, and ships with the
-package in `skills/codeimage/references/options.md`.
+`codeimage --help` lists the render flags. The bundled
+[options reference](skills/codeimage/references/options.md) covers subcommand
+flags, preset JSON, themes, languages, sizes, and code fonts.
 
 ## Contributing
 

@@ -10,7 +10,7 @@ import {
 } from '@codeimage/render';
 import type {ProjectSnapshot, SnapshotDocument} from '@codeimage/render';
 
-const presetSchema = z.looseObject({
+export const presetSchema = z.looseObject({
   frame: projectSnapshotSchema.shape.frame,
   terminal: projectSnapshotSchema.shape.terminal,
   editor: projectSnapshotSchema.shape.editor.shape.options,

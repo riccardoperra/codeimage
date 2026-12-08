@@ -158,6 +158,9 @@ describe('CLI streams', {timeout: 30_000}, () => {
         output.slice(0, output.indexOf('# CodeImage CLI options')).trimEnd() +
           '\n',
       );
+      expect(output.slice(output.indexOf('# CodeImage CLI options'))).toBe(
+        await readFile(join(folder, 'references', 'options.md'), 'utf8'),
+      );
     },
   );
   it('keeps help and human inventory off stdout', async () => {

@@ -24,8 +24,8 @@ in `@codeimage/config`, falling back to plain text. `DEFAULT_SCALE` in
 
 ## Agent skill
 
-`skills/codeimage/references/options.md` is generated from the CLI
-definitions:
+Regenerate `skills/codeimage/references/options.md` after changing the CLI
+flags, preset fields, or supported values:
 
 ```sh
 pnpm --filter=@codeimage-app/cli skill:generate
@@ -33,7 +33,8 @@ pnpm --filter=@codeimage-app/cli skill:generate
 
 `src/skill/reference.test.ts` fails when the reference is out of date, when it
 misses a render option, or when `SKILL.md` names a flag the CLI does not
-define.
+define. The generator parses the example with the same preset parser the CLI
+uses.
 
 ## Web parity
 
