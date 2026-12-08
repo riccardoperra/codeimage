@@ -1,8 +1,8 @@
 import {useI18n} from '@codeimage/locale';
-import {SvgIcon} from '@codeimage/ui';
 import {Button, IconButton} from '@codeui/solid';
 import {useModality} from '@core/hooks/isMobile';
 import {useWebshare} from '@core/hooks/use-webshare';
+import {editorNotifications} from '@ui/notifications';
 import type {Component} from 'solid-js';
 import {createMemo, Show} from 'solid-js';
 import {isKeyOwnedByFocus, useHotkey} from '../../hooks/use-hotkey';
@@ -16,27 +16,47 @@ interface ShareButtonProps {
 
 export const ShareButton: Component<ShareButtonProps> = props => {
   const modality = useModality();
-  const [support, shareable, share] = useWebshare();
-  const canShare = createMemo(() => support() && shareable(getData()));
+  const [, shareable, share] = useWebshare();
+  const canShare = createMemo(() => shareable(getData()));
+  const canCopy = typeof navigator.clipboard?.writeText === 'function';
   const [t] = useI18n<AppLocaleEntries>();
+  const label = () => t(canShare() ? 'toolbar.share' : 'toolbar.copyLink');
 
-  function getData(): ShareData {
+  function getData() {
     return {
-      title: 'Snippet shared with codeimage.dev',
-      url: props.url ?? window.location.search,
+      title: document.title,
+      url: props.url ?? window.location.href,
     };
   }
 
   async function onShare() {
     const data = getData();
-    if (!canShare()) {
-      return;
+    try {
+      const shared = share(data);
+      if (shared) {
+        await shared;
+        return;
+      }
+      if (!canCopy) return;
+      await navigator.clipboard.writeText(data.url);
+      editorNotifications.show({
+        tone: 'success',
+        description: () => t('canvas.linkGeneratedToClipboard'),
+        theme: 'page',
+        duration: 2000,
+      });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      editorNotifications.show({
+        tone: 'danger',
+        description: () => t('toolbar.shareError'),
+        theme: 'page',
+      });
     }
-    return share(data);
   }
 
   async function enterEvent(event: KeyboardEvent) {
-    if (isKeyOwnedByFocus(event)) return;
+    if (isKeyOwnedByFocus(event) || (!canShare() && !canCopy)) return;
     event.preventDefault();
     await onShare();
   }
@@ -44,13 +64,14 @@ export const ShareButton: Component<ShareButtonProps> = props => {
   useHotkey(document.body, {'Control+Shift+C': enterEvent});
 
   return (
-    <Show when={canShare()}>
+    <Show when={canShare() || canCopy}>
       <Show
         fallback={
           <IconButton
             size={modality === 'full' ? 'sm' : 'xs'}
             variant={'secondary'}
-            aria-label={t('toolbar.share')}
+            aria-label={label()}
+            title={label()}
             onClick={onShare}
           >
             <ShareIcon size={'sm'} />
@@ -59,17 +80,12 @@ export const ShareButton: Component<ShareButtonProps> = props => {
         when={props.showLabel}
       >
         <Button
-          aria-label={t('toolbar.share')}
           variant={'secondary'}
           onClick={onShare}
           size={modality === 'full' ? 'sm' : 'xs'}
-          leftIcon={
-            <SvgIcon viewBox="0 0 20 20" fill="currentColor">
-              <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z" />
-            </SvgIcon>
-          }
+          leftIcon={<ShareIcon size={'sm'} />}
         >
-          {t('toolbar.share')}
+          {label()}
         </Button>
       </Show>
     </Show>

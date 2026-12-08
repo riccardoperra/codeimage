@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createMockContext} from './mock-context.mjs';
 
 export async function auditEditor({feature, fresh, doctor, editor, page}) {
   await feature('editor', async () => {
@@ -8,6 +9,31 @@ export async function auditEditor({feature, fresh, doctor, editor, page}) {
     await page.keyboard.type('x');
     await page.keyboard.press('ControlOrMeta+z');
     assert.equal(await editor().innerText(), 'const audit = 1;');
+  });
+  await feature('share-link-fallback', async () => {
+    const context = await createMockContext(
+      page.context().browser(),
+      new URL(page.url()).origin,
+      {viewport: {width: 1440, height: 900}, locale: 'en-US'},
+    );
+    try {
+      const lane = await context.newPage();
+      lane.setDefaultTimeout(12000);
+      await lane.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', {value: undefined});
+        Object.defineProperty(navigator.clipboard, 'writeText', {
+          value: async url => {
+            window.__copiedLink = url;
+          },
+        });
+      });
+      await doctor('/', 'editor', undefined, lane);
+      await lane.getByRole('button', {name: 'Copy link', exact: true}).click();
+      await lane.getByText('Link copied to clipboard', {exact: true}).waitFor();
+      assert.equal(await lane.evaluate(() => window.__copiedLink), lane.url());
+    } finally {
+      await context.close();
+    }
   });
   await feature('responsive-editor', async () => {
     for (const layout of ['inspector', 'studio', 'dock']) {

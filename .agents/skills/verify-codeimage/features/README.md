@@ -29,6 +29,8 @@ Every feature requires both source review and live evidence during maintenance. 
 
 The production guest editor at `/` lives in `pages/UnifiedEditor/` and includes the Animate panel. Authenticated `/` opens Dashboard. Saved project URLs use the unified editor in the selected layout. The specialist cases below exercise the Node renderer and CLI.
 
+`share-link-fallback` checks that the editor offers Copy link without native sharing, sends the full page URL to the clipboard API, and confirms the copy.
+
 Additional case names are `agent-tools`, `local-ai`, `export-options`, `settings-persistence`, `annotations`, `signature-management`, `editor-options`, and `preset-management`. Animate adds `animate`, `animate-phone`, `animate-focus`, `animate-geometry`, `animate-followups`, `animation-mp4`, `animation-mp4-errors`, `animation-mp4-compositing`, `animation-mp4-modes`, and `animation-mp4-parity`. The six snippet cases are `snippet-save`, `snippet-previews`, `snippet-read-only`, `snippet-clone`, `snippet-missing`, and `snippet-navigation`. What's new adds `whats-new-line-marks-dot` and `whats-new-nudge`. Including the watermark, `frame-cold-start` and `export-screen-parity` journeys, the selectable journeys include `retired-classic-route`, which checks the removed route reaches 404. The two frame cases use the same owned launch and fresh-context helpers. Source paths are unchanged by the check migration. Read [the legacy-check retirement plan](../references/legacy-checks.md) before deleting old scripts.
 
 For real API and PostgreSQL prerequisites, read [backend modes](../references/backend-modes.md). The automated MSW-specific boundary fixtures cannot establish real API authorization.
