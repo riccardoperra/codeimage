@@ -75,7 +75,7 @@ export function VideoExport(props: ExportControlProps & {onImage: () => void}) {
           disabled={disabled()}
           data-export-menu
         >
-          <icons.ChevronDownIcon />
+          <icons.ChevronDownIcon width={16} height={16} aria-hidden="true" />
         </Popover.Trigger>
         <Popover.Portal>
           <Popover.Content

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {PNG} from 'pngjs';
 
 export async function auditEditor({feature, fresh, doctor, editor, page}) {
   await feature('editor', async () => {
@@ -8,6 +9,34 @@ export async function auditEditor({feature, fresh, doctor, editor, page}) {
     await page.keyboard.type('x');
     await page.keyboard.press('ControlOrMeta+z');
     assert.equal(await editor().innerText(), 'const audit = 1;');
+  });
+  await feature('export-menu-icon', async () => {
+    const more = page.getByRole('button', {
+      name: 'More ways to export',
+      exact: true,
+    });
+    const chevron = more.locator('svg');
+    const originalViewport = page.viewportSize();
+    try {
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({width, height: 900});
+        await chevron.waitFor();
+        const bounds = await chevron.boundingBox();
+        assert.equal(bounds.width, 16, 'Export chevron width');
+        assert.equal(bounds.height, 16, 'Export chevron height');
+        const {data} = PNG.sync.read(await chevron.screenshot({scale: 'css'}));
+        assert.ok(
+          data.some((value, index) => value !== data[index % 4]),
+          'Export chevron paints over the button background',
+        );
+        await more.click();
+        assert.equal(await more.getAttribute('aria-expanded'), 'true');
+        await page.keyboard.press('Escape');
+        assert.equal(await more.getAttribute('aria-expanded'), 'false');
+      }
+    } finally {
+      await page.setViewportSize(originalViewport);
+    }
   });
   await feature('responsive-editor', async () => {
     for (const layout of ['inspector', 'studio', 'dock']) {

@@ -52,6 +52,7 @@ An exception goes on the offending line and the operator approves it in review:
 | Use public CodeUI props, tokens and part classes. Use app classes or attributes on local JSX and leave `data-cui` part markers to the kit.          | `codeimage/no-codeui-part-marker`                                       |
 | Write app and UI kit styles in `.css.ts`, never plain CSS or SCSS.                                                                                  | `scripts/check-structure.mjs`                                           |
 | Add browser checks as cases of `.agents/skills/verify-codeimage/scripts/audit.mjs`. Do not add `verify-*` or `capture-*` scripts to source folders. | `scripts/check-structure.mjs`                                           |
+| Give the Export menu chevron explicit dimensions so it renders at 16 × 16 CSS pixels.                                                               | `export-menu-icon` browser audit                                        |
 | Do not commit backup or leftover files (`.bak`, `.orig`, `.rej`, `.tmp`).                                                                           | `scripts/check-structure.mjs`                                           |
 | A lint exception carries a reason, an expiry date and an approver.                                                                                  | `codeimage/disable-directive-format`                                    |
 
