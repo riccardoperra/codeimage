@@ -1,5 +1,12 @@
 # @codeimage/highlight
 
+## 10.1.1
+
+### Patch Changes
+
+- Updated dependencies [[`0b4b4f5`](https://github.com/riccardoperra/codeimage/commit/0b4b4f5ac7b1305c54af7b45969c8dfaa7e770eb)]:
+  - @codeimage/highlight@0.14.0
+
 ## 10.1.0
 
 ### Minor Changes
