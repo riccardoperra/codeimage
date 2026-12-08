@@ -18,6 +18,8 @@ Source: `pages/UnifiedEditor/shell/ExportControl.tsx`, `shell/export.tsx`, `shel
 
 Run `export-options` for actual 1x and 2x PNG dimensions, JPEG magic bytes and alt-text clipboard contents. It restores PNG and 1x afterward. The `exports` case also covers Takumi: it asserts the switch is checked before exporting and rejects fallback diagnostics.
 
+Run `export-menu-icon` to check the Export chevron's dimensions, painted pixels, and menu activation at desktop and phone widths.
+
 Run `VERIFY_AUDIT=1 VERIFY_CASES=export-dialog node .agents/skills/verify-codeimage/scripts/verify.mjs` for the Dialog export style. The case switches styles in Settings, checks the decoded preview, dismisses with Escape and checks trigger focus. It downloads and parses a one-off SVG, then checks that PNG remains the default until saving SVG with Remember as default. Each SVG must contain the editor text and have positive dimensions.
 
 Run `export-notification` to check the notification after a PNG download. The case selects Copy alt text, checks that the success notification closes, and reads the exported code from the clipboard.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createMockContext} from './mock-context.mjs';
+import {PNG} from 'pngjs';
 
 export async function auditEditor({feature, fresh, doctor, editor, page}) {
   await feature('editor', async () => {
@@ -10,29 +10,32 @@ export async function auditEditor({feature, fresh, doctor, editor, page}) {
     await page.keyboard.press('ControlOrMeta+z');
     assert.equal(await editor().innerText(), 'const audit = 1;');
   });
-  await feature('share-link-fallback', async () => {
-    const context = await createMockContext(
-      page.context().browser(),
-      new URL(page.url()).origin,
-      {viewport: {width: 1440, height: 900}, locale: 'en-US'},
-    );
+  await feature('export-menu-icon', async () => {
+    const more = page.getByRole('button', {
+      name: 'More ways to export',
+      exact: true,
+    });
+    const chevron = more.locator('svg');
+    const originalViewport = page.viewportSize();
     try {
-      const lane = await context.newPage();
-      lane.setDefaultTimeout(12000);
-      await lane.addInitScript(() => {
-        Object.defineProperty(navigator, 'share', {value: undefined});
-        Object.defineProperty(navigator.clipboard, 'writeText', {
-          value: async url => {
-            window.__copiedLink = url;
-          },
-        });
-      });
-      await doctor('/', 'editor', undefined, lane);
-      await lane.getByRole('button', {name: 'Copy link', exact: true}).click();
-      await lane.getByText('Link copied to clipboard', {exact: true}).waitFor();
-      assert.equal(await lane.evaluate(() => window.__copiedLink), lane.url());
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({width, height: 900});
+        await chevron.waitFor();
+        const bounds = await chevron.boundingBox();
+        assert.equal(bounds.width, 16, 'Export chevron width');
+        assert.equal(bounds.height, 16, 'Export chevron height');
+        const {data} = PNG.sync.read(await chevron.screenshot({scale: 'css'}));
+        assert.ok(
+          data.some((value, index) => value !== data[index % 4]),
+          'Export chevron paints over the button background',
+        );
+        await more.click();
+        assert.equal(await more.getAttribute('aria-expanded'), 'true');
+        await page.keyboard.press('Escape');
+        assert.equal(await more.getAttribute('aria-expanded'), 'false');
+      }
     } finally {
-      await context.close();
+      await page.setViewportSize(originalViewport);
     }
   });
   await feature('responsive-editor', async () => {

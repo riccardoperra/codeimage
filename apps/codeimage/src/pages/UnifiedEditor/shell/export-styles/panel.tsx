@@ -93,7 +93,7 @@ export function PanelExport(props: ExportControlProps) {
             data-export-menu
             onClick={(event: MouseEvent) => setInstant(event.detail === 0)}
           >
-            <icons.ChevronDownIcon />
+            <icons.ChevronDownIcon width={16} height={16} aria-hidden="true" />
           </Popover.Trigger>
         </NewDot>
         <Popover.Portal>
