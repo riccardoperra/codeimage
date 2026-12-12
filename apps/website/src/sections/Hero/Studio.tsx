@@ -5,12 +5,13 @@ import {
   type JSX,
   onCleanup,
   onMount,
+  Show,
 } from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {CodeWindow} from '~/components/CodeWindow/CodeWindow';
 import {windowMetrics} from '~/components/CodeWindow/metrics';
 import {Frame} from '~/components/Frame/Frame';
-import {ExternalIcon, PlayIcon} from '~/components/Icon/icons';
+import {ExternalIcon, PlayIcon, StopIcon} from '~/components/Icon/icons';
 import {SegmentedControl} from '~/components/SegmentedControl/SegmentedControl';
 import {backgroundFill} from '~/content/backgrounds';
 import {studioCopy} from '~/content/copy';
@@ -24,7 +25,6 @@ import {
   heroWindowStyles,
   type HeroEditor,
   type HeroSize,
-  type PlayPhase,
 } from './heroEditor';
 import styles from './Studio.module.css';
 import {ThemePicker} from './ThemePicker';
@@ -33,13 +33,6 @@ export type StudioProps = {editor: HeroEditor; commands?: JSX.Element};
 
 const heroSteps = [heroPostWithHeader.snippet, heroSnippet] as const;
 const stepMarks = [heroPostWithHeader.marks, undefined] as const;
-
-const playLabel: Readonly<Record<PlayPhase, keyof typeof studioCopy.play>> = {
-  idle: 'idle',
-  forward: 'forward',
-  hold: 'forward',
-  back: 'back',
-};
 
 function socialSizeOf(size: HeroSize) {
   return size === 'auto' ? undefined : socialSizes[size];
@@ -52,6 +45,7 @@ function readout(size: HeroSize) {
 }
 
 export function Studio(props: StudioProps) {
+  const playing = () => props.editor.state.play !== 'idle';
   const noteId = createUniqueId();
   const windowLabelId = createUniqueId();
   const sizeLabelId = createUniqueId();
@@ -67,7 +61,7 @@ export function Studio(props: StudioProps) {
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries)
-          props.editor.autoplay(entry.isIntersecting);
+          props.editor.autoplay(entry.intersectionRatio >= 0.4);
       },
       {threshold: 0.4},
     );
@@ -90,11 +84,22 @@ export function Studio(props: StudioProps) {
         <Button
           size="sm"
           variant="secondary"
+          class={styles.play}
           aria-describedby={noteId}
           onClick={() => props.editor.togglePlay()}
         >
-          <PlayIcon />
-          <span>{studioCopy.play[playLabel[props.editor.state.play]]}</span>
+          <Show
+            when={playing()}
+            fallback={
+              <>
+                <PlayIcon />
+                {studioCopy.play}
+              </>
+            }
+          >
+            <StopIcon />
+            {studioCopy.stop}
+          </Show>
         </Button>
         <span id={noteId} class="sr-only">
           {studioCopy.playDescription}

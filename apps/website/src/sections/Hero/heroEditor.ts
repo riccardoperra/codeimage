@@ -18,7 +18,7 @@ export type HeroControls = {
 
 export type HeroControl = keyof HeroControls;
 
-export type PlayPhase = 'idle' | 'forward' | 'hold' | 'back';
+type PlayPhase = 'waiting' | 'idle' | 'forward' | 'hold' | 'back';
 
 export type HeroEditorState = {
   committed: HeroControls;
@@ -35,7 +35,6 @@ export type HeroEditor = {
   step(): 0 | 1;
   togglePlay(): void;
   autoplay(visible: boolean): void;
-  release(): void;
 };
 
 export const heroThemeIds: readonly EditorThemeId[] = [
@@ -85,6 +84,7 @@ const playback: Readonly<
   Record<PlayPhase, {next: PlayPhase; wait: () => number} | null>
 > = {
   idle: null,
+  waiting: {next: 'forward', wait: () => idleStep},
   forward: {next: 'hold', wait: morphDuration},
   hold: {next: 'back', wait: () => holdStep},
   back: {next: 'idle', wait: morphDuration},
@@ -100,27 +100,15 @@ export function createHeroEditor(
   });
   let timer: ReturnType<typeof setTimeout> | undefined;
   let looping = false;
-  let visible = false;
-  let released = false;
   let userControlled = false;
   onCleanup(() => clearTimeout(timer));
 
   const enter = (phase: PlayPhase) => {
     clearTimeout(timer);
-    setState('play', phase);
-    const then = playback[phase];
+    const current = looping && phase === 'idle' ? 'waiting' : phase;
+    setState('play', current);
+    const then = playback[current];
     if (then) timer = setTimeout(() => enter(then.next), then.wait());
-    else if (looping) timer = setTimeout(() => enter('forward'), idleStep);
-  };
-
-  const sync = () => {
-    const next =
-      visible && released && !userControlled && !prefersReducedMotion();
-    if (next === looping) return;
-    looping = next;
-    if (state.play !== 'idle') return;
-    if (looping) enter('forward');
-    else clearTimeout(timer);
   };
 
   return {
@@ -150,17 +138,12 @@ export function createHeroEditor(
     togglePlay: () => {
       userControlled = true;
       looping = false;
-      enter(
-        state.play === 'idle' || state.play === 'back' ? 'forward' : 'back',
-      );
+      enter(state.play === 'idle' ? 'forward' : 'idle');
     },
     autoplay: inView => {
-      visible = inView;
-      sync();
-    },
-    release: () => {
-      released = true;
-      sync();
+      if (userControlled) return;
+      looping = inView && !prefersReducedMotion();
+      enter('idle');
     },
   };
 }

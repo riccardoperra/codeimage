@@ -191,17 +191,24 @@
 
   .film:is([data-mode='timeline'], [data-mode='observer']) .screen {
     --ci-animate-stage-height: auto;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     grid-template-areas:
       'nav'
+      'caption'
       'stage'
       'panel';
+    padding-bottom: var(--cui-space-8);
     align-content: stretch;
     gap: var(--cui-space-3);
   }
 
-  .film[data-mode] .captions {
-    display: none;
+  .caption {
+    max-width: none;
+    font-size: var(--cui-font-size-sm);
+  }
+  .navLink {
+    justify-content: center;
+    min-height: 44px;
   }
 }
 
@@ -222,8 +229,27 @@
   }
 
   .film:is([data-mode='timeline'], [data-mode='observer']) .screen {
-    --ci-animate-stage-height: var(--ci-animate-stage-phone);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto minmax(0, var(--ci-animate-stage-phone)) auto;
     align-content: center;
+  }
+}
+
+@media (max-height: 560px) and (max-width: 1259px) {
+  .film:is([data-mode='timeline'], [data-mode='observer']) .screen {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: 'nav' 'stage';
+    padding-block: var(--cui-space-2);
+  }
+
+  .film:is([data-mode='timeline'], [data-mode='observer'])
+    .screen
+    :is(.aside, .captions) {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover .navBar {
+    background: var(--cui-action-brand-soft-hover);
   }
 }

@@ -49,7 +49,12 @@
     padding-top: var(--cui-space-16);
   }
 
+  .lead {
+    font-size: var(--cui-font-size-md);
+  }
+
   .head {
+    row-gap: var(--cui-space-4);
     margin-bottom: var(--cui-space-6);
   }
 }

@@ -24,3 +24,17 @@
   opacity: 1;
   scale: 1;
 }
+
+.failure {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 100%;
+  padding: var(--cui-space-1) var(--cui-space-2);
+  background: var(--cui-surface-menu);
+  border-radius: var(--cui-radius-sm);
+  box-shadow: var(--cui-shadow-menu);
+  color: var(--cui-text-default);
+  font-size: var(--cui-font-size-caption);
+  white-space: nowrap;
+}

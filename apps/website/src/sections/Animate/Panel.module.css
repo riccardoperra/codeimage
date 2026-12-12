@@ -226,3 +226,21 @@
     width: auto;
   }
 }
+
+@media (max-width: 420px) {
+  .headerField > span:first-child,
+  .tool > :last-child {
+    display: none;
+  }
+  .bar,
+  .tool,
+  .toolVariant {
+    gap: var(--cui-space-1);
+  }
+}
+
+@media (max-width: 359px) {
+  .bar .layout {
+    display: none;
+  }
+}

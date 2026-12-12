@@ -1,5 +1,5 @@
 import {textStyleProps} from '@codeui/styles/text';
-import {createSignal, createUniqueId, For} from 'solid-js';
+import {createSignal, For} from 'solid-js';
 import {CopyButton} from '~/components/CopyButton/CopyButton';
 import {Island} from '~/components/Island/Island';
 import {Section, sectionHeading} from '~/components/Section/Section';
@@ -25,7 +25,6 @@ type CommandRowProps = {
 };
 
 function CommandRow(props: CommandRowProps) {
-  const labelId = createUniqueId();
   const line = () => commandLine(props.entry, packageManager());
   return (
     <li
@@ -34,25 +33,34 @@ function CommandRow(props: CommandRowProps) {
       onPointerEnter={event => {
         if (event.pointerType === 'mouse') props.onActivate();
       }}
-      onFocusIn={() => props.onActivate()}
     >
-      <span
-        id={labelId}
-        {...textStyleProps({
-          size: 'caption',
-          tone: 'hint',
-          class: styles.label,
-        })}
+      <button
+        type="button"
+        class={styles.preview}
+        aria-pressed={props.active}
+        onClick={() => props.onActivate()}
       >
-        {props.entry.label}
-      </span>
-      <div class={styles.line}>
-        <span class={styles.prompt} aria-hidden="true">
-          $
+        <span
+          {...textStyleProps({
+            size: 'caption',
+            tone: 'hint',
+            class: styles.label,
+          })}
+        >
+          {props.entry.label}
         </span>
-        <CommandText command={line()} class={styles.code} />
-        <CopyButton text={line()} label={cliCopy.copy(props.entry.label)} />
-      </div>
+        <span class={styles.line}>
+          <span class={styles.prompt} aria-hidden="true">
+            $
+          </span>
+          <CommandText command={line()} class={styles.code} />
+        </span>
+      </button>
+      <CopyButton
+        text={line()}
+        label={cliCopy.copy(props.entry.label)}
+        onCopy={props.onActivate}
+      />
     </li>
   );
 }

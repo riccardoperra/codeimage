@@ -29,7 +29,7 @@
   margin-top: var(--cui-space-3);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 899px) {
   .end {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -19,7 +19,7 @@ export type SavedFile = {
 };
 
 export type DemoState = {
-  readonly image: ImageState | null;
+  readonly image: ImageState;
   readonly file: SavedFile | null;
 };
 
@@ -54,7 +54,7 @@ export type Step = StepTiming & {readonly effect: Effect} & (
     | {readonly kind: 'tool'; readonly call: ToolCall}
     | {readonly kind: 'thinking'}
     | {readonly kind: 'skill'; readonly name: string}
-    | {readonly kind: 'command'; readonly command: string}
+    | {readonly kind: 'command'; readonly command: () => string}
     | {
         readonly kind: 'output';
         readonly stream: 'stdout' | 'stderr';
@@ -67,7 +67,6 @@ export type Step = StepTiming & {readonly effect: Effect} & (
 export type Script = {
   readonly mode: AgentMode;
   readonly leadIn: number;
-  readonly revealAt: number;
   readonly initial: DemoState;
   readonly steps: readonly Step[];
 };
@@ -83,8 +82,7 @@ export type Cursor = {readonly index: number; readonly settled: boolean};
 
 const withImage =
   (change: (image: ImageState) => ImageState): Effect =>
-  state =>
-    state.image ? {...state, image: change(state.image)} : state;
+  state => ({...state, image: change(state.image)});
 
 export const effects = {
   setCode: (snippet: Snippet) =>
@@ -109,11 +107,7 @@ export function buildTimeline(script: Script): Timeline {
     (states, step) => [...states, step.effect(states[states.length - 1])],
     [script.initial],
   );
-  const snippets = [
-    ...new Set(
-      frames.flatMap(frame => (frame.image ? [frame.image.snippet] : [])),
-    ),
-  ];
+  const snippets = [...new Set(frames.map(frame => frame.image.snippet))];
   return {...script, frames, snippets};
 }
 

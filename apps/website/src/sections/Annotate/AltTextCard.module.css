@@ -18,7 +18,8 @@
   color: var(--cui-text-muted);
   font-size: var(--cui-font-size-caption);
   line-height: var(--cui-font-line-height-normal);
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   scrollbar-width: thin;
   scrollbar-color: var(--cui-surface-scroll-thumb) transparent;
 }
@@ -37,5 +38,6 @@
 .foot {
   display: flex;
   justify-content: flex-end;
-  margin-top: var(--cui-space-5);
+  margin-top: auto;
+  padding-top: var(--cui-space-5);
 }

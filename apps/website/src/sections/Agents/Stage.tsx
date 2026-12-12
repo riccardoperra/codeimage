@@ -102,40 +102,20 @@ function FileChip(props: {file: SavedFile}) {
 
 export type StageProps = {
   state: DemoState;
-  final: DemoState;
   snippets: readonly Snippet[];
   run: number;
 };
 
 export function Stage(props: StageProps) {
-  const slot = () => {
-    const size = props.final.image?.size;
-    return size ? socialSizes[size] : socialSizes.x;
-  };
-
   return (
     <div class={styles.stage}>
       <div class={styles.canvas}>
         <Show when={{run: props.run}} keyed>
-          <Show
-            when={props.state.image}
-            fallback={
-              <div
-                class={styles.slot}
-                style={{'--slot-ratio': slot().width / slot().height}}
-              >
-                <span>{agentsCopy.noImage}</span>
-              </div>
-            }
-          >
-            {image => (
-              <ImageView
-                image={image()}
-                snippets={props.snippets}
-                exported={props.state.file !== null}
-              />
-            )}
-          </Show>
+          <ImageView
+            image={props.state.image}
+            snippets={props.snippets}
+            exported={props.state.file !== null}
+          />
         </Show>
       </div>
       <div class={styles.dock} aria-live="polite">

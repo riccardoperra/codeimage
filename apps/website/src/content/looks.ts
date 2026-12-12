@@ -25,7 +25,7 @@ export const looksCopy = {
   },
   themes: {
     title: '43 editor themes.',
-    body: 'Hover a theme to preview it. The one you pick also colours the window.',
+    body: 'Choose a theme to update both previews.',
     schemes: {dark: 'Dark', light: 'Light'},
   },
   notes: [

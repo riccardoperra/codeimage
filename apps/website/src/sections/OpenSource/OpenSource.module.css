@@ -18,7 +18,7 @@
   gap: var(--cui-space-2);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 899px) {
   .card {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -36,5 +36,6 @@
 
   .cta > * {
     flex: 1 1 auto;
+    padding-inline: var(--cui-space-2);
   }
 }

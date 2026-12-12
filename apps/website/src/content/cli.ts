@@ -154,9 +154,8 @@ export const cliCopy = {
   terminal: 'Terminal',
   shell: 'zsh',
   commands: 'Commands',
-  foot: 'Use it in CI, docs builds and scripts.',
+  foot: 'Select a command to preview its output.',
   copy: (label: string) => `Copy the command: ${label}`,
-  output: 'Output',
   preview: (file: string) => `Preview of ${file}`,
   pixels: (width: number, height: number) => `${width} × ${height}`,
 } as const;

@@ -152,3 +152,17 @@
     inset: var(--cui-space-3);
   }
 }
+
+@media (max-width: 399px) {
+  .head {
+    flex-wrap: wrap;
+    gap: var(--cui-space-1);
+  }
+  .strip {
+    width: calc(100% - var(--cui-space-3));
+    font-size: var(--cui-font-size-xs);
+  }
+  .strip > span {
+    padding-inline: var(--cui-space-1);
+  }
+}
