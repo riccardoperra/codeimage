@@ -15,19 +15,19 @@ export const markModes: Readonly<Record<MarkMode, MarkModeSpec>> = {
     label: 'Diff',
     cycle: ['added', 'removed'],
     preset: {4: 'removed', 5: 'added'},
-    hint: 'Click a line to mark it added or removed',
+    hint: 'Select a line to mark it added or removed',
   },
   highlight: {
     label: 'Highlight',
     cycle: ['highlight'],
     preset: {8: 'highlight'},
-    hint: 'Click a line to highlight it',
+    hint: 'Select a line to highlight it',
   },
   focus: {
     label: 'Focus',
     cycle: ['focus'],
     preset: {8: 'focus', 9: 'focus', 10: 'focus'},
-    hint: 'Click a line to keep it in focus',
+    hint: 'Select a line to keep it in focus',
   },
 };
 

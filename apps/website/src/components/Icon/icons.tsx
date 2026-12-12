@@ -30,6 +30,12 @@ export const GitHubIcon = (props: IconProps) => (
   </Icon>
 );
 
+export const MenuIcon = () => (
+  <Icon>
+    <path d="M2 4h12M2 8h12M2 12h12" />
+  </Icon>
+);
+
 export const SunIcon = (props: IconProps) => (
   <Icon class={props.class}>
     <circle cx="8" cy="8" r="3" />
@@ -40,6 +46,20 @@ export const SunIcon = (props: IconProps) => (
 export const MoonIcon = (props: IconProps) => (
   <Icon class={props.class}>
     <path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z" />
+  </Icon>
+);
+
+export const StopIcon = () => (
+  <Icon>
+    <rect
+      x="3"
+      y="3"
+      width="10"
+      height="10"
+      rx="1.5"
+      fill="currentColor"
+      stroke="none"
+    />
   </Icon>
 );
 

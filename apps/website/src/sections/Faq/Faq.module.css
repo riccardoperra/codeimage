@@ -6,7 +6,10 @@
 }
 
 .list {
-  gap: var(--cui-space-2);
+  gap: var(--cui-space-1);
+  padding: var(--cui-space-2);
+  background: var(--cui-surface-panel);
+  border-radius: var(--cui-radius-dialog);
 }
 
 .item {
@@ -29,12 +32,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .item:not([data-expanded]) .trigger:hover {
-    background: var(--cui-surface-panel);
+    background: var(--cui-surface-input);
   }
 }
 
 .trigger:active {
-  background: var(--cui-surface-panel);
+  background: var(--cui-surface-input);
 }
 
 .chevron {
@@ -67,7 +70,7 @@
   color: var(--cui-text-default);
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 899px) {
   .faq {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--cui-space-6);
@@ -81,5 +84,14 @@
 
   .content {
     padding-inline: var(--cui-space-4);
+  }
+}
+
+.item[data-expanded] .trigger {
+  color: var(--cui-action-brand-soft-text);
+}
+@media (max-width: 767px) {
+  .trigger {
+    min-height: var(--cui-space-14);
   }
 }

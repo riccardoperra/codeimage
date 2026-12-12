@@ -7,7 +7,7 @@ import {Section, sectionHeading} from '~/components/Section/Section';
 import {SegmentedControl} from '~/components/SegmentedControl/SegmentedControl';
 import {type AgentMode, agentModes, agentsCopy} from '~/content/agents';
 import {sectionCopy} from '~/content/copy';
-import {prefersReducedMotion} from '~/core/inputModality';
+import {isKeyboardInput, prefersReducedMotion} from '~/core/inputModality';
 import styles from './Agents.module.css';
 import {Facts} from './Facts';
 import {Setup} from './Setup';
@@ -42,7 +42,7 @@ function autoplayOnce(player: Player, target: Element) {
       observer.disconnect();
       player.play();
     },
-    {threshold: 0.35},
+    {rootMargin: '0px 0px -80px 0px'},
   );
   observer.observe(target);
   return () => observer.disconnect();
@@ -68,7 +68,6 @@ export default function Agents() {
     leadIn: () => timeline().leadIn,
   });
   const frames = () => timeline().frames;
-  const revealed = () => player.state.cursor.index >= timeline().revealAt;
   const frame = () =>
     frames()[Math.min(player.state.cursor.index, frames().length - 1)];
   const control = () => controls[player.state.playback];
@@ -86,7 +85,7 @@ export default function Agents() {
 
   const changeMode = (next: AgentMode) => {
     setMode(next);
-    if (animated()) player.replay();
+    if (animated() && !isKeyboardInput()) player.replay();
     else player.finish();
   };
 
@@ -118,11 +117,7 @@ export default function Agents() {
             </Button>
           </Show>
         </div>
-        <div
-          ref={demo}
-          class={styles.body}
-          data-revealed={revealed() ? '' : undefined}
-        >
+        <div ref={demo} class={styles.body}>
           <Transcript
             mode={mode()}
             steps={timeline().steps}
@@ -138,7 +133,6 @@ export default function Agents() {
           />
           <Stage
             state={frame()}
-            final={frames()[frames().length - 1]}
             snippets={timeline().snippets}
             run={player.state.run}
           />

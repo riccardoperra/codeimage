@@ -41,7 +41,7 @@ export function WindowCard(props: WindowCardProps) {
   let canvas: HTMLDivElement | undefined;
   let surfaceTouched = false;
   const committed = () => props.looks.state.committed;
-  const theme = () => editorThemes[committed().theme];
+  const theme = () => editorThemes[props.looks.shown('theme')];
   const metrics = createMemo(() =>
     windowMetrics(windowSnippet, committed().windowStyle),
   );

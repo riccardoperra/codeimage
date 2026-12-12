@@ -54,3 +54,13 @@
     min-height: var(--cui-space-24);
   }
 }
+
+@media (max-width: 399px) {
+  .cell {
+    padding: var(--cui-space-3);
+    gap: var(--cui-space-3);
+  }
+  .name {
+    line-height: var(--cui-font-line-height-snug);
+  }
+}

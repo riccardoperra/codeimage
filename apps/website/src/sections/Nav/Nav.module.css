@@ -40,7 +40,8 @@
   margin-right: var(--cui-space-2);
 }
 
-.github {
+.short,
+.menu {
   display: none;
 }
 
@@ -66,12 +67,12 @@
   }
 }
 
-@media (max-width: 999px) {
+@media (max-width: 1039px) {
   .links {
     display: none;
   }
 
-  .github {
+  .menu {
     display: inline-flex;
   }
 }
@@ -79,5 +80,54 @@
 @media (max-width: 767px) {
   .inner {
     gap: var(--cui-space-1-5);
+  }
+}
+
+.panel {
+  position: fixed;
+  inset: var(--cui-space-16) var(--cui-space-4) auto auto;
+  margin: 0;
+  border: none;
+  padding: var(--cui-space-2);
+  width: min(18rem, 100vw - 2 * var(--cui-space-4));
+  max-height: calc(100dvh - var(--cui-space-20));
+  overflow: auto;
+  background: var(--cui-surface-panel);
+  color: var(--cui-text-default);
+  border-radius: var(--cui-radius-xl);
+  box-shadow: var(--cui-shadow-menu);
+  transform-origin: top center;
+}
+
+.mobileLinks a {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (min-width: 1040px) {
+  .panel {
+    display: none;
+  }
+}
+
+@media (max-width: 389px) {
+  .full {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-cui-input='pointer']) .panel:popover-open {
+    transition:
+      opacity 150ms ease,
+      transform 150ms var(--cui-motion-ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
   }
 }

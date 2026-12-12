@@ -45,3 +45,31 @@
 .hint {
   margin-left: auto;
 }
+
+@media (max-width: 767px), (min-width: 1024px) and (max-width: 1199px) {
+  .foot {
+    gap: var(--cui-space-2);
+  }
+  .hint {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .foot > button {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 389px) {
+  .foot {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+  .hint {
+    flex-basis: auto;
+    margin-left: 0;
+  }
+  .foot > button {
+    margin-left: 0;
+    order: 2;
+  }
+}

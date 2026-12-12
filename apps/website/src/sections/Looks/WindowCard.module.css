@@ -17,3 +17,12 @@
     gap: var(--cui-space-4);
   }
 }
+
+@media (max-width: 599px) {
+  .controls {
+    flex-direction: column;
+  }
+  .control {
+    align-items: stretch;
+  }
+}

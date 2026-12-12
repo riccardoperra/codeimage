@@ -1,3 +1,4 @@
+import type {PackageManager} from '~/core/packageManager';
 import type {RichText} from './richText';
 
 export type KitBadge = {
@@ -14,7 +15,7 @@ export type KitTab = {
 
 export const codeUiCopy = {
   lead: [
-    'Build with the editor’s UI kit. CodeUI is open source and in beta. ',
+    'CodeUI is the open source UI kit behind the editor. ',
     {code: '@codeui/solid'},
     ' has the components for Solid 2. ',
     {code: '@codeui/styles'},
@@ -24,7 +25,8 @@ export const codeUiCopy = {
     {name: '@codeui/solid', tag: 'Solid 2'},
     {name: '@codeui/styles', tag: 'Plain CSS'},
   ],
-  install: 'pnpm add @codeui/solid',
+  install: (manager: PackageManager, pkg: 'solid' | 'styles') =>
+    `${manager === 'npm' ? 'npm install' : 'pnpm add'} @codeui/${pkg}`,
   copyInstall: 'Copy the install command',
   componentsLabel: 'Components',
   componentTotal: 41,
@@ -70,8 +72,7 @@ export const codeUiCopy = {
     tooltip: {
       idle: 'Copy',
       done: 'Copied',
-      label: 'Copy pnpm add @codeui/styles',
-      text: 'pnpm add @codeui/styles',
+      label: 'Copy the @codeui/styles install command',
     },
     tabs: {
       label: 'Sections',

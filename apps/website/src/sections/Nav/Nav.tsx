@@ -1,6 +1,7 @@
+import {iconButtonStyleProps} from '@codeui/styles/iconbutton';
 import {For} from 'solid-js';
 import {Button} from '~/components/Button/Button';
-import {GitHubIcon} from '~/components/Icon/icons';
+import {MenuIcon} from '~/components/Icon/icons';
 import {Logo} from '~/components/Logo/Logo';
 import {navCopy} from '~/content/copy';
 import {editorUrl, repositoryUrl} from '~/core/constants';
@@ -8,7 +9,42 @@ import layout from '~/styles/layout.module.css';
 import styles from './Nav.module.css';
 import {ThemeToggle} from './ThemeToggle';
 
+function Links(props: {class: string; onSelect?: () => void}) {
+  return (
+    <ul class={props.class}>
+      <For each={navCopy.links}>
+        {link => (
+          <li>
+            <Button
+              href={link.href}
+              onClick={props.onSelect}
+              size="sm"
+              variant="secondary"
+              ghost
+            >
+              {link.label}
+            </Button>
+          </li>
+        )}
+      </For>
+      <li>
+        <Button
+          href={repositoryUrl}
+          onClick={props.onSelect}
+          external
+          size="sm"
+          variant="secondary"
+          ghost
+        >
+          {navCopy.githubLink}
+        </Button>
+      </li>
+    </ul>
+  );
+}
+
 export function Nav() {
+  let panel: HTMLDivElement | undefined;
   return (
     <>
       <Button href="#main" size="sm" variant="primary" class={styles.skip}>
@@ -20,49 +56,36 @@ export function Nav() {
             <Logo label={navCopy.home} />
           </a>
           <nav aria-label={navCopy.label}>
-            <ul class={styles.links}>
-              <For each={navCopy.links}>
-                {link => (
-                  <li>
-                    <Button
-                      href={link.href}
-                      size="sm"
-                      variant="secondary"
-                      ghost
-                    >
-                      {link.label}
-                    </Button>
-                  </li>
-                )}
-              </For>
-              <li>
-                <Button
-                  href={repositoryUrl}
-                  external
-                  size="sm"
-                  variant="secondary"
-                  ghost
-                >
-                  {navCopy.githubLink}
-                </Button>
-              </li>
-            </ul>
+            <Links class={styles.links} />
+            <button
+              type="button"
+              {...iconButtonStyleProps({
+                ghost: true,
+                size: 'sm',
+                variant: 'secondary',
+                class: styles.menu,
+              })}
+              aria-label={navCopy.menu}
+              popovertarget="site-links"
+            >
+              <MenuIcon />
+            </button>
+            <div
+              id="site-links"
+              ref={panel}
+              popover="auto"
+              class={styles.panel}
+            >
+              <Links
+                class={styles.mobileLinks}
+                onSelect={() => panel?.hidePopover()}
+              />
+            </div>
           </nav>
-          <Button
-            icon
-            href={repositoryUrl}
-            external
-            size="sm"
-            variant="secondary"
-            ghost
-            class={styles.github}
-            aria-label={navCopy.github}
-          >
-            <GitHubIcon />
-          </Button>
           <ThemeToggle />
           <Button href={editorUrl} external size="sm" variant="primary">
-            {navCopy.openEditor}
+            <span class={styles.full}>{navCopy.openEditor}</span>
+            <span class={styles.short}>{navCopy.editor}</span>
           </Button>
         </div>
       </header>

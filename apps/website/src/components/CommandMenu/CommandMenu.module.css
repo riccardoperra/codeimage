@@ -35,3 +35,9 @@
     bottom: calc(var(--cui-space-20) + var(--cui-space-4));
   }
 }
+
+@media (max-width: 479px), (pointer: coarse) {
+  button .keys {
+    display: none;
+  }
+}

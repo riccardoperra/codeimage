@@ -1,6 +1,7 @@
 import {textStyleProps} from '@codeui/styles/text';
 import {For} from 'solid-js';
 import {Button} from '~/components/Button/Button';
+import {ArrowDownIcon} from '~/components/Icon/icons';
 import {footerCopy} from '~/content/copy';
 import {
   betterCommentsForGitHubUrl,
@@ -31,10 +32,23 @@ export default function Footer() {
   return (
     <footer class={styles.footer}>
       <div class={`${layout.wrap} ${styles.inner}`}>
-        <p {...textStyleProps({size: 'sm', tone: 'hint', class: styles.owner})}>
-          <img src={publicAsset('favicon.svg')} alt="" width="24" height="24" />
-          {footerCopy.copyright}
-        </p>
+        <div class={styles.identity}>
+          <p
+            {...textStyleProps({size: 'sm', tone: 'hint', class: styles.owner})}
+          >
+            <img
+              src={publicAsset('favicon.svg')}
+              alt=""
+              width="24"
+              height="24"
+            />
+            {footerCopy.copyright}
+          </p>
+          <a href="#top" class={styles.back}>
+            {footerCopy.backToTop}
+            <ArrowDownIcon class={styles.arrow} />
+          </a>
+        </div>
         <nav aria-label={footerCopy.label}>
           <ul class={styles.links}>
             <For each={links}>

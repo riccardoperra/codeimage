@@ -27,7 +27,9 @@ export function CliOutput(props: {command: CliCommand}) {
       <div class={styles.head}>
         <span class={styles.file}>
           <ImageFileIcon class={styles.fileIcon} />
-          <span id={fileId}>{output().file}</span>
+          <span id={fileId} aria-live="polite">
+            {output().file}
+          </span>
         </span>
         <span class={styles.badges}>
           <Show when={size()}>

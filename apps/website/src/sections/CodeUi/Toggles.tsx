@@ -15,6 +15,7 @@ import {createSignal, createUniqueId, onCleanup} from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {CopyIcon} from '~/components/Icon/icons';
 import {codeUiCopy} from '~/content/codeui';
+import {packageManager} from '~/core/packageManager';
 import styles from './Toggles.module.css';
 
 const copy = codeUiCopy.specimen;
@@ -97,7 +98,9 @@ export function KitTooltip() {
 
   const copyText = async () => {
     try {
-      await navigator.clipboard.writeText(copy.tooltip.text);
+      await navigator.clipboard.writeText(
+        codeUiCopy.install(packageManager(), 'styles'),
+      );
     } catch {
       return;
     }

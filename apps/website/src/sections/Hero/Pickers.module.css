@@ -93,12 +93,7 @@
   min-width: 0;
 }
 
-@media (max-width: 899px) {
-  .group {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
+@media (max-width: 899px), (min-width: 1000px) and (max-width: 1259px) {
   .themeTrigger,
   .backgroundTrigger {
     width: 100%;
@@ -106,6 +101,13 @@
 
   .backgroundName {
     display: inline;
+  }
+}
+
+@media (max-width: 899px) {
+  .group {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .popover {

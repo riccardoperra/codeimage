@@ -39,7 +39,7 @@ function rowContent(step: Step, status: RowStatus): JSX.Element {
         </>
       );
     case 'command':
-      return <CommandText command={step.command} class={styles.command} />;
+      return <CommandText command={step.command()} class={styles.command} />;
     case 'output':
       return (
         <>

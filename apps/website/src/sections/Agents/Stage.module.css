@@ -62,22 +62,6 @@
     calc(var(--ci-morph-duration) * 0.4 + var(--token-y) * var(--line-stagger));
 }
 
-.slot {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: min(100cqw, calc(100cqh * var(--slot-ratio)));
-  height: auto;
-  aspect-ratio: var(--slot-ratio);
-  margin: auto;
-  border-radius: var(--ci-frame-radius);
-  background: color-mix(in srgb, var(--cui-surface-input) 55%, transparent);
-  font-family: var(--cui-font-family-mono);
-  font-size: var(--cui-font-size-caption);
-  color: var(--cui-text-hint);
-}
-
 .flash {
   position: absolute;
   inset: 0;

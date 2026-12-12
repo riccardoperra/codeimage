@@ -65,7 +65,7 @@
 
 @keyframes bubble-send {
   from {
-    transform: translateY(0.75rem) scale(0.6);
+    transform: translateY(0.5rem) scale(0.96);
   }
 }
 
@@ -322,7 +322,7 @@
   }
 
   .request {
-    font-size: var(--cui-font-size-lg);
+    font-size: var(--cui-font-size-md);
   }
 
   .row {

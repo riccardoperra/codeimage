@@ -40,7 +40,6 @@ export const agentsCopy = {
   downloaded: 'Downloaded',
   pixels: (width: number, height: number) => `${width} × ${height}`,
   duration: (ms: number) => `${ms} ms`,
-  noImage: 'No image yet',
   image: (name: string, theme: string, size: string) =>
     `Code image of ${name} in ${theme}, ${size}`,
   freeSize: 'free size',

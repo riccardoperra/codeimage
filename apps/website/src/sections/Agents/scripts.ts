@@ -1,4 +1,5 @@
 import {type AgentMode, agentsCopy} from '~/content/agents';
+import {packageManager, runPackage} from '~/core/packageManager';
 import {cliPackage} from '~/core/constants';
 import type {SocialSizeId} from '~/content/sizes';
 import {editorThemes, type EditorThemeId} from '~/content/themes';
@@ -51,7 +52,6 @@ const thinking: Step = {
 const browser: Script = {
   mode: 'browser',
   leadIn: 700,
-  revealAt: 2,
   initial: {
     image: {snippet: counterSnippet, theme: 'fleetDark', windowStyle: 'editor'},
     file: null,
@@ -95,20 +95,23 @@ const browser: Script = {
   ],
 };
 
-const command = [
-  'git diff |',
-  `pnpm dlx ${cliPackage}`,
-  '--diff',
-  `--theme ${wanted.theme}`,
-  `--size ${cliSizes[wanted.size]}`,
-  `-o ${wanted.file}`,
-].join(' ');
+const command = () =>
+  [
+    'git diff |',
+    runPackage(packageManager(), cliPackage),
+    '--diff',
+    `--theme ${wanted.theme}`,
+    `--size ${cliSizes[wanted.size]}`,
+    `-o ${wanted.file}`,
+  ].join(' ');
 
 const agent: Script = {
   mode: 'agent',
   leadIn: 700,
-  revealAt: 3,
-  initial: {image: null, file: null},
+  initial: {
+    image: {snippet: fixSnippet, theme: 'fleetDark', windowStyle: 'editor'},
+    file: null,
+  },
   steps: [
     thinking,
     {

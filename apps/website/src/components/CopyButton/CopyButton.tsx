@@ -6,6 +6,7 @@ import styles from './CopyButton.module.css';
 
 export type CopyButtonProps = {
   text: string;
+  onCopy?: () => void;
   label?: string;
   class?: string;
 };
@@ -13,21 +14,26 @@ export type CopyButtonProps = {
 const copiedFor = 1600;
 
 export function CopyButton(props: CopyButtonProps) {
-  const [copied, setCopied] = createSignal(false);
+  const [status, setStatus] = createSignal<'copied' | 'failed'>();
   let reset: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(reset));
 
   const copy = async () => {
+    props.onCopy?.();
     try {
       await navigator.clipboard.writeText(props.text);
+      setStatus('copied');
     } catch {
-      return;
+      setStatus('failed');
     }
-    setCopied(true);
     clearTimeout(reset);
-    reset = setTimeout(() => setCopied(false), copiedFor);
+    reset = setTimeout(() => setStatus(undefined), copiedFor);
   };
 
+  const feedback = () => {
+    const result = status();
+    return result ? copyButtonCopy[result] : '';
+  };
   return (
     <Button
       icon
@@ -36,15 +42,18 @@ export function CopyButton(props: CopyButtonProps) {
       size="sm"
       class={props.class}
       aria-label={props.label ?? copyButtonCopy.copy}
-      data-copied={copied() ? '' : undefined}
+      data-copied={status() === 'copied' ? '' : undefined}
       onClick={() => void copy()}
     >
       <span class={styles.icons}>
         <CopyIcon class={styles.copy} />
         <CheckIcon class={styles.check} />
       </span>
-      <span class="sr-only" aria-live="polite">
-        {copied() ? copyButtonCopy.copied : ''}
+      <span
+        class={status() === 'failed' ? styles.failure : 'sr-only'}
+        aria-live="polite"
+      >
+        {feedback()}
       </span>
     </Button>
   );

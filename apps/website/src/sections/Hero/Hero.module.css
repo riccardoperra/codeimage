@@ -46,13 +46,9 @@
 }
 
 .accent {
+  display: block;
   font-style: normal;
   color: var(--cui-action-brand-base);
-}
-
-.word {
-  display: inline-block;
-  white-space: nowrap;
 }
 
 .lede {
@@ -96,15 +92,15 @@
     animation-delay: var(--cui-motion-duration-fast);
   }
 
-  .word {
-    animation: accent-in calc(var(--cui-motion-duration-rise) * 2)
+  .accent {
+    animation: accent-in var(--cui-motion-duration-rise)
       var(--cui-motion-ease-out) both;
-    animation-delay: calc(var(--cui-motion-duration-slow) + var(--i) * 90ms);
+    animation-delay: var(--cui-motion-duration-fast);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .word {
+  .accent {
     animation: hero-fade var(--cui-motion-duration-panel) ease both;
   }
 
@@ -124,7 +120,6 @@
   from {
     opacity: 0;
     transform: translateY(0.25em);
-    filter: blur(8px);
   }
 }
 
@@ -134,28 +129,57 @@
   }
 }
 
-@media (max-width: 1259px) {
+@media (min-width: 1000px) and (max-width: 1259px) {
+  .hero {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  }
+  .display {
+    font-size: clamp(2.375rem, 3.8vw, 2.75rem);
+  }
+}
+
+@media (max-width: 999px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--cui-space-2);
   }
 
   .copy {
-    padding: var(--cui-space-12) var(--cui-space-1) var(--cui-space-8);
+    align-items: center;
+    text-align: center;
+    padding: var(--cui-space-8) var(--cui-space-1);
   }
 }
 
 @media (max-width: 767px) {
   .copy {
-    padding: var(--cui-space-8) 0 var(--cui-space-6);
+    align-items: flex-start;
+    text-align: left;
+    padding: var(--cui-space-4) 0 var(--cui-space-5);
   }
 
   .display {
     margin-top: var(--cui-space-5);
-    font-size: var(--ci-display-size-phone);
+    font-size: min(var(--ci-display-size-phone), 10vw);
   }
 
+  .lede {
+    font-size: var(--cui-font-size-md);
+    margin-top: var(--cui-space-4);
+  }
+  .cta {
+    margin-top: var(--cui-space-5);
+    width: 100%;
+  }
   .cta > * {
     flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 420px), (min-width: 1000px) and (max-width: 1120px) {
+  .cta > * {
+    font-size: var(--cui-font-size-md);
+    padding-inline: var(--cui-space-3);
+    height: var(--cui-space-12);
   }
 }

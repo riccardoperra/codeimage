@@ -1,11 +1,10 @@
 import {badgeStyleProps, label as badgeLabelClass} from '@codeui/styles/badge';
 import {textStyleProps} from '@codeui/styles/text';
-import {For, type JSX, onCleanup, onMount} from 'solid-js';
+import type {JSX} from 'solid-js';
 import {Button} from '~/components/Button/Button';
 import {ArrowDownIcon, GitHubIcon} from '~/components/Icon/icons';
 import {heroCopy, sectionCopy} from '~/content/copy';
 import {editorUrl, repositoryUrl} from '~/core/constants';
-import {cssDuration} from '~/core/cssTokens';
 import type {RepositoryStars} from '~/core/repositoryStats';
 import layout from '~/styles/layout.module.css';
 import {ProofStrip} from '../ProofStrip/ProofStrip';
@@ -19,41 +18,7 @@ export type HeroProps = {
   commands?: JSX.Element;
 };
 
-const wordsOf = (text: string) => text.trim().split(' ');
-
-function AnimatedWords(props: {text: string; from?: number}) {
-  return (
-    <For each={wordsOf(props.text)}>
-      {(word, index) => (
-        <>
-          {index() > 0 ? ' ' : ''}
-          <span
-            class={styles.word}
-            style={{'--i': (props.from ?? 0) + index()}}
-          >
-            {word}
-          </span>
-        </>
-      )}
-    </For>
-  );
-}
-
 export function Hero(props: HeroProps) {
-  let accent: HTMLElement | undefined;
-
-  onMount(() => {
-    const reveal = accent?.firstElementChild?.getAnimations()[0];
-    const revealDelay = reveal?.effect?.getTiming().delay ?? 0;
-    const pause = cssDuration('--cui-motion-duration-normal');
-    const elapsed = Number(reveal?.currentTime ?? 0);
-    const timer = setTimeout(
-      props.editor.release,
-      Math.max(0, revealDelay + pause - elapsed),
-    );
-    onCleanup(() => clearTimeout(timer));
-  });
-
   return (
     <section
       id="top"
@@ -75,15 +40,7 @@ export function Hero(props: HeroProps) {
         </a>
         <h1 id="hero-title" class={styles.display}>
           <span>{heroCopy.headline.first}</span>{' '}
-          <span>
-            <AnimatedWords text={heroCopy.headline.second} />{' '}
-            <em ref={accent} class={styles.accent}>
-              <AnimatedWords
-                text={heroCopy.headline.accent}
-                from={wordsOf(heroCopy.headline.second).length}
-              />
-            </em>
-          </span>
+          <em class={styles.accent}>{heroCopy.headline.accent}</em>
         </h1>
         <p {...textStyleProps({size: 'lg', tone: 'muted', class: styles.lede})}>
           {heroCopy.sub}

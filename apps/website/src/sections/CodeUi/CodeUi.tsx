@@ -11,6 +11,8 @@ import {sectionCopy} from '~/content/copy';
 import {codeUiDocsUrl, codeUiUrl} from '~/core/constants';
 import {RichTextView} from '~/components/RichTextView/RichTextView';
 import styles from './CodeUi.module.css';
+import {packageManager} from '~/core/packageManager';
+import {PackageManagerSwitch} from '~/components/PackageManagerSwitch/PackageManagerSwitch';
 import {Specimen} from './Specimen';
 
 function Packages() {
@@ -33,6 +35,7 @@ function Packages() {
 
 export default function CodeUi() {
   const copy = sectionCopy.codeUi;
+  const install = () => codeUiCopy.install(packageManager(), 'solid');
   return (
     <Section
       {...sectionHeading(copy)}
@@ -40,18 +43,18 @@ export default function CodeUi() {
     >
       <div class={styles.kit}>
         <div class={styles.info}>
-          <Packages />
+          <div class={styles.packageBar}>
+            <Packages />
+            <PackageManagerSwitch />
+          </div>
           <div class={styles.install}>
             <code>
               <span class={styles.prompt} aria-hidden="true">
                 $
               </span>
-              {codeUiCopy.install}
+              {install()}
             </code>
-            <CopyButton
-              text={codeUiCopy.install}
-              label={codeUiCopy.copyInstall}
-            />
+            <CopyButton text={install()} label={codeUiCopy.copyInstall} />
           </div>
           <ol class={styles.index} aria-label={codeUiCopy.componentsLabel}>
             <For each={codeUiCopy.components}>

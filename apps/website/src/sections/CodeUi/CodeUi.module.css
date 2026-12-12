@@ -18,6 +18,14 @@
   padding-top: var(--cui-space-2);
 }
 
+.packageBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+  flex-wrap: wrap;
+}
+
 .packages {
   display: flex;
   flex-direction: column;
@@ -42,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: var(--cui-space-3);
-  height: var(--cui-control-height-lg);
+  min-height: var(--cui-control-height-lg);
   padding: 0 var(--cui-space-1-5) 0 var(--cui-space-4);
   border-radius: var(--cui-radius-lg);
   background: var(--cui-surface-input);
@@ -53,9 +61,7 @@
 .install > code {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .prompt {
@@ -102,8 +108,14 @@
 }
 
 @media (max-width: 767px) {
-  .showcase {
+  .index {
     display: none;
+  }
+  .actions > * {
+    flex: 1 1 auto;
+  }
+  .info {
+    gap: var(--cui-space-4);
   }
 }
 

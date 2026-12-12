@@ -1,9 +1,9 @@
 export const exportCopy = {
   lead: {
-    before: '2.0 adds ',
+    before: 'CodeImage uses ',
     link: 'Takumi',
     after:
-      '. It draws the image in both the web app and the CLI, so one preset gives the same picture in each.',
+      ' in the editor and the CLI. Use the same preset in both to match the colors, spacing and type.',
   },
   linkHint: 'opens in a new tab',
   figure:
@@ -19,8 +19,8 @@ export const exportCopy = {
       body: 'The file opens in Figma, Illustrator or Keynote with no missing fonts, and scales to any size.',
     },
     {
-      title: 'The classic export as a fallback.',
-      body: 'If Takumi cannot draw a snippet, the classic export draws it instead.',
+      title: 'Automatic fallback.',
+      body: 'If Takumi can’t render a snippet, CodeImage switches to the classic exporter.',
     },
   ],
   formats: {
